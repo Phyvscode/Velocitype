@@ -10,7 +10,47 @@ import { loadDictionary, DICTIONARY, applyScrewedEffects } from "@/lib/words";
 import { generateSentences } from '@/lib/quotes';
 import LiveKeyboard, { getKeyLabel } from '@/components/LiveKeyboard';
 import '../trip.css';
+import '../ranked.css';
 import { FlyingResourceOverlay, FlyingResourceRef, CoinIcon, HeartIcon } from './FlyingResourceOverlay';
+
+export interface RankTierInfo {
+  name: string;
+  color: string;
+  bg: string;
+  border: string;
+}
+
+export function getRankTier(elo: number): RankTierInfo {
+  if (elo >= 1800) {
+    return { name: 'Apex', color: '#ffe08a', bg: 'rgba(245, 196, 81, 0.16)', border: 'rgba(245, 196, 81, 0.55)' };
+  }
+  if (elo >= 1400) {
+    return { name: 'Diamond', color: '#67e8f9', bg: 'rgba(34, 211, 238, 0.14)', border: 'rgba(34, 211, 238, 0.5)' };
+  }
+  if (elo >= 1000) {
+    return { name: 'Platinum', color: '#c4b5fd', bg: 'rgba(167, 139, 250, 0.14)', border: 'rgba(167, 139, 250, 0.5)' };
+  }
+  if (elo >= 600) {
+    return { name: 'Gold', color: '#fcd34d', bg: 'rgba(251, 191, 36, 0.14)', border: 'rgba(251, 191, 36, 0.45)' };
+  }
+  if (elo >= 200) {
+    return { name: 'Silver', color: '#e2e8f0', bg: 'rgba(148, 163, 184, 0.14)', border: 'rgba(148, 163, 184, 0.4)' };
+  }
+  return { name: 'Bronze', color: '#fdba74', bg: 'rgba(234, 88, 12, 0.14)', border: 'rgba(234, 88, 12, 0.42)' };
+}
+
+export const RANKED_CHARACTER_ROSTER = [
+  { id: 'mushgirl', name: 'Mushgirl', role: 'Psychic · Chaos', accent: '#c084fc', abilities: ['Shrooms', 'Dyslexia', 'Blinking'] },
+  { id: 'screwed', name: 'Screwed', role: 'Disruptor · Text', accent: '#ff5263', abilities: ['Scramble', 'Sabotage', 'Spam'] },
+  { id: 'joker', name: 'Joker', role: 'Illusion · Mind', accent: '#a3e635', abilities: ['Delusion', 'Blindness', 'Amnesia'] },
+  { id: 'gravity', name: 'Gravity', role: 'Control · Time', accent: '#38bdf8', abilities: ['Time Warp', 'Black Hole', 'Event Horizon'] },
+  { id: 'moneyguy', name: 'Money Guy', role: 'Economy · Buff', accent: '#f5c451', abilities: ['Bribe', 'Greed', 'Inflation'] },
+  { id: 'helper', name: 'Helper', role: 'Support · Tech', accent: '#34d399', abilities: ['Auto-Correct', 'Cleanse', 'Buyout'] },
+] as const;
+
+export function getCharacterAccent(charId: string): string {
+  return RANKED_CHARACTER_ROSTER.find((c) => c.id === charId)?.accent || '#f5c451';
+}
 
 export function computeConsistency(samples: number[]): number {
   if (samples.length < 2) return 100;
@@ -402,7 +442,7 @@ export function RankedPlayerArea({
   }, [isOpponent, fontFamily]);
 
   return (
-    <div id={isOpponent ? "opponent-area" : undefined} className={`flex-1 p-4 md:p-8 flex flex-col justify-center items-center relative w-full ${isOpponent ? 'bg-slate-900/40' : ''} ${tripActive ? 'trip-body tripping' : ''} ${blinkActive ? 'view-blink ' + blinkStyle : ''}`} data-level={tripActive ? String(tripLevel) : "0"}>
+    <div id={isOpponent ? "opponent-area" : undefined} className={`flex-1 p-4 md:p-8 flex flex-col justify-center items-center relative w-full ${isOpponent ? 'bg-slate-900/20' : ''} ${tripActive ? 'trip-body tripping' : ''} ${blinkActive ? 'view-blink ' + blinkStyle : ''}`} data-level={tripActive ? String(tripLevel) : "0"}>
       {tripActive && (
         <div className="trip-layer">
           <div className="fog fog-1" />
@@ -416,8 +456,8 @@ export function RankedPlayerArea({
       {isOpponent && oppStyle && <style>{oppStyle}</style>}
 
       <div className="flex-1 w-full max-w-4xl mx-auto relative flex flex-col justify-center items-center overflow-visible py-4" ref={containerRef}>
-        <div 
-          className={`relative w-full select-none font-mono tracking-wide text-center trip-text-target trip-text-glow ${splitActive ? 'splitting' : ''}`}
+        <div
+          className={`ranked-stage-card ${isOpponent ? 'is-opponent' : ''} rounded-2xl px-7 py-6 sm:px-10 sm:py-7 relative w-full select-none font-mono tracking-wide text-center trip-text-target trip-text-glow ${splitActive ? 'splitting' : ''}`}
           style={{
             fontSize: 'clamp(14px, 1.8vw, 24px)',
             fontFamily: fontFamily ? `"${fontFamily}", monospace` : undefined,
@@ -425,6 +465,11 @@ export function RankedPlayerArea({
             '--split-target-y': `${splitOffset.y.toFixed(2)}px`,
           } as React.CSSProperties}
         >
+          {/* Subtle Arena Corner Accents */}
+          <span aria-hidden="true" className={`pointer-events-none absolute top-0 left-0 w-4 h-4 rounded-tl-2xl border-t-2 border-l-2 ${isOpponent ? 'border-[#ff3b5c]/70' : 'border-[#22d3ee]/70'}`} />
+          <span aria-hidden="true" className={`pointer-events-none absolute top-0 right-0 w-4 h-4 rounded-tr-2xl border-t-2 border-r-2 ${isOpponent ? 'border-[#ff3b5c]/70' : 'border-[#f5c451]/70'}`} />
+          <span aria-hidden="true" className={`pointer-events-none absolute bottom-0 left-0 w-4 h-4 rounded-bl-2xl border-b-2 border-l-2 ${isOpponent ? 'border-[#ff3b5c]/70' : 'border-[#f5c451]/70'}`} />
+          <span aria-hidden="true" className={`pointer-events-none absolute bottom-0 right-0 w-4 h-4 rounded-br-2xl border-b-2 border-r-2 ${isOpponent ? 'border-[#ff3b5c]/70' : 'border-[#22d3ee]/70'}`} />
           <div 
             className="overflow-hidden relative py-3 -my-3"
             style={{ 
@@ -567,14 +612,14 @@ export function RankedPlayerArea({
 
       {/* Battery Charge Meter OR Coin & Heart HUD */}
       {moneyguyActive ? (
-        <div className="absolute bottom-6 left-6 flex items-center gap-5 select-none">
+        <div className="absolute bottom-6 left-6 flex items-center gap-3 select-none">
           {/* Coin Symbol + Count */}
           <div 
             ref={coinTargetRef}
-            className={`flex items-center gap-1.5 transition-transform duration-200 ${coinPulse ? 'resource-hit-pulse-coin' : ''}`}
+            className={`ranked-glass flex items-center gap-2 px-3 py-1.5 rounded-full border-amber-400/35 transition-transform duration-200 ${coinPulse ? 'resource-hit-pulse-coin' : ''}`}
           >
-            <CoinIcon className="w-5 h-5" glow />
-            <span className="font-mono text-sm font-bold text-amber-300 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
+            <CoinIcon className="w-4 h-4" glow />
+            <span className="font-mono text-xs font-bold text-amber-300">
               {joker2Active ? '???' : coins}
             </span>
           </div>
@@ -582,26 +627,36 @@ export function RankedPlayerArea({
           {/* Heart Symbol + Count */}
           <div 
             ref={heartTargetRef}
-            className={`flex items-center gap-1.5 transition-transform duration-200 ${heartPulse ? 'resource-hit-pulse-heart' : ''}`}
+            className={`ranked-glass flex items-center gap-2 px-3 py-1.5 rounded-full border-rose-500/35 transition-transform duration-200 ${heartPulse ? 'resource-hit-pulse-heart' : ''}`}
           >
-            <HeartIcon className="w-5 h-5" glow />
-            <span className="font-mono text-sm font-bold text-red-400 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
+            <HeartIcon className="w-4 h-4" glow />
+            <span className="font-mono text-xs font-bold text-rose-400">
               {joker2Active ? '???' : hearts}
             </span>
           </div>
         </div>
       ) : (
-        <div className="absolute bottom-6 left-6 flex items-center gap-2">
+        <div className="absolute bottom-6 left-6 ranked-glass px-3 py-1.5 rounded-full flex items-center gap-2.5 select-none">
           <div className="relative flex items-center">
-            <div className="w-10 h-4 rounded-sm border-2 border-slate-700 relative overflow-hidden flex bg-slate-900/50">
+            <div className="w-12 h-3.5 rounded-sm border border-[#f5c451]/45 relative overflow-hidden flex bg-slate-950/80">
               <div 
-                className="h-full bg-[var(--hot)] transition-all duration-200" 
-                style={{ width: joker2Active ? '0%' : `${charge}%` }}
+                className="h-full transition-all duration-200" 
+                style={{
+                  width: joker2Active ? '0%' : `${charge}%`,
+                  background: isOpponent
+                    ? 'linear-gradient(90deg, #ff3b5c, #fb7185)'
+                    : 'linear-gradient(90deg, #22d3ee, #f5c451)',
+                  boxShadow: isOpponent
+                    ? '0 0 10px rgba(255, 59, 92, 0.7)'
+                    : '0 0 10px rgba(245, 196, 81, 0.7)',
+                }}
               />
             </div>
-            <div className="w-[3px] h-2 bg-slate-700 rounded-r-sm" />
+            <div className="w-[3px] h-1.5 bg-[#f5c451]/45 rounded-r-sm" />
           </div>
-          <span className="font-mono text-xs text-slate-500">{joker2Active ? '???' : `${charge}%`}</span>
+          <span className="font-mono text-[11px] font-bold tracking-wider" style={{ color: isOpponent ? '#fda4af' : '#ffe08a' }}>
+            {joker2Active ? '???' : `${charge}%`}
+          </span>
         </div>
       )}
       
@@ -751,7 +806,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
   const [gravity1Count, setGravity1Count] = useState(0);
   const [showGravityPopup, setShowGravityPopup] = useState(false);
   const [gravityNotice, setGravityNotice] = useState<string | null>(null);
-  const gravityNoticeTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const gravityNoticeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [myWpm, setMyWpm] = useState(0);
   const [myRawWpm, setMyRawWpm] = useState(0);
   const [myAccuracy, setMyAccuracy] = useState(100);
@@ -795,6 +850,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
   });
   const [myAbilities, setMyAbilities] = useState<string[]>([]);
   const [oppAbilities, setOppAbilities] = useState<string[]>([]);
+  const [oppUpgrades, setOppUpgrades] = useState(0);
   const oppAbilitiesRef = useRef<string[]>([]);
   const [eventHorizonUsed, setEventHorizonUsed] = useState(false);
   const [goldCollected, setGoldCollected] = useState(0);
@@ -1208,7 +1264,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
 
   // Timer state
   const [timeLeft, setTimeLeft] = useState(60);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     if (gameState === 'playing' && timeLeft > 0 ) {
@@ -1401,139 +1457,377 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
 
   if (!user) {
     return (
-      <div className="w-full max-w-lg mx-auto p-12 flex flex-col items-center gap-6 text-center">
-        <button 
-          onClick={onBack}
-          className="self-start text-slate-400 hover:text-white uppercase tracking-widest text-sm font-mono transition-colors flex items-center gap-2 cursor-pointer"
-        >
-          <span>&larr;</span> Back
-        </button>
-        <div className="text-[var(--hot)] font-mono text-base uppercase tracking-widest font-bold">Please log in to play Ranked.</div>
-        <p className="font-mono text-xs text-slate-400 uppercase tracking-widest">Ranked matchmaking requires an active account to track your ELO and stats.</p>
-        {onOpenAuth && (
-          <button 
-            onClick={onOpenAuth}
-            className="px-8 py-3 border border-[var(--hot)] text-black bg-[var(--hot)] hover:bg-white font-mono text-xs uppercase tracking-widest font-bold rounded shadow-[0_0_15px_var(--color-hot-soft)] transition-all cursor-pointer"
+      <div className="ranked-arena min-h-[100dvh] w-full flex flex-col items-center justify-center p-6">
+        <div className="ranked-scanline-accent fixed top-0 left-0 right-0 z-50" />
+        <div className="ranked-glass-gold w-full max-w-lg p-10 rounded-2xl flex flex-col items-center gap-6 text-center">
+          <button
+            onClick={onBack}
+            className="self-start text-slate-400 hover:text-[#ffe08a] uppercase tracking-widest text-xs font-mono transition-colors flex items-center gap-2 cursor-pointer"
           >
-            Log In / Sign Up
+            <span>&larr;</span> Back
           </button>
-        )}
+          <span className="px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest font-bold border border-[#f5c451]/45 bg-[#f5c451]/10 text-[#ffe08a]">
+            Ranked Arena · Season 1
+          </span>
+          <h2 className="font-display text-4xl uppercase tracking-widest ranked-gold-text">
+            Enter The Arena
+          </h2>
+          <p className="font-mono text-xs text-slate-300 leading-relaxed max-w-sm">
+            Sign in to draft champions, challenge rival typists, earn ELO, and climb the global leaderboard.
+          </p>
+          {onOpenAuth && (
+            <button
+              onClick={onOpenAuth}
+              className="ranked-cta w-full py-4 rounded-xl font-mono text-xs uppercase tracking-widest cursor-pointer"
+            >
+              Sign In / Create Account
+            </button>
+          )}
+        </div>
       </div>
     );
   }
 
   if (!isConnected) {
     return (
-      <div className="w-full max-w-lg mx-auto p-12 flex flex-col items-center gap-6 text-center">
-        <button 
-          onClick={onBack}
-          className="self-start text-slate-400 hover:text-white uppercase tracking-widest text-sm font-mono transition-colors flex items-center gap-2 cursor-pointer"
-        >
-          <span>&larr;</span> Back
-        </button>
-        <div className="text-slate-500 font-mono text-sm uppercase tracking-widest animate-pulse">Connecting to server...</div>
-      </div>
-    );
-  }
-
-  // 1. Setup / Queueing Screen
-  if (!matchData) {
-    return (
-      <div className="w-full max-w-[1400px] mx-auto flex flex-col items-center justify-center gap-8 pt-8 relative">
-        <div className="w-full px-8 flex justify-between items-center">
-          <button 
+      <div className="ranked-arena min-h-[100dvh] w-full flex flex-col items-center justify-center p-6">
+        <div className="ranked-scanline-accent fixed top-0 left-0 right-0 z-50" />
+        <div className="ranked-glass w-full max-w-md p-10 rounded-2xl flex flex-col items-center gap-5 text-center">
+          <button
             onClick={onBack}
-            className="text-slate-400 hover:text-white uppercase tracking-widest text-sm font-mono transition-colors flex items-center gap-2 cursor-pointer"
+            className="self-start text-slate-400 hover:text-[#ffe08a] uppercase tracking-widest text-xs font-mono transition-colors flex items-center gap-2 cursor-pointer"
           >
             <span>&larr;</span> Back
           </button>
-        </div>
-        <div className="w-full max-w-lg bg-slate-900/50 border border-slate-800 p-8 rounded flex flex-col items-center gap-8">
-        <h2 className="font-display text-3xl tracking-widest text-[var(--hot)] uppercase">Ranked Queue</h2>
-        
-        <div className="w-full space-y-4">
-          <label className="text-[10px] font-mono text-slate-500 uppercase tracking-widest block text-center">Select Language</label>
-          <select 
-            value={language} 
-            onChange={e => setLanguage(e.target.value)}
-            disabled={queueing}
-            className="w-full px-4 py-4 bg-slate-900 border border-slate-700 text-white font-mono text-sm focus:border-[var(--hot)] focus:outline-none rounded text-center"
-          >
-            {LANGUAGES.map(l => (
-              <option key={l.id} value={l.id}>{l.label}</option>
-            ))}
-          </select>
-        </div>
-
-        {queueing ? (
-          <div className="w-full space-y-4">
-            <button 
-              onClick={handleLeaveQueue}
-              className="w-full py-5 border border-rose-500/50 text-red-500 bg-rose-500/10 font-mono text-sm uppercase tracking-widest hover:bg-rose-500 hover:text-white transition-colors rounded"
-            >
-              Cancel Matchmaking
-            </button>
-            <p className="text-center text-[10px] font-mono text-slate-400 uppercase tracking-widest animate-pulse">Searching for opponent...</p>
+          <div className="relative w-14 h-14 flex items-center justify-center my-2">
+            <span className="absolute inset-0 rounded-full border border-[#f5c451]/60 ranked-radar-ring" />
+            <span className="w-3.5 h-3.5 rounded-full bg-[#f5c451] shadow-[0_0_16px_#f5c451]" />
           </div>
-        ) : (
-          <button 
-            onClick={handleJoinQueue}
-            disabled={selectedCharacters.length !== 3}
-            className={`w-full py-5 border font-mono text-sm uppercase tracking-widest transition-colors rounded ${selectedCharacters.length === 3 ? 'border-[var(--hot)] text-[var(--hot)] bg-[var(--hot)]/10 hover:bg-[var(--hot)] hover:text-black shadow-[0_0_15px_var(--color-hot-soft)]' : 'border-slate-700 text-slate-500 bg-slate-800/50 cursor-not-allowed'}`}
-          >
-            {selectedCharacters.length === 3 ? 'Play Ranked' : `Select 3 Characters (${selectedCharacters.length}/3)`}
-          </button>
-        )}
-        </div>
-
-        {/* Character Selection */}
-        <div className="w-full flex flex-col items-start shrink-0 px-8">
-          <label className="text-[10px] font-mono text-slate-500 uppercase tracking-widest block text-left mb-6">
-            Select Characters (Max 3)
-          </label>
-          <div className="flex flex-wrap gap-6 items-center justify-start">
-            {['mushgirl', 'screwed', 'joker', 'gravity', 'moneyguy', 'helper'].map(charId => {
-              const isSelected = selectedCharacters.includes(charId);
-              return (
-                <div 
-                  key={charId}
-                  onClick={() => {
-                    if (queueing) return;
-                    if (isSelected) {
-                      setSelectedCharacters(prev => prev.filter(c => c !== charId));
-                    } else if (selectedCharacters.length < 3) {
-                      setSelectedCharacters(prev => [...prev, charId]);
-                    }
-                  }}
-                  className={`cursor-pointer w-40 h-40 rounded-full border-2 flex items-center justify-center overflow-hidden transition-all ${
-                    isSelected ? 'border-cyan-400 bg-cyan-950/40' : 'border-slate-800 hover:border-slate-600 bg-slate-900/50'
-                  }`}
-                >
-                  <AnimatedCharacter 
-                    id={charId} 
-                    className="h-56 object-contain scale-[1.3] transform-gpu" 
-                    style={charId === 'screwed' ? { transform: 'scale(-1.3, 1.3)' } : undefined}
-                    staticMode 
-                  />
-                </div>
-              );
-            })}
+          <div className="text-[#ffe08a] font-mono text-xs uppercase tracking-widest">
+            Connecting to Ranked Arena...
           </div>
         </div>
       </div>
     );
   }
 
-  // 2. Match Screen (Split Screen)
+  // 1. Setup / Queueing Screen — Championship Draft Lobby
+  if (!matchData) {
+    const myElo = (user as any).elo || 10;
+    const myTier = getRankTier(myElo);
+
+    return (
+      <div className="ranked-arena min-h-[100dvh] w-full flex flex-col overflow-x-hidden">
+        <div className="ranked-scanline-accent sticky top-0 z-40" />
+
+        {/* Top Arena Header */}
+        <header className="w-full max-w-[1440px] mx-auto px-6 md:px-10 py-5 flex items-center justify-between gap-4">
+          <button
+            onClick={onBack}
+            className="ranked-glass px-4 py-2 rounded-lg text-slate-300 hover:text-[#ffe08a] hover:border-[#f5c451]/45 uppercase tracking-widest text-xs font-mono transition-all flex items-center gap-2 cursor-pointer"
+          >
+            <span>&larr;</span> Back
+          </button>
+
+          <div className="flex flex-col items-center text-center">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#f5c451] shadow-[0_0_10px_#f5c451] animate-pulse" />
+              <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#ffe08a]">
+                Ranked Arena · Season 1
+              </span>
+            </div>
+            <h1 className="font-display text-3xl sm:text-4xl tracking-widest uppercase ranked-gold-text leading-none mt-1">
+              Draft Your Squad
+            </h1>
+          </div>
+
+          <div
+            className="px-3.5 py-2 rounded-xl flex items-center gap-2.5 font-mono text-xs"
+            style={{
+              background: myTier.bg,
+              border: `1px solid ${myTier.border}`,
+            }}
+          >
+            <span className="uppercase tracking-widest font-bold" style={{ color: myTier.color }}>
+              {myTier.name}
+            </span>
+            <span className="w-px h-3.5 bg-white/15" />
+            <span className="text-white font-bold tabular-nums">{myElo} ELO</span>
+          </div>
+        </header>
+
+        {/* Main 2-Column Draft Layout */}
+        <div className="flex-1 w-full max-w-[1440px] mx-auto px-6 md:px-10 pb-12 pt-4 grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-8 items-start">
+          {/* Left: Matchmaking Console */}
+          <aside className="ranked-glass-gold rounded-2xl p-6 md:p-7 flex flex-col gap-6 lg:sticky lg:top-8">
+            <div>
+              <div className="flex items-center justify-between mb-1">
+                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#ffe08a]/80">
+                  1v1 Competitive
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-widest text-emerald-400 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /> Live
+                </span>
+              </div>
+              <h2 className="font-display text-2xl tracking-widest uppercase text-white">
+                Matchmaking
+              </h2>
+            </div>
+
+            {/* Active 3-Slot Squad Preview */}
+            <div>
+              <div className="flex items-center justify-between mb-2.5">
+                <label className="text-[10px] font-mono text-slate-400 uppercase tracking-widest">
+                  Active Squad
+                </label>
+                <span className={`text-[10px] font-mono font-bold uppercase tracking-widest ${selectedCharacters.length === 3 ? 'text-emerald-400' : 'text-[#f5c451]'}`}>
+                  {selectedCharacters.length} / 3 Ready
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-2.5">
+                {[0, 1, 2].map((slotIdx) => {
+                  const charId = selectedCharacters[slotIdx];
+                  const meta = RANKED_CHARACTER_ROSTER.find((c) => c.id === charId);
+                  return (
+                    <div
+                      key={slotIdx}
+                      onClick={() => {
+                        if (!queueing && charId) {
+                          setSelectedCharacters((prev) => prev.filter((c) => c !== charId));
+                        }
+                      }}
+                      className={`h-24 rounded-xl flex flex-col items-center justify-center relative overflow-hidden transition-all ${
+                        meta
+                          ? 'cursor-pointer hover:brightness-110'
+                          : 'border border-dashed border-white/15 bg-slate-950/50'
+                      }`}
+                      style={
+                        meta
+                          ? {
+                              background: `radial-gradient(circle at 50% 35%, ${meta.accent}33, rgba(8,10,18,0.92))`,
+                              border: `1px solid ${meta.accent}88`,
+                            }
+                          : undefined
+                      }
+                      title={meta ? `Click to remove ${meta.name}` : `Slot ${slotIdx + 1}`}
+                    >
+                      {meta ? (
+                        <>
+                          <span
+                            className="absolute top-1.5 left-1.5 w-4 h-4 rounded-full text-[9px] font-mono font-bold flex items-center justify-center text-black"
+                            style={{ backgroundColor: meta.accent }}
+                          >
+                            {slotIdx + 1}
+                          </span>
+                          <AnimatedCharacter
+                            id={meta.id}
+                            className="h-16 object-contain"
+                            style={meta.id === 'screwed' ? { transform: 'scaleX(-1)' } : undefined}
+                            staticMode
+                          />
+                          <span className="font-mono text-[9px] uppercase tracking-wider text-slate-200 truncate max-w-[90%]">
+                            {meta.name}
+                          </span>
+                        </>
+                      ) : (
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-slate-500">
+                          Slot {slotIdx + 1}
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Language Selector */}
+            <div className="space-y-2">
+              <label className="text-[10px] font-mono text-slate-400 uppercase tracking-widest block">
+                Arena Language
+              </label>
+              <select
+                value={language}
+                onChange={(e) => setLanguage(e.target.value)}
+                disabled={queueing}
+                className="w-full px-4 py-3.5 bg-[#090c16] border border-white/15 text-white font-mono text-xs uppercase tracking-wider focus:border-[#f5c451] focus:outline-none rounded-xl cursor-pointer disabled:opacity-50"
+              >
+                {LANGUAGES.map((l) => (
+                  <option key={l.id} value={l.id} className="bg-[#090c16] text-white">
+                    {l.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Queue Action */}
+            {queueing ? (
+              <div className="space-y-4">
+                <div className="rounded-xl border border-[#22d3ee]/35 bg-[#22d3ee]/10 p-4 flex items-center gap-4">
+                  <div className="relative w-10 h-10 shrink-0 flex items-center justify-center">
+                    <span className="absolute inset-0 rounded-full border border-[#22d3ee]/70 ranked-radar-ring" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#22d3ee] shadow-[0_0_12px_#22d3ee]" />
+                  </div>
+                  <div className="text-left">
+                    <div className="font-mono text-xs font-bold uppercase tracking-widest text-[#67e8f9]">
+                      Searching...
+                    </div>
+                    <div className="font-mono text-[10px] text-slate-300 mt-0.5">
+                      Matching rival in {LANGUAGES.find((l) => l.id === language)?.label || language}
+                    </div>
+                  </div>
+                </div>
+                <button
+                  onClick={handleLeaveQueue}
+                  className="w-full py-3.5 border border-[#ff3b5c]/60 text-[#fda4af] bg-[#ff3b5c]/15 font-mono text-xs uppercase tracking-widest font-bold hover:bg-[#ff3b5c] hover:text-white transition-all rounded-xl cursor-pointer"
+                >
+                  Cancel Matchmaking
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={handleJoinQueue}
+                disabled={selectedCharacters.length !== 3}
+                className="ranked-cta w-full py-4 rounded-xl font-mono text-sm uppercase tracking-[0.18em] cursor-pointer disabled:cursor-not-allowed"
+              >
+                {selectedCharacters.length === 3
+                  ? 'Find Match'
+                  : `Select ${3 - selectedCharacters.length} More Champion${3 - selectedCharacters.length === 1 ? '' : 's'}`}
+              </button>
+            )}
+
+            {/* Quick Format Rules */}
+            <div className="pt-4 border-t border-white/10 grid grid-cols-3 gap-2 text-center font-mono">
+              <div className="rounded-lg bg-white/[0.03] py-2 px-1">
+                <div className="text-xs font-bold text-white">60s</div>
+                <div className="text-[9px] text-slate-400 uppercase tracking-wider">Rounds</div>
+              </div>
+              <div className="rounded-lg bg-white/[0.03] py-2 px-1">
+                <div className="text-xs font-bold text-[#ffe08a]">+15</div>
+                <div className="text-[9px] text-slate-400 uppercase tracking-wider">Win ELO</div>
+              </div>
+              <div className="rounded-lg bg-white/[0.03] py-2 px-1">
+                <div className="text-xs font-bold text-[#22d3ee]">3</div>
+                <div className="text-[9px] text-slate-400 uppercase tracking-wider">Champions</div>
+              </div>
+            </div>
+          </aside>
+
+          {/* Right: Collectible Champion Roster Grid */}
+          <section className="flex flex-col gap-4">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-xs text-slate-300 uppercase tracking-[0.2em]">
+                Champion Roster <span className="text-slate-500">· Pick 3</span>
+              </span>
+              <span className="font-mono text-[10px] text-slate-400 uppercase tracking-widest">
+                Click card to toggle
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+              {RANKED_CHARACTER_ROSTER.map((char) => {
+                const isSelected = selectedCharacters.includes(char.id);
+                const slotNum = selectedCharacters.indexOf(char.id) + 1;
+                return (
+                  <button
+                    key={char.id}
+                    type="button"
+                    disabled={queueing}
+                    onClick={() => {
+                      if (queueing) return;
+                      if (isSelected) {
+                        setSelectedCharacters((prev) => prev.filter((c) => c !== char.id));
+                      } else if (selectedCharacters.length < 3) {
+                        setSelectedCharacters((prev) => [...prev, char.id]);
+                      }
+                    }}
+                    className={`ranked-champion-card ${isSelected ? 'is-selected' : ''} rounded-2xl p-5 text-left flex flex-col gap-3 overflow-hidden cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed`}
+                    style={{ '--char-accent': char.accent } as React.CSSProperties}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span
+                        className="px-2 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-widest font-semibold"
+                        style={{
+                          color: char.accent,
+                          backgroundColor: `${char.accent}1f`,
+                          border: `1px solid ${char.accent}44`,
+                        }}
+                      >
+                        {char.role}
+                      </span>
+                      {isSelected ? (
+                        <span className="w-6 h-6 rounded-full bg-[#f5c451] text-[#120c02] font-mono text-xs font-extrabold flex items-center justify-center shadow-[0_0_12px_rgba(245,196,81,0.75)]">
+                          {slotNum}
+                        </span>
+                      ) : (
+                        <span className="w-6 h-6 rounded-full border border-white/15 bg-white/[0.03]" />
+                      )}
+                    </div>
+
+                    <div className="h-36 flex items-center justify-center relative">
+                      <AnimatedCharacter
+                        id={char.id}
+                        className="h-36 object-contain transform-gpu transition-transform duration-300"
+                        style={
+                          char.id === 'screwed'
+                            ? { transform: 'scale(-1.25, 1.25)' }
+                            : { transform: 'scale(1.15)' }
+                        }
+                        staticMode
+                      />
+                    </div>
+
+                    <div>
+                      <h3 className="font-display text-2xl tracking-wider uppercase text-white leading-tight">
+                        {char.name}
+                      </h3>
+                      <div className="flex flex-wrap gap-1.5 mt-2">
+                        {char.abilities.map((abName) => (
+                          <span
+                            key={abName}
+                            className="px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/10 font-mono text-[9px] uppercase tracking-wider text-slate-300"
+                          >
+                            {abName}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        </div>
+      </div>
+    );
+  }
+
+  // 2. Match Screen (Championship Arena)
   const myScore = scores[socket?.id || ''] || 0;
   const oppScore = scores[matchData.opponent.id] || 0;
+  const myElo = (user as any).elo || 10;
+  const myTier = getRankTier(myElo);
+  const oppTier = getRankTier(matchData.opponent.elo || 10);
+  const timerPct = Math.max(0, Math.min(1, timeLeft / 60));
+  const timerRadius = 42;
+  const timerCircumference = 2 * Math.PI * timerRadius;
+  const timerDashOffset = timerCircumference * (1 - timerPct);
+  const isTimerDanger = timeLeft <= 10;
 
-  // Dots for First to 5
-  const renderDots = (score: number) => {
+  // Glowing Round Win Pips
+  const renderDots = (score: number, side: 'you' | 'opp') => {
     return (
       <div className="flex gap-2">
         {[0, 1, 2, 3, 4].map(i => (
-          <div key={i} className={`w-3 h-3 rounded-full border ${i < score ? 'bg-[var(--hot)] border-[var(--hot)]' : 'border-slate-700 bg-transparent'}`} />
+          <div
+            key={i}
+            className={`w-3.5 h-3.5 rounded-full border transition-all duration-300 ${
+              i < score
+                ? side === 'you'
+                  ? 'ranked-pip-active-you'
+                  : 'ranked-pip-active-opp'
+                : 'border-white/20 bg-slate-950/60'
+            }`}
+          />
         ))}
       </div>
     );
@@ -1541,7 +1835,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
 
   return (
     <div 
-      className={`w-screen h-[100dvh] flex flex-col bg-background overflow-hidden relative `}
+      className={`ranked-arena w-screen h-[100dvh] flex flex-col overflow-hidden relative`}
       data-level={oppUpgrades > 3 ? 3 : oppUpgrades}
       onMouseDown={(e) => {
         const t = e.target as HTMLElement;
@@ -1550,27 +1844,51 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
         inputRef.current?.focus();
       }}
     >
+      <div className="ranked-scanline-accent flex-none z-40" />
       <FlyingResourceOverlay ref={flyingResourceRef} />
       
-      {/* Top Bar / Scoreboard */}
-      <div className="flex justify-between items-center p-6 border-b border-slate-800 bg-slate-950/50">
-        <div className="flex items-center gap-6">
-          <div>
-            <div className="font-mono text-lg text-[var(--hot)] uppercase tracking-widest">{user.username}</div>
-            <div className="font-mono text-xs text-slate-500 uppercase tracking-widest mt-1">ELO: {(user as any).elo || 10}</div>
+      {/* Top Broadcast Scoreboard */}
+      <div className="relative z-30 flex justify-between items-center px-6 md:px-10 py-4 border-b border-white/10 bg-[#070a14]/75 backdrop-blur-xl">
+        <div className="flex items-center gap-5">
+          <div className="flex flex-col">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#22d3ee] shadow-[0_0_8px_#22d3ee]" />
+              <div className="font-mono text-base sm:text-lg font-bold text-white uppercase tracking-widest">
+                {user.username}
+              </div>
+            </div>
+            <div className="flex items-center gap-2 mt-0.5 font-mono text-[10px] uppercase tracking-widest">
+              <span style={{ color: myTier.color }}>{myTier.name}</span>
+              <span className="text-slate-600">·</span>
+              <span className="text-slate-400">{myElo} ELO</span>
+            </div>
           </div>
-          {renderDots(myScore)}
+          {renderDots(myScore, 'you')}
         </div>
         
-        <div className="text-center">
-          <div className="font-display text-2xl text-slate-400 uppercase tracking-widest">Round {currentRound + 1}</div>
+        <div className="flex flex-col items-center text-center">
+          <span className="font-mono text-[9px] uppercase tracking-[0.28em] text-[#ffe08a]/80">
+            Ranked Arena
+          </span>
+          <div className="font-display text-2xl sm:text-3xl ranked-gold-text uppercase tracking-widest leading-none mt-0.5">
+            Round {currentRound + 1}
+          </div>
         </div>
 
-        <div className="flex items-center gap-6 text-right">
-          {renderDots(oppScore)}
-          <div>
-            <div className="font-mono text-lg text-red-500 uppercase tracking-widest">{matchData.opponent.username}</div>
-            <div className="font-mono text-xs text-slate-500 uppercase tracking-widest mt-1">ELO: {matchData.opponent.elo}</div>
+        <div className="flex items-center gap-5 text-right">
+          {renderDots(oppScore, 'opp')}
+          <div className="flex flex-col items-end">
+            <div className="flex items-center gap-2">
+              <div className="font-mono text-base sm:text-lg font-bold text-white uppercase tracking-widest">
+                {matchData.opponent.username}
+              </div>
+              <span className="w-2 h-2 rounded-full bg-[#ff3b5c] shadow-[0_0_8px_#ff3b5c]" />
+            </div>
+            <div className="flex items-center gap-2 mt-0.5 font-mono text-[10px] uppercase tracking-widest">
+              <span className="text-slate-400">{matchData.opponent.elo} ELO</span>
+              <span className="text-slate-600">·</span>
+              <span style={{ color: oppTier.color }}>{oppTier.name}</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1622,21 +1940,43 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
           autoFocus
         />
 
-        {/* OPPONENT AREA HIDDEN */}
-{/* Center Divider - with timer shifted down */}
+        {/* Center Countdown Timer Ring */}
         <div className="absolute left-1/2 top-4 -translate-x-1/2 z-30 pointer-events-none flex flex-col justify-start">
-          {/* Explicit white separator line */}
-          {/* HIDDEN DIVIDER */}
-          
           {gameState === 'playing' && (
-            <div className="bg-background border-2 border-white rounded-full w-24 h-24 flex flex-col items-center justify-center font-display text-3xl text-slate-100 shadow-[0_0_20px_rgba(255,255,255,0.1)] z-30 pointer-events-auto relative">
+            <div className={`ranked-timer-ring ${isTimerDanger ? 'is-danger' : ''} rounded-full w-24 h-24 flex flex-col items-center justify-center relative pointer-events-auto`}>
+              <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 96 96">
+                <circle
+                  cx="48"
+                  cy="48"
+                  r={timerRadius}
+                  fill="none"
+                  stroke="rgba(255,255,255,0.08)"
+                  strokeWidth="4"
+                />
+                <circle
+                  cx="48"
+                  cy="48"
+                  r={timerRadius}
+                  fill="none"
+                  stroke={isTimerDanger ? '#ff3b5c' : '#f5c451'}
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                  strokeDasharray={timerCircumference}
+                  strokeDashoffset={oppAbilities.includes('joker3') ? 0 : timerDashOffset}
+                  style={{ transition: 'stroke-dashoffset 0.9s linear, stroke 0.3s ease' }}
+                />
+              </svg>
               {oppAbilities.includes('joker3') ? (
-                <div className="text-4xl text-slate-600 mt-2">???</div>
+                <div className="font-display text-3xl text-slate-400 relative z-10">???</div>
               ) : (
-                <>
-                  {timeLeft}
-                  <span className="text-xs text-[var(--hot)] font-mono mt-1">SEC</span>
-                </>
+                <div className="relative z-10 flex flex-col items-center leading-none">
+                  <span className={`font-display text-3xl tabular-nums ${isTimerDanger ? 'text-[#ff5c77]' : 'text-white'}`}>
+                    {timeLeft}
+                  </span>
+                  <span className={`text-[9px] font-mono uppercase tracking-widest mt-1 ${isTimerDanger ? 'text-[#ff3b5c]' : 'text-[#ffe08a]'}`}>
+                    SEC
+                  </span>
+                </div>
               )}
             </div>
           )}
@@ -1914,138 +2254,131 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
       {/* Bottom Stats & Right Side Characters */}
       {gameState === 'playing' && (
         <>
-          {/* Bottom Bar: Stats */}
-          <div className="fixed bottom-0 left-0 w-full px-12 py-6 flex justify-between items-end pointer-events-none z-30 bg-gradient-to-t from-background via-background/80 to-transparent">
-            {/* My Stats & Opponent Stats */}
+          {/* Bottom Bar: Esports Telemetry HUD Cards */}
+          <div className="fixed bottom-0 left-0 w-full px-6 md:px-10 py-5 flex justify-between items-end pointer-events-none z-30 bg-gradient-to-t from-[#05060c] via-[#05060c]/60 to-transparent">
             {(() => {
-              // When opponent activated blindness, the player is blinded (victim): both player and opponent stats show ???
-              // But for the player who activated this ability, stats are NOT masked with ???
               const isBlindMasked = oppAbilities.includes('joker2') || oppAbilities.includes('joker2_buffed');
 
               return (
                 <>
-                  <div className="flex flex-col gap-2 pointer-events-auto">
-                    <h3 className="font-display text-xl text-[var(--hot)] tracking-widest uppercase">You</h3>
-                    <div className="font-mono text-3xl text-white tracking-widest">
-                      {isBlindMasked ? '???' : myWpm} <span className="text-sm text-slate-500">WPM</span>
+                  <div className="ranked-glass-cyan rounded-2xl p-4 min-w-[210px] flex flex-col gap-2 pointer-events-auto">
+                    <div className="flex items-center justify-between gap-3">
+                      <h3 className="font-display text-lg text-[#67e8f9] tracking-widest uppercase">You</h3>
+                      <span className="font-mono text-[9px] uppercase tracking-widest px-1.5 py-0.5 rounded bg-[#22d3ee]/15 text-[#67e8f9] border border-[#22d3ee]/30">
+                        {myTier.name}
+                      </span>
+                    </div>
+                    <div className="font-mono text-3xl font-bold text-white tracking-wider leading-none">
+                      {isBlindMasked ? '???' : myWpm} <span className="text-xs text-[#67e8f9]/80 font-normal">WPM</span>
                     </div>
                     {myCia && (
-                      <div className="font-mono text-sm text-slate-400 tracking-widest">
+                      <div className="font-mono text-xs text-slate-400 tracking-widest">
                         {isBlindMasked ? (
                           <span className="text-slate-500">??? / ??? / ???</span>
                         ) : (
                           <>
                             <span className="text-emerald-400">{myCia.c}</span>/
-                            <span className="text-red-500">{myCia.i}</span>/
-                            <span className="text-amber-400">{myCia.a}</span>
+                            <span className="text-[#ff5c77]">{myCia.i}</span>/
+                            <span className="text-amber-300">{myCia.a}</span>
                           </>
                         )}
                       </div>
                     )}
                     {bribeActive ? (
-                      <div className="font-mono text-xs text-slate-300 flex items-center gap-3">
+                      <div className="font-mono text-[11px] text-slate-300 flex items-center gap-3">
                         <div className="flex items-center gap-1">
                           <CoinIcon className="w-3.5 h-3.5" glow />
-                          <span className="text-yellow-400 font-bold">{isBlindMasked ? '???' : myCoins} Coins</span>
+                          <span className="text-amber-300 font-bold">{isBlindMasked ? '???' : myCoins}</span>
                         </div>
                         <div className="flex items-center gap-1">
                           <HeartIcon className="w-3.5 h-3.5" glow />
-                          <span className="text-red-400 font-bold">{isBlindMasked ? '???' : myHearts} Hearts</span>
+                          <span className="text-rose-400 font-bold">{isBlindMasked ? '???' : myHearts}</span>
                         </div>
                       </div>
                     ) : (
-                      <div className="font-mono text-xs text-slate-500">{isBlindMasked ? '???' : `${myCharge}%`} Charge</div>
+                      <div className="font-mono text-[11px] text-[#ffe08a]">{isBlindMasked ? '???' : `${myCharge}%`} Charge</div>
                     )}
                     {myAbilities.includes('moneyguy2') && (
-                      <div className="font-mono text-xs text-yellow-400">Greed: -{greedPct}% coin costs ({goldCollected} gold)</div>
+                      <div className="font-mono text-[10px] text-amber-300">Greed: -{greedPct}% coins ({goldCollected} gold)</div>
                     )}
                     {oppAbilities.includes('moneyguy3') && (activeInflation.coinPct > 0 || activeInflation.heartPct > 0) && (
-                      <div className="font-mono text-xs text-red-400">Inflation: +{activeInflation.coinPct}% coins{activeInflation.heartPct > 0 ? `, +${activeInflation.heartPct}% hearts` : ''}</div>
+                      <div className="font-mono text-[10px] text-[#ff5c77]">Inflation: +{activeInflation.coinPct}% coins{activeInflation.heartPct > 0 ? `, +${activeInflation.heartPct}% hearts` : ''}</div>
                     )}
                     {(myAbilities.includes('helper1') || myAbilities.includes('helper1_buffed')) && (() => {
                       const isBuffedHelper = myAbilities.includes('helper1_buffed') || myBuffedAbilities.includes('helper1');
                       const pct = Math.min(50, (isBuffedHelper ? 10 : 5) + myCorrectWords * (isBuffedHelper ? 1 : 0.5));
                       return (
-                        <div className="font-mono text-xs text-emerald-400">
-                          Auto-Correct: {isBlindMasked ? '???' : `${pct.toFixed(1)}%`} ({myCorrectWords} words)
+                        <div className="font-mono text-[10px] text-emerald-400">
+                          Auto-Correct: {isBlindMasked ? '???' : `${pct.toFixed(1)}%`} ({myCorrectWords})
                         </div>
                       );
                     })()}
-                    
-                    <div className="flex flex-col gap-1 pt-2 border-t border-slate-800/80">
+                    <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 font-mono text-center">
                       <div>
-                        <div className="font-mono text-sm text-white tracking-widest">
-                          {isBlindMasked ? '???' : myRawWpm} <span className="text-[10px] text-slate-400">RAW WPM</span>
-                        </div>
-                        <div className="font-mono text-[9px] text-slate-500 tracking-tight">Speed before error penalties</div>
+                        <div className="text-xs font-bold text-white">{isBlindMasked ? '???' : myRawWpm}</div>
+                        <div className="text-[8px] text-slate-400 uppercase">Raw</div>
                       </div>
                       <div>
-                        <div className="font-mono text-sm text-white tracking-widest">
-                          {isBlindMasked ? '???' : `${myAccuracy}%`} <span className="text-[10px] text-slate-400">ACC</span>
-                        </div>
-                        <div className="font-mono text-[9px] text-slate-500 tracking-tight">Typing correctness</div>
+                        <div className="text-xs font-bold text-white">{isBlindMasked ? '???' : `${myAccuracy}%`}</div>
+                        <div className="text-[8px] text-slate-400 uppercase">Acc</div>
                       </div>
                       <div>
-                        <div className="font-mono text-sm text-white tracking-widest">
-                          {isBlindMasked ? '???' : `${myConsistency}%`} <span className="text-[10px] text-slate-400">CONSISTENCY</span>
-                        </div>
-                        <div className="font-mono text-[9px] text-slate-500 tracking-tight">How stable speed was</div>
+                        <div className="text-xs font-bold text-white">{isBlindMasked ? '???' : `${myConsistency}%`}</div>
+                        <div className="text-[8px] text-slate-400 uppercase">Con</div>
                       </div>
                     </div>
                   </div>
 
                   {/* Opponent Stats */}
-                  <div className="flex flex-col gap-2 text-right pointer-events-auto items-end">
-                    <h3 className="font-display text-xl text-red-500 tracking-widest uppercase">Opponent</h3>
-                    <div className="font-mono text-3xl text-white tracking-widest">
-                      {isBlindMasked ? '???' : oppWpm} <span className="text-sm text-slate-500">WPM</span>
+                  <div className="ranked-glass-crimson rounded-2xl p-4 min-w-[210px] flex flex-col gap-2 text-right pointer-events-auto items-end">
+                    <div className="flex items-center justify-between w-full gap-3">
+                      <span className="font-mono text-[9px] uppercase tracking-widest px-1.5 py-0.5 rounded bg-[#ff3b5c]/15 text-[#fda4af] border border-[#ff3b5c]/30">
+                        {oppTier.name}
+                      </span>
+                      <h3 className="font-display text-lg text-[#ff5c77] tracking-widest uppercase">Opponent</h3>
+                    </div>
+                    <div className="font-mono text-3xl font-bold text-white tracking-wider leading-none">
+                      {isBlindMasked ? '???' : oppWpm} <span className="text-xs text-[#fda4af]/80 font-normal">WPM</span>
                     </div>
                     {oppCia && (
-                      <div className="font-mono text-sm text-slate-400 tracking-widest">
+                      <div className="font-mono text-xs text-slate-400 tracking-widest">
                         {isBlindMasked ? (
                           <span className="text-slate-500">??? / ??? / ???</span>
                         ) : (
                           <>
                             <span className="text-emerald-400">{oppCia.c}</span>/
-                            <span className="text-red-500">{oppCia.i}</span>/
-                            <span className="text-amber-400">{oppCia.a}</span>
+                            <span className="text-[#ff5c77]">{oppCia.i}</span>/
+                            <span className="text-amber-300">{oppCia.a}</span>
                           </>
                         )}
                       </div>
                     )}
                     {bribeActive ? (
-                      <div className="font-mono text-xs text-slate-300 flex items-center gap-3 justify-end">
+                      <div className="font-mono text-[11px] text-slate-300 flex items-center gap-3 justify-end">
                         <div className="flex items-center gap-1">
                           <CoinIcon className="w-3.5 h-3.5" glow />
-                          <span className="text-yellow-400 font-bold">{isBlindMasked ? '???' : oppCoins} Coins</span>
+                          <span className="text-amber-300 font-bold">{isBlindMasked ? '???' : oppCoins}</span>
                         </div>
                         <div className="flex items-center gap-1">
                           <HeartIcon className="w-3.5 h-3.5" glow />
-                          <span className="text-red-400 font-bold">{isBlindMasked ? '???' : oppHearts} Hearts</span>
+                          <span className="text-rose-400 font-bold">{isBlindMasked ? '???' : oppHearts}</span>
                         </div>
                       </div>
                     ) : (
-                      <div className="font-mono text-xs text-slate-500">{isBlindMasked ? '???' : `${oppCharge}%`} Charge</div>
+                      <div className="font-mono text-[11px] text-[#fda4af]">{isBlindMasked ? '???' : `${oppCharge}%`} Charge</div>
                     )}
-
-                    <div className="flex flex-col gap-1 pt-2 border-t border-slate-800/80 items-end">
+                    <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 font-mono text-center w-full">
                       <div>
-                        <div className="font-mono text-sm text-white tracking-widest">
-                          {isBlindMasked ? '???' : oppRawWpm} <span className="text-[10px] text-slate-400">RAW WPM</span>
-                        </div>
-                        <div className="font-mono text-[9px] text-slate-500 tracking-tight">Speed before error penalties</div>
+                        <div className="text-xs font-bold text-white">{isBlindMasked ? '???' : oppRawWpm}</div>
+                        <div className="text-[8px] text-slate-400 uppercase">Raw</div>
                       </div>
                       <div>
-                        <div className="font-mono text-sm text-white tracking-widest">
-                          {isBlindMasked ? '???' : `${oppAccuracy}%`} <span className="text-[10px] text-slate-400">ACC</span>
-                        </div>
-                        <div className="font-mono text-[9px] text-slate-500 tracking-tight">Typing correctness</div>
+                        <div className="text-xs font-bold text-white">{isBlindMasked ? '???' : `${oppAccuracy}%`}</div>
+                        <div className="text-[8px] text-slate-400 uppercase">Acc</div>
                       </div>
                       <div>
-                        <div className="font-mono text-sm text-white tracking-widest">
-                          {isBlindMasked ? '???' : `${oppConsistency}%`} <span className="text-[10px] text-slate-400">CONSISTENCY</span>
-                        </div>
-                        <div className="font-mono text-[9px] text-slate-500 tracking-tight">How stable speed was</div>
+                        <div className="text-xs font-bold text-white">{isBlindMasked ? '???' : `${oppConsistency}%`}</div>
+                        <div className="text-[8px] text-slate-400 uppercase">Con</div>
                       </div>
                     </div>
                   </div>
@@ -2054,12 +2387,12 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
             })()}
           </div>
 
-          {/* Right Side Characters */}
+          {/* Right Side Character Medallions */}
           <div 
-            className="fixed right-4 top-[84px] bottom-[260px] flex flex-col justify-between items-end z-40 pointer-events-none"
+            className="fixed right-5 top-[88px] bottom-[230px] flex flex-col justify-between items-end z-40 pointer-events-none"
           >
-            {/* My Character(s) */}
             {selectedCharacters.map((charId, idx) => {
+              const accent = getCharacterAccent(charId);
               const charStyle: React.CSSProperties | undefined = 
                 charId === 'screwed'
                   ? { transform: 'scale(-2, 2)' }
@@ -2074,7 +2407,12 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
               return (
                 <div 
                   key={'my-'+idx} 
-                  className="w-[calc((100dvh-380px)/3)] h-[calc((100dvh-380px)/3)] shrink-0 rounded-full border-4 border-[var(--hot)]/50 bg-[var(--hot)]/10 overflow-hidden flex items-center justify-center shadow-[0_0_25px_var(--color-hot-soft)]"
+                  className="w-[calc((100dvh-360px)/3)] h-[calc((100dvh-360px)/3)] shrink-0 rounded-full overflow-hidden flex items-center justify-center"
+                  style={{
+                    border: `2px solid ${accent}aa`,
+                    background: `radial-gradient(circle at 50% 45%, ${accent}2e, rgba(7,10,20,0.92))`,
+                    boxShadow: `0 0 28px -4px ${accent}66, inset 0 0 18px ${accent}22`,
+                  }}
                 >
                   <AnimatedCharacter 
                     id={charId} 
@@ -2090,17 +2428,33 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
 
       {/* Overlays */}
       {gameState === 'waiting_ready' && (
-        <div className="absolute inset-0 bg-background/80 backdrop-blur-sm flex items-center justify-center z-20">
-          <div className="text-center space-y-6">
-            <h3 className="font-display text-4xl text-white uppercase tracking-widest">Round {currentRound + 1}</h3>
+        <div className="absolute inset-0 bg-[#05060c]/82 backdrop-blur-md flex items-center justify-center z-20 p-4">
+          <div className="ranked-glass-gold rounded-2xl p-8 sm:p-10 max-w-lg w-full text-center space-y-6">
+            <span className="inline-block px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-[0.26em] border border-[#f5c451]/45 bg-[#f5c451]/10 text-[#ffe08a]">
+              Round {currentRound + 1} · Ready Check
+            </span>
+            <div className="flex items-center justify-center gap-6">
+              <div className="flex-1 text-right">
+                <div className="font-display text-2xl text-[#67e8f9] uppercase tracking-wider truncate">{user.username}</div>
+                <div className="font-mono text-[10px] text-slate-400 uppercase tracking-widest">{myElo} ELO</div>
+              </div>
+              <span className="font-display text-3xl ranked-gold-text px-2">VS</span>
+              <div className="flex-1 text-left">
+                <div className="font-display text-2xl text-[#ff5c77] uppercase tracking-wider truncate">{matchData.opponent.username}</div>
+                <div className="font-mono text-[10px] text-slate-400 uppercase tracking-widest">{matchData.opponent.elo} ELO</div>
+              </div>
+            </div>
             {amIReady ? (
-              <p className="font-mono text-sm text-[var(--hot)] uppercase tracking-widest animate-pulse">Waiting for opponent...</p>
+              <div className="flex items-center justify-center gap-3 py-3">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#f5c451] animate-ping" />
+                <p className="font-mono text-xs text-[#ffe08a] uppercase tracking-widest">Waiting for opponent...</p>
+              </div>
             ) : (
               <button 
                 onClick={handleReady}
-                className="px-12 py-4 border-2 border-[var(--hot)] text-[var(--hot)] bg-[var(--hot)]/10 font-mono text-lg uppercase tracking-widest hover:bg-[var(--hot)] hover:text-black transition-colors rounded shadow-[0_0_20px_var(--color-hot-soft)]"
+                className="ranked-cta px-14 py-4 rounded-xl font-mono text-sm uppercase tracking-[0.2em] cursor-pointer"
               >
-                Ready
+                Ready Up
               </button>
             )}
           </div>
@@ -2110,37 +2464,48 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
 
 
       {gameState === 'round_finished' && (
-        <div className="absolute inset-0 bg-background/80 backdrop-blur-sm flex items-center justify-center z-20">
-          <div className="bg-slate-900 border border-slate-700 p-8 rounded flex flex-col items-center gap-6 max-w-md w-full">
-            <h3 className="font-display text-3xl text-[var(--hot)] uppercase tracking-widest">Upgrade Shop</h3>
+        <div className="absolute inset-0 bg-[#05060c]/84 backdrop-blur-md flex items-center justify-center z-20 p-4">
+          <div className="ranked-glass-gold rounded-2xl p-7 sm:p-8 flex flex-col items-center gap-5 max-w-xl w-full">
+            <div className="text-center">
+              <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#ffe08a]/80">
+                Between Rounds
+              </span>
+              <h3 className="font-display text-3xl sm:text-4xl ranked-gold-text uppercase tracking-widest mt-0.5">
+                Arena Armory
+              </h3>
+            </div>
             {bribeActive ? (
-              <div className="font-mono text-sm text-slate-300 flex items-center gap-5">
-                <div className="flex items-center gap-1.5">
+              <div className="font-mono text-xs text-slate-200 flex items-center flex-wrap justify-center gap-3">
+                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/35">
                   <CoinIcon className="w-4 h-4" glow />
-                  <span>Coins: <span className="text-yellow-400 font-bold">{myCoins}</span></span>
+                  <span className="text-amber-300 font-bold">{myCoins}</span>
                 </div>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/35">
                   <HeartIcon className="w-4 h-4" glow />
-                  <span>Hearts: <span className="text-red-400 font-bold">{myHearts}</span></span>
+                  <span className="text-rose-400 font-bold">{myHearts}</span>
                 </div>
-                <div className="text-[var(--hot)]">Charge: {myCharge}%</div>
+                <div className="px-3 py-1.5 rounded-full bg-[#22d3ee]/10 border border-[#22d3ee]/35 text-[#67e8f9] font-bold">
+                  {myCharge}% Charge
+                </div>
               </div>
             ) : (
-              <div className="font-mono text-sm text-slate-300">Available Charge: <span className="text-[var(--hot)]">{myCharge}%</span></div>
+              <div className="px-4 py-1.5 rounded-full bg-[#f5c451]/10 border border-[#f5c451]/35 font-mono text-xs text-slate-200">
+                Available Charge: <span className="text-[#ffe08a] font-bold">{myCharge}%</span>
+              </div>
             )}
-            <div className="flex w-full justify-between gap-8 mb-4">
-              <div className="flex-1 border border-slate-700 p-4 rounded bg-slate-800/50">
-                <div className="text-[var(--hot)] text-xs font-mono uppercase mb-2">You</div>
+            <div className="grid grid-cols-2 w-full gap-3">
+              <div className="ranked-glass-cyan p-3.5 rounded-xl">
+                <div className="text-[#67e8f9] text-[10px] font-mono uppercase tracking-widest mb-1.5">You</div>
                 <div className="flex justify-between text-xs font-mono text-slate-300">
-                  <span>Best: <span className="text-emerald-400">{myBestLetter || "-"}</span></span>
-                  <span>Worst: <span className="text-red-400">{myWorstLetter || "-"}</span></span>
+                  <span>Best: <span className="text-emerald-400 font-bold">{myBestLetter || "-"}</span></span>
+                  <span>Worst: <span className="text-[#ff5c77] font-bold">{myWorstLetter || "-"}</span></span>
                 </div>
               </div>
-              <div className="flex-1 border border-slate-700 p-4 rounded bg-slate-800/50">
-                <div className="text-red-400 text-xs font-mono uppercase mb-2">Opponent</div>
+              <div className="ranked-glass-crimson p-3.5 rounded-xl">
+                <div className="text-[#ff5c77] text-[10px] font-mono uppercase tracking-widest mb-1.5">Opponent</div>
                 <div className="flex justify-between text-xs font-mono text-slate-300">
-                  <span>Best: <span className="text-emerald-400">{oppBestLetter || "-"}</span></span>
-                  <span>Worst: <span className="text-red-400">{oppWorstLetter || "-"}</span></span>
+                  <span>Best: <span className="text-emerald-400 font-bold">{oppBestLetter || "-"}</span></span>
+                  <span>Worst: <span className="text-[#ff5c77] font-bold">{oppWorstLetter || "-"}</span></span>
                 </div>
               </div>
             </div>
@@ -2159,11 +2524,12 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
   };
 
   return (
-    <div className="grid grid-cols-3 gap-3 mb-6">
+    <div className="grid grid-cols-3 gap-2.5 mb-2">
       {shopAbilities.map(ability => {
         const hasIt = myAbilities.includes(ability.id) || (ability.id === 'gravity3' && eventHorizonUsed);
         const mgCost = getAbilityCost(ability.cost);
         const canAfford = canAffordAbility(ability.cost);
+        const accent = getCharacterAccent(ability.char);
 
         return (
           <button
@@ -2187,23 +2553,36 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
               }
             }}
             disabled={!canAfford || hasIt}
-            className={`w-full py-3 px-2 border border-slate-700 bg-slate-800 font-mono text-xs uppercase tracking-widest ${(!canAfford || hasIt) ? 'opacity-50' : 'hover:bg-slate-700 cursor-pointer'} transition-colors flex flex-col items-center justify-center gap-1 relative`}
+            className={`w-full py-3 px-2.5 rounded-xl font-mono text-[11px] uppercase tracking-wider transition-all flex flex-col items-center justify-center gap-1.5 relative ${
+              hasIt
+                ? 'bg-emerald-500/15 border border-emerald-400/50 text-emerald-300'
+                : !canAfford
+                  ? 'bg-slate-950/60 border border-white/10 text-slate-500 opacity-55 cursor-not-allowed'
+                  : 'bg-slate-900/90 border hover:-translate-y-0.5 cursor-pointer text-white'
+            }`}
+            style={
+              !hasIt && canAfford
+                ? { borderColor: `${accent}88`, boxShadow: `0 6px 20px -10px ${accent}99` }
+                : undefined
+            }
           >
-            <span className={hasIt ? "text-emerald-400" : ""}>
+            <span className="font-bold text-center leading-tight">
               {ability.id === 'helper3' && helperPickedExternalAbility
                 ? `Buyout (${ALL_ABILITIES.find(x => x.id === helperPickedExternalAbility)?.name || helperPickedExternalAbility})`
                 : ability.id === 'helper2' && removedOppAbility
                   ? `Cleanse (-${ALL_ABILITIES.find(x => x.id === removedOppAbility)?.name || removedOppAbility})`
                   : ability.name}
             </span>
-            {bribeActive ? (
-              <div className="flex gap-2 text-[9px]">
-                <span className="text-yellow-400">{mgCost.c}c</span>
-                <span className="text-red-400">{mgCost.h}h</span>
-                <span className="text-[var(--hot)]">or {ability.cost}</span>
+            {hasIt ? (
+              <span className="text-[9px] text-emerald-400 font-bold tracking-widest">Owned</span>
+            ) : bribeActive ? (
+              <div className="flex gap-1.5 text-[9px] flex-wrap justify-center">
+                <span className="text-amber-300">{mgCost.c}c</span>
+                <span className="text-rose-400">{mgCost.h}h</span>
+                <span className="text-[#ffe08a]">/{ability.cost}</span>
               </div>
             ) : (
-              <span className="text-[10px] text-[var(--hot)]">{ability.cost} Charge</span>
+              <span className="text-[10px]" style={{ color: canAfford ? '#ffe08a' : undefined }}>{ability.cost} Charge</span>
             )}
           </button>
         );
@@ -2212,69 +2591,82 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
   );
 })()}
               {myAbilities.length >= 3 && (
-                <div className="text-center font-mono text-sm text-emerald-400 uppercase tracking-widest">
+                <div className="text-center font-mono text-xs text-emerald-400 uppercase tracking-widest">
                   Max Upgrades Reached!
                 </div>
               )}
             </div>
 
-            <p className="font-mono text-xs text-slate-500 uppercase tracking-widest mt-4">Next round starting soon...</p>
+            <p className="font-mono text-[10px] text-slate-400 uppercase tracking-[0.22em] animate-pulse">
+              Next round starting soon...
+            </p>
           </div>
         </div>
       )}
 
-      {gameState === 'match_finished' && (
-        <div className="absolute inset-0 bg-background/90 backdrop-blur-md flex flex-col items-center justify-center z-30 gap-8">
-          <h2 className="font-display text-6xl text-white uppercase tracking-widest">
-            {matchWinner === (socket?.id || '') ? 'Victory' : 'Defeat'}
-          </h2>
-          <div className="flex items-center gap-12 font-mono text-lg uppercase tracking-widest">
-            <div className="text-center">
-              <div className="text-emerald-400 mb-2">You</div>
-              <div className="text-3xl text-white">{scores[socket?.id || ''] || 0}</div>
-              <div className={`text-xs mt-2 ${eloChanges[socket?.id || ''] > 0 ? 'text-emerald-400' : 'text-red-500'}`}>
-                {eloChanges[socket?.id || ''] > 0 ? '+' : ''}{eloChanges[socket?.id || '']} ELO
+      {gameState === 'match_finished' && (() => {
+        const didWin = matchWinner === (socket?.id || '');
+        const myDelta = eloChanges[socket?.id || ''] || 0;
+        const oppDelta = eloChanges[matchData.opponent.id] || 0;
+        return (
+          <div className="absolute inset-0 bg-[#05060c]/92 backdrop-blur-lg flex flex-col items-center justify-center z-30 p-6 gap-7">
+            <div className="text-center space-y-2">
+              <span className="inline-block px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-[0.26em] border border-white/15 bg-white/[0.04] text-slate-300">
+                Match Complete
+              </span>
+              <h2 className={`font-display text-6xl sm:text-7xl uppercase tracking-widest leading-none ${didWin ? 'ranked-gold-text' : 'ranked-crimson-text'}`}>
+                {didWin ? 'Victory' : 'Defeat'}
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 w-full max-w-2xl font-mono">
+              <div className="ranked-glass-cyan rounded-2xl p-6 text-center space-y-2">
+                <div className="text-[#67e8f9] text-xs uppercase tracking-widest font-bold">You · {user.username}</div>
+                <div className="font-display text-5xl text-white">{scores[socket?.id || ''] || 0}</div>
+                <div className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${myDelta >= 0 ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-400/40' : 'bg-[#ff3b5c]/15 text-[#ff5c77] border border-[#ff3b5c]/40'}`}>
+                  {myDelta > 0 ? '+' : ''}{myDelta} ELO
+                </div>
+                <div className="text-xs tracking-widest pt-2 border-t border-white/10">
+                  <span className="text-emerald-400">{myCia.c}</span>/
+                  <span className="text-[#ff5c77]">{myCia.i}</span>/
+                  <span className="text-amber-300">{myCia.a}</span>
+                </div>
+                <div className="text-[11px] text-slate-400">
+                  {myRawWpm} RAW WPM · {myAccuracy}% ACC · {myConsistency}% CON
+                </div>
               </div>
-              <div className="text-xs mt-2 font-mono tracking-widest">
-                <span className="text-emerald-400">{myCia.c}</span>/
-                <span className="text-red-500">{myCia.i}</span>/
-                <span className="text-amber-400">{myCia.a}</span>
-              </div>
-              <div className="text-[11px] mt-2 text-slate-400 font-mono flex flex-col gap-0.5">
-                <div>{myRawWpm} RAW WPM</div>
-                <div>{myAccuracy}% ACC &bull; {myConsistency}% CON</div>
+
+              <div className="ranked-glass-crimson rounded-2xl p-6 text-center space-y-2">
+                <div className="text-[#ff5c77] text-xs uppercase tracking-widest font-bold">{matchData.opponent.username}</div>
+                <div className="font-display text-5xl text-white">{scores[matchData.opponent.id] || 0}</div>
+                <div className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${oppDelta >= 0 ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-400/40' : 'bg-[#ff3b5c]/15 text-[#ff5c77] border border-[#ff3b5c]/40'}`}>
+                  {oppDelta > 0 ? '+' : ''}{oppDelta} ELO
+                </div>
+                <div className="text-xs tracking-widest pt-2 border-t border-white/10">
+                  <span className="text-emerald-400">{oppCia?.c ?? 0}</span>/
+                  <span className="text-[#ff5c77]">{oppCia?.i ?? 0}</span>/
+                  <span className="text-amber-300">{oppCia?.a ?? 0}</span>
+                </div>
+                <div className="text-[11px] text-slate-400">
+                  {oppRawWpm} RAW WPM · {oppAccuracy}% ACC · {oppConsistency}% CON
+                </div>
               </div>
             </div>
-            <div className="text-center">
-              <div className="text-red-500 mb-2">{matchData.opponent.username}</div>
-              <div className="text-3xl text-white">{scores[matchData.opponent.id] || 0}</div>
-              <div className={`text-xs mt-2 ${eloChanges[matchData.opponent.id] > 0 ? 'text-emerald-400' : 'text-red-500'}`}>
-                {eloChanges[matchData.opponent.id] > 0 ? '+' : ''}{eloChanges[matchData.opponent.id]} ELO
-              </div>
-              <div className="text-xs mt-2 font-mono tracking-widest">
-                <span className="text-emerald-400">{oppCia?.c ?? 0}</span>/
-                <span className="text-red-500">{oppCia?.i ?? 0}</span>/
-                <span className="text-amber-400">{oppCia?.a ?? 0}</span>
-              </div>
-              <div className="text-[11px] mt-2 text-slate-400 font-mono flex flex-col gap-0.5">
-                <div>{oppRawWpm} RAW WPM</div>
-                <div>{oppAccuracy}% ACC &bull; {oppConsistency}% CON</div>
-              </div>
-            </div>
+
+            <button 
+              onClick={() => {
+                setMatchData(null);
+                setScores({});
+                setMatchWinner(null);
+                setEloChanges({});
+              }}
+              className="ranked-cta px-10 py-3.5 rounded-xl font-mono text-xs uppercase tracking-[0.2em] cursor-pointer"
+            >
+              Back to Arena Lobby
+            </button>
           </div>
-          <button 
-            onClick={() => {
-              setMatchData(null);
-              setScores({});
-              setMatchWinner(null);
-              setEloChanges({});
-            }}
-            className="mt-8 px-8 py-3 border border-slate-500 text-slate-300 font-mono text-xs uppercase tracking-widest hover:bg-slate-800 hover:text-white transition-colors rounded cursor-pointer"
-          >
-            Back to Queue
-          </button>
-        </div>
-      )}
+        );
+      })()}
     </div>
   );
 }

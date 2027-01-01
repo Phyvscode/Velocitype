@@ -1,4 +1,4 @@
-import { Theme } from './themes';
+import { Theme, THEMES, DEFAULT_THEME } from './themes';
 
 export const THEME_STORAGE_KEY = 'velocitype_full_theme';
 
@@ -18,6 +18,9 @@ export function saveStoredTheme(themeName: string | null): void {
 
 let currentFullThemeStyleTag: HTMLStyleElement | null = null;
 
+// Guard selector so global theme rules never clobber Ranked Arena, Theme Picker cards, or excluded elements.
+const SCOPE = ':not(.ranked-arena):not(.ranked-arena *):not(.theme-preview-card):not(.theme-preview-card *):not(.exclude-theme)';
+
 export const applyFullTheme = (theme: Theme | null, persist: boolean = true) => {
   if (typeof document === 'undefined') return;
 
@@ -30,50 +33,123 @@ export const applyFullTheme = (theme: Theme | null, persist: boolean = true) => 
     }
   }
 
+  const active = theme ?? DEFAULT_THEME;
+
   if (theme) {
-    // If a theme is selected, it overrides everything via CSS specificity and variables
-    currentFullThemeStyleTag.innerHTML = `
-      :root, html, body, #root, .bg-background {
-        background: ${theme.bgColor} !important;
-        background-color: ${theme.bgColor} !important;
-        background-image: none !important;
+    const isLight = Boolean(theme.isLight);
+    const panelBg = isLight
+      ? `color-mix(in srgb, ${theme.surfaceColor} 92%, ${theme.bgColor} 8%)`
+      : `color-mix(in srgb, ${theme.surfaceColor} 88%, transparent)`;
+    const panelAltBg = isLight
+      ? theme.surfaceAltColor
+      : `color-mix(in srgb, ${theme.surfaceAltColor} 90%, ${theme.textColor} 4%)`;
+    const hoverBg = isLight
+      ? `color-mix(in srgb, ${theme.surfaceAltColor} 80%, ${theme.mainColor} 10%)`
+      : `color-mix(in srgb, ${theme.surfaceColor} 82%, ${theme.textColor} 14%)`;
+    const keyCapMix = isLight ? '#1e293b' : '#000000';
+    const keySideMix = isLight ? '#0f172a' : '#000000';
+    const lightExtras = isLight
+      ? `
+      .bg-black\\/60${SCOPE}, .bg-black\\/50${SCOPE} {
+        background-color: rgba(20, 24, 36, 0.38) !important;
       }
-      
-      .text-slate-100, .text-slate-200, .text-slate-300, .text-white, .hover\\:text-white:hover {
+      input${SCOPE}, select${SCOPE}, textarea${SCOPE} {
+        color: ${theme.textColor} !important;
+        background-color: ${theme.surfaceColor} !important;
+        border-color: ${theme.borderColor} !important;
+      }
+      input::placeholder${SCOPE}, textarea::placeholder${SCOPE} {
+        color: ${theme.subColor} !important;
+      }
+      .shadow-xl${SCOPE}, .shadow-2xl${SCOPE} {
+        box-shadow: 0 18px 48px -18px rgba(20, 24, 36, 0.16), 0 4px 16px -4px rgba(20, 24, 36, 0.08) !important;
+      }
+      `
+      : '';
+
+    currentFullThemeStyleTag.innerHTML = `
+      :root {
+        --background: ${theme.bgColor};
+        --theme-bg: ${theme.bgColor};
+        --panel: ${theme.surfaceColor};
+        --card: ${theme.surfaceColor};
+        --popover: ${theme.surfaceColor};
+        --secondary: ${theme.surfaceAltColor};
+        --border: ${theme.borderColor};
+        --input: ${theme.borderColor};
+        --hot: ${theme.mainColor};
+        --ember: ${theme.secondaryColor};
+        --hot-soft: ${theme.mainColor}40;
+        --theme-caret: ${theme.caretColor};
+        --theme-sub: ${theme.subColor};
+        --theme-text: ${theme.typedColor};
+        --theme-error: ${theme.errorColor};
+        --foreground: ${theme.textColor};
+        --glow-hot: 0 0 28px ${theme.mainColor}55;
+        --key-cap: color-mix(in srgb, ${theme.mainColor} 84%, ${keyCapMix} 16%);
+        --key-cap-top: color-mix(in srgb, ${theme.mainColor} 92%, #ffffff 8%);
+        --key-side: color-mix(in srgb, ${theme.mainColor} 58%, ${keySideMix} 42%);
+        --key-text: ${theme.keyTextColor};
+        --key-glow: ${theme.mainColor}66;
+      }
+
+      html, body, #root {
+        background-color: ${theme.bgColor} !important;
+        background-image: ${theme.bgGradient} !important;
+        background-attachment: fixed !important;
+        color: ${theme.textColor};
+      }
+
+      .bg-background:not(.ranked-arena):not(.ranked-arena *):not(.theme-preview-card):not(.theme-preview-card *) {
+        background-color: ${theme.bgColor} !important;
+        background-image: ${theme.bgGradient} !important;
+        background-attachment: fixed !important;
+      }
+
+      .text-slate-100${SCOPE},
+      .text-slate-200${SCOPE},
+      .text-slate-300${SCOPE},
+      .text-white${SCOPE},
+      .hover\\:text-white:hover${SCOPE} {
         color: ${theme.textColor} !important;
       }
 
-      .text-slate-400, .text-slate-500, .text-slate-600 {
+      .text-slate-400${SCOPE},
+      .text-slate-500${SCOPE},
+      .text-slate-600${SCOPE} {
         color: ${theme.subColor} !important;
       }
 
-      .border-slate-800, .border-slate-700 {
-        border-color: color-mix(in srgb, ${theme.subColor} 30%, transparent) !important;
+      .border-slate-800${SCOPE},
+      .border-slate-700${SCOPE},
+      .border-slate-800\\/80${SCOPE},
+      .border-slate-700\\/50${SCOPE},
+      .border-white\\/10${SCOPE} {
+        border-color: ${theme.borderColor} !important;
       }
 
-      [class*="bg-slate-900"], [class*="bg-slate-950"] {
-        background-color: color-mix(in srgb, ${theme.bgColor} 95%, ${theme.textColor} 5%) !important;
+      [class*="bg-slate-900"]${SCOPE},
+      [class*="bg-slate-950"]${SCOPE},
+      .bg-\\[\\#15171e\\]\\/50${SCOPE} {
+        background-color: ${panelBg} !important;
       }
 
-      [class*="bg-slate-800"] {
-        background-color: color-mix(in srgb, ${theme.bgColor} 85%, ${theme.textColor} 15%) !important;
+      [class*="bg-slate-800"]${SCOPE} {
+        background-color: ${panelAltBg} !important;
       }
 
-      [class*="hover:bg-slate-800"]:hover {
-        background-color: color-mix(in srgb, ${theme.bgColor} 75%, ${theme.textColor} 25%) !important;
+      [class*="hover:bg-slate-800"]:hover${SCOPE},
+      [class*="hover:bg-slate-700"]:hover${SCOPE} {
+        background-color: ${hoverBg} !important;
       }
-      
-      :root {
-        --theme-bg: ${theme.bgColor};
-        --hot: ${theme.mainColor};
-        --ember: ${theme.mainColor};
-        --hot-soft: ${theme.mainColor}33;
-        --theme-caret: ${theme.caretColor};
-        --theme-sub: ${theme.subColor};
-        --theme-text: ${theme.mainColor};
-        --theme-error: ${theme.errorColor};
+
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: color-mix(in srgb, ${theme.mainColor} 45%, transparent);
       }
+
+      ${lightExtras}
     `;
+
     const root = document.documentElement;
     root.style.removeProperty('--hot');
     root.style.removeProperty('--ember');
@@ -82,7 +158,6 @@ export const applyFullTheme = (theme: Theme | null, persist: boolean = true) => 
     root.style.removeProperty('--text-bg');
     root.style.removeProperty('--text-fill');
   } else {
-    // Revert full theme
     currentFullThemeStyleTag.innerHTML = '';
   }
 
@@ -91,17 +166,19 @@ export const applyFullTheme = (theme: Theme | null, persist: boolean = true) => 
   }
 
   window.dispatchEvent(new Event('storage'));
-  window.dispatchEvent(new CustomEvent('fullThemeChanged', { detail: theme ? theme.name : null }));
+  window.dispatchEvent(new CustomEvent('fullThemeChanged', { detail: active.name }));
 };
 
 export function initializeActiveFullTheme(): void {
   const themeName = getStoredTheme();
   if (themeName) {
-    import('./themes').then(({ THEMES }) => {
-      const t = THEMES.find(x => x.name === themeName);
-      if (t) {
-        applyFullTheme(t, false);
-      }
-    });
+    const match = THEMES.find((x) => x.name.toLowerCase() === themeName.toLowerCase());
+    if (match) {
+      applyFullTheme(match, false);
+      return;
+    }
+    // Stale theme name from an older theme list — clear it and apply the signature default.
+    saveStoredTheme(null);
   }
+  applyFullTheme(DEFAULT_THEME, false);
 }

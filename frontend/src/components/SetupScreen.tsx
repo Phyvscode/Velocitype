@@ -7,6 +7,7 @@ import { api } from '@/lib/api';
 import { parseFile, extractSentences, type ParsedDocument } from '@/lib/fileParser';
 import { generateSentences } from '@/lib/quotes';
 import LiveKeyboard, { getKeyLabel } from './LiveKeyboard';
+import '../ranked.css';
 import VersusModeSetup from './VersusModeSetup';
 import { ProfileOrb } from './ProfileOrb';
 import VirtualKeyboardConnector from './VirtualKeyboardConnector';
@@ -1365,17 +1366,20 @@ export default function SetupScreen({
 
             {activeMode === 'versus' && (
               <div className="pt-8">
-                <div className="flex flex-col md:flex-row gap-6 w-full max-w-2xl mx-auto">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl mx-auto">
                   <button
                     onClick={onOpenCasual}
-                    className="flex-1 group relative p-8 border border-slate-800 rounded-lg bg-slate-900/30 hover:bg-slate-800/50 hover:border-[var(--hot)] transition-all duration-300 text-left overflow-hidden"
+                    className="group relative p-7 border border-slate-800 rounded-xl bg-slate-900/40 hover:bg-slate-800/50 hover:border-[var(--hot)] transition-all duration-300 text-left overflow-hidden flex flex-col justify-between cursor-pointer"
                   >
                     <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 group-hover:scale-110 transition-all duration-500">
                       <svg viewBox="0 0 24 24" className="w-24 h-24 text-[var(--hot)]" fill="currentColor"><path d="M12 2L2 22h20L12 2zm0 6l5.5 11h-11L12 8z"/></svg>
                     </div>
                     <div className="relative z-10">
+                      <span className="inline-block mb-3 px-2.5 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-widest border border-slate-700 text-slate-400">
+                        Lobbies
+                      </span>
                       <h3 className="font-display text-2xl tracking-widest text-[var(--hot)] uppercase mb-2">Casual</h3>
-                      <p className="font-mono text-xs text-slate-400 leading-relaxed uppercase tracking-widest">Create public or private lobbies to race against friends and strangers in a relaxed environment.</p>
+                      <p className="font-mono text-xs text-slate-400 leading-relaxed">Create public or private lobbies to race friends and strangers in a relaxed environment.</p>
                     </div>
                   </button>
 
@@ -1387,27 +1391,67 @@ export default function SetupScreen({
                         onOpenRanked();
                       }
                     }}
-                    className="flex-1 group relative p-8 border border-slate-800 rounded-lg bg-slate-900/30 hover:bg-slate-800/50 hover:border-[var(--hot)] transition-all duration-300 text-left overflow-hidden"
+                    className="ranked-entry-card group relative p-7 rounded-xl text-left overflow-hidden flex flex-col justify-between cursor-pointer"
                   >
-                    <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 group-hover:scale-110 transition-all duration-500">
-                      <svg viewBox="0 0 24 24" className="w-24 h-24 text-[var(--hot)]" fill="currentColor"><path d="M12 2L2 22h20L12 2zm0 4.5L16.5 17h-9L12 6.5z"/></svg>
+                    <div
+                      aria-hidden="true"
+                      className="absolute top-0 left-0 right-0 h-[2px] exclude-theme"
+                      style={{
+                        background: 'linear-gradient(90deg, #22d3ee, #f5c451, #ff3b5c)',
+                      }}
+                    />
+                    <div className="absolute -top-2 -right-2 p-4 opacity-15 group-hover:opacity-30 group-hover:scale-110 transition-all duration-500">
+                      <svg viewBox="0 0 24 24" className="w-28 h-28 exclude-theme" fill="#f5c451">
+                        <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z" />
+                      </svg>
                     </div>
                     <div className="relative z-10">
-                      <h3 className="font-display text-2xl tracking-widest text-[var(--hot)] uppercase mb-2">Ranked</h3>
-                      <p className="font-mono text-xs text-slate-400 leading-relaxed uppercase tracking-widest">Matchmake against players of similar skill, earn ELO, and climb the global leaderboards.</p>
+                      <span
+                        className="inline-flex items-center gap-1.5 mb-3 px-2.5 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-widest font-bold exclude-theme"
+                        style={{
+                          background: 'rgba(245, 196, 81, 0.16)',
+                          border: '1px solid rgba(245, 196, 81, 0.5)',
+                          color: '#ffe08a',
+                          textShadow: 'none',
+                        }}
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#f5c451] animate-pulse" />
+                        Competitive · ELO
+                      </span>
+                      <h3
+                        className="font-display text-3xl tracking-widest uppercase mb-2 ranked-gold-text exclude-theme"
+                        style={{ textShadow: 'none' }}
+                      >
+                        Ranked
+                      </h3>
+                      <p
+                        className="font-mono text-xs leading-relaxed exclude-theme"
+                        style={{ color: '#cbd5e1', textShadow: 'none' }}
+                      >
+                        Enter the Championship Arena. Draft 3 champions, out-type rivals, unleash abilities, and climb the ELO ladder.
+                      </p>
+                      <div
+                        className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest font-bold exclude-theme"
+                        style={{ color: '#f5c451', textShadow: 'none' }}
+                      >
+                        Enter Arena <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
+                      </div>
                     </div>
                   </button>
 
-<button
+                  <button
                     onClick={onOpenRankedTest}
-                    className="flex-1 group relative p-8 border border-slate-800 rounded-lg bg-slate-900/30 hover:bg-slate-800/50 hover:border-[var(--hot)] transition-all duration-300 text-left overflow-hidden"
+                    className="group relative p-7 border border-slate-800 rounded-xl bg-slate-900/40 hover:bg-slate-800/50 hover:border-cyan-400/70 transition-all duration-300 text-left overflow-hidden flex flex-col justify-between cursor-pointer"
                   >
                     <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 group-hover:scale-110 transition-all duration-500">
-                      <svg viewBox="0 0 24 24" className="w-24 h-24 text-[var(--hot)]" fill="currentColor"><path d="M12 2L2 22h20L12 2zm0 4.5L16.5 17h-9L12 6.5z"/></svg>
+                      <svg viewBox="0 0 24 24" className="w-24 h-24 text-cyan-400" fill="currentColor"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg>
                     </div>
                     <div className="relative z-10">
-                      <h3 className="font-display text-2xl tracking-widest text-[var(--hot)] uppercase mb-2">Ranked Sandbox</h3>
-                      <p className="font-mono text-xs text-slate-400 leading-relaxed uppercase tracking-widest">Matchmake against players of similar skill, earn ELO, and climb the global leaderboards.</p>
+                      <span className="inline-block mb-3 px-2.5 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-widest border border-cyan-500/40 text-cyan-300 bg-cyan-500/10">
+                        Practice · Lab
+                      </span>
+                      <h3 className="font-display text-2xl tracking-widest text-cyan-300 uppercase mb-2">Ranked Sandbox</h3>
+                      <p className="font-mono text-xs text-slate-400 leading-relaxed">Test every champion, trigger abilities on demand, control AI speeds, and preview both POVs.</p>
                     </div>
                   </button>
                 </div>

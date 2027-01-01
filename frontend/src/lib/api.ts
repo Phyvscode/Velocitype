@@ -100,10 +100,17 @@ class ApiClient {
       headers['Authorization'] = `Bearer ${token}`;
     }
 
-    const response = await fetch(`${API_URL}${endpoint}`, {
-      ...options,
-      headers,
-    });
+    let response: Response;
+    try {
+      response = await fetch(`${API_URL}${endpoint}`, {
+        ...options,
+        headers,
+      });
+    } catch {
+      throw new Error(
+        `Cannot connect to the Velocitype server (${API_URL}). Please make sure the backend is running on port 5000.`
+      );
+    }
 
     const data = await response.json().catch(() => ({}));
 
