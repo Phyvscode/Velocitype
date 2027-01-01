@@ -216,7 +216,6 @@
       radial-gradient(960px 540px at 50% 62%, rgba(255, 42, 133, 0.22), transparent 62%),
       radial-gradient(800px 460px at 14% 12%, rgba(124, 58, 237, 0.22), transparent 60%),
       radial-gradient(760px 420px at 88% 18%, rgba(0, 240, 255, 0.14), transparent 62%);
-    background-attachment: fixed;
   }
 }
 
@@ -240,7 +239,7 @@
 }
 
 h1, h2, h3, h4, h5, h6, p, span:not(.exclude-theme), a, label, li, code, strong, em, b, i, button:not(.exclude-theme), input:not(.exclude-theme), select:not(.exclude-theme), textarea:not(.exclude-theme), td, th {
-  text-shadow: 0 0 var(--text-glow-blur, 0px) var(--hot) !important;
+  text-shadow: var(--text-glow-shadow, none) !important;
 }
 
 span.gold-raised-char,

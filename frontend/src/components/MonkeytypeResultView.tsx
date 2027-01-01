@@ -218,7 +218,7 @@ export default function MonkeytypeResultView({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl font-mono text-xs uppercase tracking-widest text-slate-300 hover:text-[var(--hot)] hover:border-[var(--hot)] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[var(--border)] bg-slate-900/85 font-mono text-xs uppercase tracking-widest text-slate-300 hover:text-[var(--hot)] hover:border-[var(--hot)] transition-colors cursor-pointer"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -233,7 +233,7 @@ export default function MonkeytypeResultView({
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="inline-flex items-center rounded-xl border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl overflow-hidden font-mono text-[10px] uppercase tracking-widest">
+          <div className="inline-flex items-center rounded-xl border border-[var(--border)] bg-slate-900/85 overflow-hidden font-mono text-[10px] uppercase tracking-widest">
             <button
               type="button"
               disabled={!onPrev}
@@ -273,7 +273,7 @@ export default function MonkeytypeResultView({
       </div>
 
       {/* Primary Monkeytype Results Panel */}
-      <div className="rounded-2xl border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl p-5 sm:p-7 space-y-6">
+      <div className="rounded-2xl border border-[var(--border)] bg-slate-900/85 p-5 sm:p-7 space-y-6">
         <div className="grid grid-cols-1 lg:grid-cols-[190px_1fr] gap-6 items-center">
           {/* Left Hero Stats (Monkeytype WPM & ACC column) */}
           <div className="flex flex-row lg:flex-col justify-around lg:justify-center gap-5 lg:gap-6 lg:pr-4 lg:border-r lg:border-[var(--border)]">
@@ -592,7 +592,7 @@ export default function MonkeytypeResultView({
                 {/* Floating Glass Tooltip */}
                 {hovered && (
                   <div
-                    className="pointer-events-none absolute top-2 z-20 rounded-xl border border-[var(--border)] bg-slate-950/90 backdrop-blur-md px-3 py-2 font-mono text-[11px] shadow-xl min-w-[130px]"
+                    className="pointer-events-none absolute top-2 z-20 rounded-xl border border-[var(--border)] bg-slate-950/95 px-3 py-2 font-mono text-[11px] shadow-xl min-w-[130px]"
                     style={{
                       left:
                         hovered.x / svgW > 0.68
@@ -747,7 +747,7 @@ export default function MonkeytypeResultView({
       {(insights || (cia && ciaTotal > 0)) && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {insights && (
-            <div className="rounded-2xl border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl p-5 grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="rounded-2xl border border-[var(--border)] bg-slate-900/85 p-5 grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-widest text-slate-400 block">Peak WPM</span>
                 <span className="font-display text-2xl text-[var(--hot)] tabular-nums">{insights.peakWpm}</span>
@@ -773,7 +773,7 @@ export default function MonkeytypeResultView({
           )}
 
           {cia && ciaTotal > 0 && (
-            <div className="rounded-2xl border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl p-5 flex flex-col justify-center gap-3">
+            <div className="rounded-2xl border border-[var(--border)] bg-slate-900/85 p-5 flex flex-col justify-center gap-3">
               <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-slate-400">
                 <span>Keystroke Distribution</span>
                 <span className="tabular-nums">{ciaTotal} total</span>
@@ -816,7 +816,7 @@ export default function MonkeytypeResultView({
 
       {/* Typed Words Breakdown */}
       {typedWords.length > 0 && (
-        <div className="rounded-2xl border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl p-5 space-y-4">
+        <div className="rounded-2xl border border-[var(--border)] bg-slate-900/85 p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h4 className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-400">
               Typed Words Breakdown

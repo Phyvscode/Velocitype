@@ -207,40 +207,54 @@ export default function ThemeBackdrop({ themeId, preview = false }: ThemeBackdro
               ))}
             </g>
 
-            {/* Smoothly scrolling horizontal magenta perspective lines (no sub-pixel moire) */}
+            {/* Horizontal magenta perspective lines (static in preview cards for zero CPU) */}
             <g stroke="#ff2a85" strokeWidth="1.4">
-              {SYNTHWAVE_H_LINES.map((offset, i) => (
-                <line key={i} x1="0" y1="425" x2="1200" y2="425" strokeOpacity="0">
-                  <animate
-                    attributeName="y1"
-                    values="425;700"
-                    dur="4.8s"
-                    begin={`-${(offset * 4.8).toFixed(2)}s`}
-                    repeatCount="indefinite"
-                    calcMode="spline"
-                    keySplines="0.55 0 0.9 0.45"
-                    keyTimes="0;1"
-                  />
-                  <animate
-                    attributeName="y2"
-                    values="425;700"
-                    dur="4.8s"
-                    begin={`-${(offset * 4.8).toFixed(2)}s`}
-                    repeatCount="indefinite"
-                    calcMode="spline"
-                    keySplines="0.55 0 0.9 0.45"
-                    keyTimes="0;1"
-                  />
-                  <animate
-                    attributeName="stroke-opacity"
-                    values="0.06;0.58;0.18"
-                    keyTimes="0;0.55;1"
-                    dur="4.8s"
-                    begin={`-${(offset * 4.8).toFixed(2)}s`}
-                    repeatCount="indefinite"
-                  />
-                </line>
-              ))}
+              {preview
+                ? SYNTHWAVE_H_LINES.map((offset, i) => {
+                    const y = 425 + Math.pow(offset, 1.8) * 275;
+                    return (
+                      <line
+                        key={i}
+                        x1="0"
+                        y1={y}
+                        x2="1200"
+                        y2={y}
+                        strokeOpacity={0.18 + offset * 0.42}
+                      />
+                    );
+                  })
+                : SYNTHWAVE_H_LINES.map((offset, i) => (
+                    <line key={i} x1="0" y1="425" x2="1200" y2="425" strokeOpacity="0">
+                      <animate
+                        attributeName="y1"
+                        values="425;700"
+                        dur="4.8s"
+                        begin={`-${(offset * 4.8).toFixed(2)}s`}
+                        repeatCount="indefinite"
+                        calcMode="spline"
+                        keySplines="0.55 0 0.9 0.45"
+                        keyTimes="0;1"
+                      />
+                      <animate
+                        attributeName="y2"
+                        values="425;700"
+                        dur="4.8s"
+                        begin={`-${(offset * 4.8).toFixed(2)}s`}
+                        repeatCount="indefinite"
+                        calcMode="spline"
+                        keySplines="0.55 0 0.9 0.45"
+                        keyTimes="0;1"
+                      />
+                      <animate
+                        attributeName="stroke-opacity"
+                        values="0.06;0.58;0.18"
+                        keyTimes="0;0.55;1"
+                        dur="4.8s"
+                        begin={`-${(offset * 4.8).toFixed(2)}s`}
+                        repeatCount="indefinite"
+                      />
+                    </line>
+                  ))}
             </g>
 
             {/* Crisp glowing horizon beam */}
@@ -301,13 +315,7 @@ export default function ThemeBackdrop({ themeId, preview = false }: ThemeBackdro
     case 'paper-and-ink':
       return (
         <div className={`${cls} tb-paper-ink`} aria-hidden="true">
-          <svg className="tb-pi-grain" width="100%" height="100%">
-            <filter id={`pi-noise-${sfx}`}>
-              <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
-              <feColorMatrix type="saturate" values="0" />
-            </filter>
-            <rect width="100%" height="100%" filter={`url(#pi-noise-${sfx})`} opacity="0.065" />
-          </svg>
+          <div className="tb-layer tb-pi-grain" />
           <div className="tb-layer tb-pi-rules" />
           <div className="tb-layer tb-pi-vignette" />
           <svg className="tb-pi-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" fill="none">

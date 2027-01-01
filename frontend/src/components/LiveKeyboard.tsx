@@ -17,7 +17,7 @@ export const getKeyLabel = (e: KeyboardEvent | React.KeyboardEvent) => {
   if (e.key === "Alt") return "LALT";
 
   return e.key.toUpperCase();
-};3
+};
 
 interface LiveKeyboardProps {
   activeKeys: Set<string>;
@@ -62,7 +62,7 @@ const flatKeys = rows.flat();
 /** Depth of the extruded key sides, in px. */
 const DEPTH = 14;
 
-function Key({ def, active }: { def: KeyDef; active: boolean }) {
+const Key = React.memo(function Key({ def, active }: { def: KeyDef; active: boolean }) {
   return (
     <div
       style={{
@@ -118,9 +118,9 @@ function Key({ def, active }: { def: KeyDef; active: boolean }) {
       </div>
     </div>
   );
-}
+});
 
-export default function LiveKeyboard({ activeKeys }: LiveKeyboardProps) {
+const LiveKeyboard = React.memo(function LiveKeyboard({ activeKeys }: LiveKeyboardProps) {
   return (
     <div className="w-full max-w-7xl mx-auto" style={{ transformStyle: "preserve-3d" }}>
       <div
@@ -151,4 +151,6 @@ export default function LiveKeyboard({ activeKeys }: LiveKeyboardProps) {
       </div>
     </div>
   );
-}
+});
+
+export default LiveKeyboard;

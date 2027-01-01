@@ -164,6 +164,7 @@ export default function GameScreen({ config, onFinish, onQuit, onProgress, hideH
   const startTimeRef = useRef<number | null>(null);
   const letterStatesRef = useRef<number[]>([]);
   const globalCiaRef = useRef({ c: 0, i: 0, a: 0 });
+  const lastCiaRef = useRef({ c: 0, i: 0, a: 0 });
   const [ciaState, setCiaState] = useState({ c: 0, i: 0, a: 0 });
 
   // Per-second Monkeytype-style telemetry refs
@@ -233,6 +234,7 @@ export default function GameScreen({ config, onFinish, onQuit, onProgress, hideH
     if (!started) return;
     startTimeRef.current = performance.now();
     let animFrameId: number;
+    let lastUiTick = 0;
     const isWordsMode = (config as any).limitMode === 'words';
     
     const update = () => {
@@ -255,7 +257,11 @@ export default function GameScreen({ config, onFinish, onQuit, onProgress, hideH
       }
       
       timeLeftRef.current = newT;
-      setTimeLeft(newT);
+      // Throttle timer state updates to ~12 Hz to avoid 60fps full-screen re-renders during typing
+      if (shouldFinish || now - lastUiTick >= 80) {
+        lastUiTick = now;
+        setTimeLeft(newT);
+      }
       
       // Calculate WPM
       const timeElapsed = isWordsMode ? newT : duration - newT;
@@ -292,7 +298,12 @@ export default function GameScreen({ config, onFinish, onQuit, onProgress, hideH
         }
       }
       
-      setCiaState({ ...globalCiaRef.current });
+      const cia = globalCiaRef.current;
+      const prevCia = lastCiaRef.current;
+      if (cia.c !== prevCia.c || cia.i !== prevCia.i || cia.a !== prevCia.a) {
+        lastCiaRef.current = { c: cia.c, i: cia.i, a: cia.a };
+        setCiaState({ c: cia.c, i: cia.i, a: cia.a });
+      }
 
       if (shouldFinish) {
         finish();
@@ -395,7 +406,12 @@ export default function GameScreen({ config, onFinish, onQuit, onProgress, hideH
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     // Visual keyboard capture
     const key = getKeyLabel(e);
-    setActiveKeys(prev => new Set(prev).add(key));
+    setActiveKeys(prev => {
+      if (prev.has(key)) return prev;
+      const next = new Set(prev);
+      next.add(key);
+      return next;
+    });
 
     if (e.key === 'Backspace' && typed === '') {
       e.preventDefault();
@@ -410,6 +426,7 @@ export default function GameScreen({ config, onFinish, onQuit, onProgress, hideH
   const handleKeyUp = (e: React.KeyboardEvent<HTMLInputElement>) => {
     const key = getKeyLabel(e);
     setActiveKeys(prev => {
+      if (!prev.has(key)) return prev;
       const next = new Set(prev);
       next.delete(key);
       return next;

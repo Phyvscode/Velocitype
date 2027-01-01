@@ -54,12 +54,12 @@ export default function FullThemeModal({ isOpen, onClose }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-md p-4 animate-in fade-in duration-200"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-5xl max-h-[88vh] flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--panel)]/95 shadow-2xl overflow-hidden"
-        style={{ backdropFilter: 'blur(22px)' }}
+        className="w-full max-w-5xl max-h-[88vh] flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--panel)] shadow-2xl overflow-hidden"
+        
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

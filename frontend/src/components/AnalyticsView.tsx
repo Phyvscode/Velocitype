@@ -206,7 +206,7 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
   // Guest with no local games yet
   if (!user && history.length === 0 && !loading) {
     return (
-      <div className="rounded-2xl border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl p-8 sm:p-10 text-center space-y-5">
+      <div className="rounded-2xl border border-[var(--border)] bg-slate-900/85 p-8 sm:p-10 text-center space-y-5">
         <div className="w-14 h-14 mx-auto rounded-2xl border border-[var(--hot)]/40 bg-[var(--hot)]/10 flex items-center justify-center text-[var(--hot)]">
           <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7" />
@@ -325,25 +325,25 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
 
       {/* KPI Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-2xl border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl p-5 flex flex-col gap-1.5">
+        <div className="rounded-2xl border border-[var(--border)] bg-slate-900/85 p-5 flex flex-col gap-1.5">
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">Best WPM</span>
           <span className="font-display text-3xl sm:text-4xl tracking-wider text-[var(--hot)] tabular-nums">
             {computedStats.bestWpm}
           </span>
         </div>
-        <div className="rounded-2xl border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl p-5 flex flex-col gap-1.5">
+        <div className="rounded-2xl border border-[var(--border)] bg-slate-900/85 p-5 flex flex-col gap-1.5">
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">Avg WPM</span>
           <span className="font-display text-3xl sm:text-4xl tracking-wider text-slate-100 tabular-nums">
             {computedStats.avgWpm}
           </span>
         </div>
-        <div className="rounded-2xl border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl p-5 flex flex-col gap-1.5">
+        <div className="rounded-2xl border border-[var(--border)] bg-slate-900/85 p-5 flex flex-col gap-1.5">
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">Avg Accuracy</span>
           <span className="font-display text-3xl sm:text-4xl tracking-wider text-slate-100 tabular-nums">
             {computedStats.avgAccuracy}%
           </span>
         </div>
-        <div className="rounded-2xl border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl p-5 flex flex-col gap-1">
+        <div className="rounded-2xl border border-[var(--border)] bg-slate-900/85 p-5 flex flex-col gap-1">
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">Games Played</span>
           <span className="font-display text-3xl sm:text-4xl tracking-wider text-slate-100 tabular-nums">
             {computedStats.totalGames}
@@ -355,7 +355,7 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
       </div>
 
       {/* Interactive Speed Trend Chart */}
-      <div className="rounded-2xl border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl p-6 space-y-4">
+      <div className="rounded-2xl border border-[var(--border)] bg-slate-900/85 p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="font-display text-xl uppercase tracking-widest text-slate-100">
@@ -462,7 +462,7 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
       </div>
 
       {/* Full Clickable Game History */}
-      <div className="rounded-2xl border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl p-5 sm:p-6 space-y-4">
+      <div className="rounded-2xl border border-[var(--border)] bg-slate-900/85 p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <h3 className="font-display text-xl uppercase tracking-widest text-slate-100">

@@ -38,11 +38,11 @@ export const applyFullTheme = (theme: Theme | null, persist: boolean = true) => 
   if (theme) {
     const isLight = Boolean(theme.isLight);
     const panelBg = isLight
-      ? `color-mix(in srgb, ${theme.surfaceColor} 90%, ${theme.bgColor} 10%)`
-      : `color-mix(in srgb, ${theme.surfaceColor} 82%, transparent)`;
+      ? `color-mix(in srgb, ${theme.surfaceColor} 94%, ${theme.bgColor} 6%)`
+      : `color-mix(in srgb, ${theme.surfaceColor} 88%, transparent)`;
     const modalSurfaceBg = isLight
-      ? `color-mix(in srgb, ${theme.surfaceColor} 95%, transparent)`
-      : `color-mix(in srgb, ${theme.surfaceColor} 92%, transparent)`;
+      ? `color-mix(in srgb, ${theme.surfaceColor} 96%, transparent)`
+      : `color-mix(in srgb, ${theme.surfaceColor} 94%, transparent)`;
     const panelAltBg = isLight
       ? theme.surfaceAltColor
       : `color-mix(in srgb, ${theme.surfaceAltColor} 86%, ${theme.textColor} 4%)`;
@@ -99,16 +99,13 @@ export const applyFullTheme = (theme: Theme | null, persist: boolean = true) => 
       html, body, #root {
         background-color: ${theme.bgColor} !important;
         background-image: ${theme.bgGradient} !important;
-        background-attachment: fixed !important;
         color: ${theme.textColor};
       }
 
-      /* Modals & Configure overlay keep a frosted solid surface so they remain legible above the living backdrop */
+      /* Modals & Configure overlay keep a clean solid surface so they remain legible without expensive backdrop blur */
       .bg-background:not(.ranked-arena):not(.ranked-arena *):not(.theme-preview-card):not(.theme-preview-card *) {
         background-color: ${modalSurfaceBg} !important;
         background-image: none !important;
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
       }
 
       .text-slate-100${SCOPE},

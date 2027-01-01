@@ -206,7 +206,12 @@ function App() {
     
     const applyGlow = () => {
       const config = getLayoutConfig();
-      document.documentElement.style.setProperty('--text-glow-blur', `${config.textGlow || 0}px`);
+      const blur = config.textGlow || 0;
+      document.documentElement.style.setProperty('--text-glow-blur', `${blur}px`);
+      document.documentElement.style.setProperty(
+        '--text-glow-shadow',
+        blur > 0 ? `0 0 ${blur}px var(--hot)` : 'none'
+      );
       document.documentElement.style.setProperty('--bg-glow-opacity', `${(config.bgGlow ?? 10) / 100}`);
     };
     

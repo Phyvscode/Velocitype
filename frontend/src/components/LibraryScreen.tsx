@@ -57,7 +57,7 @@ export default function LibraryScreen({ onBack, onOpenAuth }: Props) {
         <div className="flex items-center justify-between gap-4">
           <button
             onClick={onBack}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl text-xs font-mono uppercase tracking-widest text-slate-300 hover:text-[var(--hot)] hover:border-[var(--hot)] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[var(--border)] bg-slate-900/85 text-xs font-mono uppercase tracking-widest text-slate-300 hover:text-[var(--hot)] hover:border-[var(--hot)] transition-colors cursor-pointer"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -65,7 +65,7 @@ export default function LibraryScreen({ onBack, onOpenAuth }: Props) {
             Back
           </button>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl text-slate-300 font-mono text-[10px] uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-slate-900/85 text-slate-300 font-mono text-[10px] uppercase tracking-widest">
             <svg className="w-3.5 h-3.5 text-[var(--hot)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
             </svg>
@@ -84,7 +84,7 @@ export default function LibraryScreen({ onBack, onOpenAuth }: Props) {
         </div>
 
         {!user ? (
-          <div className="text-center py-14 px-8 rounded-2xl bg-slate-900/55 backdrop-blur-xl border border-[var(--border)] space-y-5">
+          <div className="text-center py-14 px-8 rounded-2xl bg-slate-900/85 border border-[var(--border)] space-y-5">
             <div className="w-14 h-14 mx-auto rounded-2xl border border-[var(--hot)]/40 bg-[var(--hot)]/10 flex items-center justify-center text-[var(--hot)]">
               <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
@@ -128,7 +128,7 @@ export default function LibraryScreen({ onBack, onOpenAuth }: Props) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search your saved words..."
-                className="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-900/55 backdrop-blur-xl border border-[var(--border)] focus:border-[var(--hot)] focus:outline-none transition-colors text-slate-100 font-mono text-sm"
+                className="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-900/85 border border-[var(--border)] focus:border-[var(--hot)] focus:outline-none transition-colors text-slate-100 font-mono text-sm"
               />
             </div>
 
@@ -143,7 +143,7 @@ export default function LibraryScreen({ onBack, onOpenAuth }: Props) {
                 Loading saved words...
               </div>
             ) : filtered.length === 0 ? (
-              <div className="text-center py-16 px-6 rounded-2xl bg-slate-900/55 backdrop-blur-xl border border-[var(--border)] text-slate-400 space-y-2">
+              <div className="text-center py-16 px-6 rounded-2xl bg-slate-900/85 border border-[var(--border)] text-slate-400 space-y-2">
                 <p className="font-display text-xl uppercase tracking-wider text-slate-200">
                   {words.length === 0 ? 'No saved words yet' : 'No matches found'}
                 </p>
@@ -158,7 +158,7 @@ export default function LibraryScreen({ onBack, onOpenAuth }: Props) {
                 {filtered.map((w) => (
                   <div
                     key={w.id}
-                    className="group rounded-2xl bg-slate-900/55 backdrop-blur-xl p-5 border border-[var(--border)] hover:border-[var(--hot)]/60 transition-all flex flex-col gap-2"
+                    className="group rounded-2xl bg-slate-900/85 p-5 border border-[var(--border)] hover:border-[var(--hot)]/60 transition-all flex flex-col gap-2"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <h3 className="text-lg font-bold font-mono capitalize text-[var(--hot)]">

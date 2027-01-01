@@ -342,7 +342,7 @@ export default function SetupScreen({
   const renderKeyRowsAndFilters = () => (
     <>
       {/* 1. Key Rows Card Grid */}
-      <div className="rounded-2xl border border-[var(--border)] bg-slate-900/50 backdrop-blur-xl p-5 sm:p-6 space-y-4">
+      <div className="rounded-2xl border border-[var(--border)] bg-slate-900/80 p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
@@ -417,7 +417,7 @@ export default function SetupScreen({
       </div>
 
       {/* 2. Custom Letters & Extra Affixes */}
-      <div className="rounded-2xl border border-[var(--border)] bg-slate-900/50 backdrop-blur-xl p-5 sm:p-6">
+      <div className="rounded-2xl border border-[var(--border)] bg-slate-900/80 p-5 sm:p-6">
         <div className="grid md:grid-cols-2 gap-6">
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-3">
@@ -1080,7 +1080,7 @@ export default function SetupScreen({
               window.dispatchEvent(new Event('ai_webcam_toggled'));
             }
           }}
-          className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border)] bg-slate-900/60 backdrop-blur-xl text-[10px] font-mono uppercase tracking-widest cursor-pointer hover:border-[var(--hot)] transition-colors whitespace-nowrap"
+          className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border)] bg-slate-900/85 text-[10px] font-mono uppercase tracking-widest cursor-pointer hover:border-[var(--hot)] transition-colors whitespace-nowrap"
         >
           <span
             className={`w-1.5 h-1.5 rounded-full ${
@@ -1378,7 +1378,7 @@ export default function SetupScreen({
               <button
                 type="button"
                 onClick={() => navigateMode(null)}
-                className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl font-mono text-xs uppercase tracking-widest text-slate-300 hover:text-[var(--hot)] hover:border-[var(--hot)] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-[var(--border)] bg-slate-900/85 font-mono text-xs uppercase tracking-widest text-slate-300 hover:text-[var(--hot)] hover:border-[var(--hot)] transition-colors cursor-pointer"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -1389,7 +1389,7 @@ export default function SetupScreen({
                 </span>
               </button>
 
-              <div className="flex items-center gap-1 p-1 rounded-xl border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl overflow-x-auto max-w-full">
+              <div className="flex items-center gap-1 p-1 rounded-xl border border-[var(--border)] bg-slate-900/85 overflow-x-auto max-w-full">
                 {navTabs.map((tab) => {
                   const isActive = activeMode === tab.id || (tab.id === 'statistics' && activeMode === 'graph');
                   return (
@@ -1491,7 +1491,7 @@ export default function SetupScreen({
                         key={card.title}
                         type="button"
                         onClick={card.onClick}
-                        className="group rounded-2xl border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl p-6 text-left hover:border-[var(--hot)] hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col justify-between gap-5"
+                        className="group rounded-2xl border border-[var(--border)] bg-slate-900/85 p-6 text-left hover:border-[var(--hot)] hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col justify-between gap-5"
                       >
                         <div className="flex items-start justify-between gap-4">
                           <div className="w-12 h-12 rounded-xl border border-[var(--hot)]/40 bg-[var(--hot)]/10 flex items-center justify-center text-[var(--hot)] group-hover:scale-105 transition-transform">
@@ -1527,7 +1527,7 @@ export default function SetupScreen({
                   <div className="space-y-5">
                     {renderKeyRowsAndFilters()}
 
-                    <div className="rounded-2xl border border-[var(--border)] bg-slate-900/50 backdrop-blur-xl p-5 sm:p-6 space-y-4">
+                    <div className="rounded-2xl border border-[var(--border)] bg-slate-900/80 p-5 sm:p-6 space-y-4">
                       <div>
                         <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
                           3. Word Length Range
@@ -1545,7 +1545,7 @@ export default function SetupScreen({
                 {activeMode === 'file' && (
                   <div className="space-y-5">
                     {/* 1. Drag & Drop Upload Card */}
-                    <div className="rounded-2xl border border-[var(--border)] bg-slate-900/50 backdrop-blur-xl p-5 sm:p-6 space-y-4">
+                    <div className="rounded-2xl border border-[var(--border)] bg-slate-900/80 p-5 sm:p-6 space-y-4">
                       <div className="flex items-center justify-between gap-2">
                         <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
                           1. Upload Document
@@ -1600,7 +1600,7 @@ export default function SetupScreen({
                     </div>
 
                     {/* 2. Sentence Order Segmented Cards */}
-                    <div className="rounded-2xl border border-[var(--border)] bg-slate-900/50 backdrop-blur-xl p-5 sm:p-6 space-y-4">
+                    <div className="rounded-2xl border border-[var(--border)] bg-slate-900/80 p-5 sm:p-6 space-y-4">
                       <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
                         2. Sentence Order
                       </h2>
@@ -1654,7 +1654,7 @@ export default function SetupScreen({
 
                     {/* 3. Page Range */}
                     <div
-                      className={`rounded-2xl border border-[var(--border)] bg-slate-900/50 backdrop-blur-xl p-5 sm:p-6 space-y-4 transition-opacity ${
+                      className={`rounded-2xl border border-[var(--border)] bg-slate-900/80 p-5 sm:p-6 space-y-4 transition-opacity ${
                         !parsedDoc || parsedDoc.isTextFile ? 'opacity-50 pointer-events-none' : ''
                       }`}
                     >
@@ -1751,7 +1751,7 @@ export default function SetupScreen({
                     {renderKeyRowsAndFilters()}
 
                     {/* AI Sentence Theme Card */}
-                    <div className="rounded-2xl border border-[var(--border)] bg-slate-900/50 backdrop-blur-xl p-5 sm:p-6 space-y-4">
+                    <div className="rounded-2xl border border-[var(--border)] bg-slate-900/80 p-5 sm:p-6 space-y-4">
                       <div>
                         <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
                           3. AI Topic Generation (Optional)
@@ -1798,7 +1798,7 @@ export default function SetupScreen({
                       </div>
                     </div>
 
-                    <div className="rounded-2xl border border-[var(--border)] bg-slate-900/50 backdrop-blur-xl p-5 sm:p-6 space-y-4">
+                    <div className="rounded-2xl border border-[var(--border)] bg-slate-900/80 p-5 sm:p-6 space-y-4">
                       <div>
                         <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
                           4. Sentence Word Count
@@ -1818,7 +1818,7 @@ export default function SetupScreen({
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl">
                       <button
                         onClick={onOpenCasual}
-                        className="group relative p-7 border border-[var(--border)] rounded-2xl bg-slate-900/50 backdrop-blur-xl hover:border-[var(--hot)] hover:-translate-y-1 transition-all duration-300 text-left overflow-hidden flex flex-col justify-between cursor-pointer"
+                        className="group relative p-7 border border-[var(--border)] rounded-2xl bg-slate-900/80 hover:border-[var(--hot)] hover:-translate-y-1 transition-all duration-300 text-left overflow-hidden flex flex-col justify-between cursor-pointer"
                       >
                         <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 group-hover:scale-110 transition-all duration-500">
                           <svg viewBox="0 0 24 24" className="w-24 h-24 text-[var(--hot)]" fill="currentColor">
@@ -1896,7 +1896,7 @@ export default function SetupScreen({
 
                       <button
                         onClick={onOpenRankedTest}
-                        className="group relative p-7 border border-[var(--border)] rounded-2xl bg-slate-900/50 backdrop-blur-xl hover:border-cyan-400/70 hover:-translate-y-1 transition-all duration-300 text-left overflow-hidden flex flex-col justify-between cursor-pointer"
+                        className="group relative p-7 border border-[var(--border)] rounded-2xl bg-slate-900/80 hover:border-cyan-400/70 hover:-translate-y-1 transition-all duration-300 text-left overflow-hidden flex flex-col justify-between cursor-pointer"
                       >
                         <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 group-hover:scale-110 transition-all duration-500">
                           <svg viewBox="0 0 24 24" className="w-24 h-24 text-cyan-400" fill="currentColor">
@@ -1922,7 +1922,7 @@ export default function SetupScreen({
 
               {/* Sticky Right Launch Console */}
               {showLaunchConsole && (
-                <aside className="lg:sticky lg:top-6 rounded-2xl border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl p-6 flex flex-col items-center gap-6">
+                <aside className="lg:sticky lg:top-6 rounded-2xl border border-[var(--border)] bg-slate-900/85 p-6 flex flex-col items-center gap-6">
                   {activeMode === 'words' &&
                     renderDurationSelector(
                       2,
