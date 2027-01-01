@@ -1,5 +1,17 @@
 import mongoose, { Schema, Document } from 'mongoose';
 
+export interface ITimelinePoint {
+  sec: number;
+  wpm: number;
+  raw: number;
+  errors: number;
+}
+
+export interface ITypedWordEntry {
+  word: string;
+  correct: boolean;
+}
+
 export interface ITestResult extends Document {
   user: mongoose.Types.ObjectId;
   wpm: number;
@@ -12,9 +24,29 @@ export interface ITestResult extends Document {
   mode?: string;
   rows: string[];
   cia?: { c: number; i: number; a: number };
+  timeline?: ITimelinePoint[];
+  typedWords?: ITypedWordEntry[];
   createdAt: Date;
   updatedAt: Date;
 }
+
+const timelinePointSchema = new Schema<ITimelinePoint>(
+  {
+    sec: { type: Number, required: true, min: 0 },
+    wpm: { type: Number, required: true, min: 0 },
+    raw: { type: Number, required: true, min: 0 },
+    errors: { type: Number, required: true, min: 0 },
+  },
+  { _id: false }
+);
+
+const typedWordSchema = new Schema<ITypedWordEntry>(
+  {
+    word: { type: String, required: true },
+    correct: { type: Boolean, required: true },
+  },
+  { _id: false }
+);
 
 const testResultSchema = new Schema<ITestResult>(
   {
@@ -76,6 +108,14 @@ const testResultSchema = new Schema<ITestResult>(
       c: { type: Number, default: 0 },
       i: { type: Number, default: 0 },
       a: { type: Number, default: 0 },
+    },
+    timeline: {
+      type: [timelinePointSchema],
+      default: undefined,
+    },
+    typedWords: {
+      type: [typedWordSchema],
+      default: undefined,
     },
   },
   {

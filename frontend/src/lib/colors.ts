@@ -1,4 +1,4 @@
-import { Theme, THEMES, DEFAULT_THEME } from './themes';
+import { Theme, DEFAULT_THEME, getThemeByName } from './themes';
 
 export const THEME_STORAGE_KEY = 'velocitype_full_theme';
 
@@ -38,11 +38,14 @@ export const applyFullTheme = (theme: Theme | null, persist: boolean = true) => 
   if (theme) {
     const isLight = Boolean(theme.isLight);
     const panelBg = isLight
-      ? `color-mix(in srgb, ${theme.surfaceColor} 92%, ${theme.bgColor} 8%)`
-      : `color-mix(in srgb, ${theme.surfaceColor} 88%, transparent)`;
+      ? `color-mix(in srgb, ${theme.surfaceColor} 90%, ${theme.bgColor} 10%)`
+      : `color-mix(in srgb, ${theme.surfaceColor} 82%, transparent)`;
+    const modalSurfaceBg = isLight
+      ? `color-mix(in srgb, ${theme.surfaceColor} 95%, transparent)`
+      : `color-mix(in srgb, ${theme.surfaceColor} 92%, transparent)`;
     const panelAltBg = isLight
       ? theme.surfaceAltColor
-      : `color-mix(in srgb, ${theme.surfaceAltColor} 90%, ${theme.textColor} 4%)`;
+      : `color-mix(in srgb, ${theme.surfaceAltColor} 86%, ${theme.textColor} 4%)`;
     const hoverBg = isLight
       ? `color-mix(in srgb, ${theme.surfaceAltColor} 80%, ${theme.mainColor} 10%)`
       : `color-mix(in srgb, ${theme.surfaceColor} 82%, ${theme.textColor} 14%)`;
@@ -51,7 +54,7 @@ export const applyFullTheme = (theme: Theme | null, persist: boolean = true) => 
     const lightExtras = isLight
       ? `
       .bg-black\\/60${SCOPE}, .bg-black\\/50${SCOPE} {
-        background-color: rgba(20, 24, 36, 0.38) !important;
+        background-color: rgba(20, 24, 36, 0.34) !important;
       }
       input${SCOPE}, select${SCOPE}, textarea${SCOPE} {
         color: ${theme.textColor} !important;
@@ -100,10 +103,12 @@ export const applyFullTheme = (theme: Theme | null, persist: boolean = true) => 
         color: ${theme.textColor};
       }
 
+      /* Modals & Configure overlay keep a frosted solid surface so they remain legible above the living backdrop */
       .bg-background:not(.ranked-arena):not(.ranked-arena *):not(.theme-preview-card):not(.theme-preview-card *) {
-        background-color: ${theme.bgColor} !important;
-        background-image: ${theme.bgGradient} !important;
-        background-attachment: fixed !important;
+        background-color: ${modalSurfaceBg} !important;
+        background-image: none !important;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
       }
 
       .text-slate-100${SCOPE},
@@ -166,15 +171,15 @@ export const applyFullTheme = (theme: Theme | null, persist: boolean = true) => 
   }
 
   window.dispatchEvent(new Event('storage'));
-  window.dispatchEvent(new CustomEvent('fullThemeChanged', { detail: active.name }));
+  window.dispatchEvent(new CustomEvent('fullThemeChanged', { detail: active.id }));
 };
 
 export function initializeActiveFullTheme(): void {
   const themeName = getStoredTheme();
   if (themeName) {
-    const match = THEMES.find((x) => x.name.toLowerCase() === themeName.toLowerCase());
-    if (match) {
-      applyFullTheme(match, false);
+    const resolved = getThemeByName(themeName);
+    if (resolved.name.toLowerCase() === themeName.toLowerCase() || resolved.id === themeName.toLowerCase()) {
+      applyFullTheme(resolved, false);
       return;
     }
     // Stale theme name from an older theme list — clear it and apply the signature default.

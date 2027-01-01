@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 
 import type { TypedWord } from './GameScreen';
 import { fetchMeaning, meaningToText, type MeaningResult } from '@/lib/dictionary';
-import { api } from '@/lib/api';
+import { api, type TimelinePoint, type TestHistoryEntry } from '@/lib/api';
 import { useAuth } from '@/contexts/AuthContext';
 import type { RowKey } from '@/lib/words';
 
@@ -11,6 +11,10 @@ interface Props {
   duration: number;
   rows?: RowKey[];
   cia?: {c: number, i: number, a: number};
+  mode?: string;
+  rawWpm?: number;
+  consistency?: number;
+  timeline?: TimelinePoint[];
   onPlayAgain: () => void;
   onHome: () => void;
 }
@@ -23,7 +27,7 @@ interface WordState {
   saving: boolean;
 }
 
-export default function ResultsScreen({ typed, duration, rows, cia, onPlayAgain, onHome }: Props) {
+export default function ResultsScreen({ typed, duration, rows, cia, mode, rawWpm, consistency, timeline, onPlayAgain, onHome }: Props) {
   const { user, refreshUser } = useAuth();
   const [selected, setSelected] = useState<string | null>(null);
   const [states, setStates] = useState<Record<string, WordState>>({});
@@ -47,26 +51,61 @@ export default function ResultsScreen({ typed, duration, rows, cia, onPlayAgain,
     }
   }, [wpm]);
 
-  // Save result to MongoDB backend via Node.js API
+  // Save result to MongoDB backend via Node.js API (or localStorage for guests)
   useEffect(() => {
-    if (user && !resultSavedRef.current && duration > 0) {
+    if (!resultSavedRef.current && duration > 0) {
       resultSavedRef.current = true;
-      api
-        .saveResult({
-          wpm,
-          accuracy,
-          correctCount,
-          totalWords: typed.length,
-          correctChars,
-          duration,
-          rows,
-          cia,
-          typed: typed.map((t) => ({ word: t.word, correct: t.correct })),
-        })
-        .then(() => refreshUser())
-        .catch((err) => console.error('Failed to auto-save test result to backend:', err));
+      const safeDuration = Math.max(1, Math.round(duration));
+      const cleanMode = mode || 'words';
+      const typedPayload = typed.map((t) => ({ word: t.word, correct: t.correct }));
+
+      if (user) {
+        api
+          .saveResult({
+            wpm,
+            rawWpm,
+            accuracy,
+            consistency,
+            correctCount,
+            totalWords: typed.length,
+            correctChars,
+            duration: safeDuration,
+            mode: cleanMode,
+            rows,
+            cia,
+            typed: typedPayload,
+            timeline,
+          })
+          .then(() => refreshUser())
+          .catch((err) => console.error('Failed to auto-save test result to backend:', err));
+      } else if (typeof window !== 'undefined') {
+        try {
+          const key = 'velocitype_guest_history';
+          const existing: TestHistoryEntry[] = JSON.parse(localStorage.getItem(key) || '[]');
+          const entry: TestHistoryEntry = {
+            _id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            wpm,
+            rawWpm,
+            accuracy,
+            consistency,
+            correctCount,
+            totalWords: typed.length,
+            duration: safeDuration,
+            mode: cleanMode,
+            rows,
+            cia,
+            timeline,
+            typedWords: typedPayload.slice(0, 500),
+            createdAt: new Date().toISOString(),
+          };
+          const next = [entry, ...(Array.isArray(existing) ? existing : [])].slice(0, 50);
+          localStorage.setItem(key, JSON.stringify(next));
+        } catch {
+          // ignore localStorage quota errors
+        }
+      }
     }
-  }, [user, wpm, accuracy, correctCount, correctChars, typed, duration, rows, cia, refreshUser]);
+  }, [user, wpm, rawWpm, accuracy, consistency, correctCount, correctChars, typed, duration, mode, rows, cia, timeline, refreshUser]);
 
   const ensureState = (word: string): WordState => {
     if (states[word]) return states[word];
@@ -126,7 +165,7 @@ export default function ResultsScreen({ typed, duration, rows, cia, onPlayAgain,
   const selectedState = selected ? states[selected] : undefined;
 
   return (
-    <div className="h-[100dvh] w-full bg-background text-slate-100 p-4 sm:p-8 flex flex-col overflow-hidden">
+    <div className="h-[100dvh] w-full bg-transparent text-slate-100 p-4 sm:p-8 flex flex-col overflow-hidden">
       <div className="max-w-5xl w-full mx-auto flex-1 min-h-0 flex flex-col">
         {/* Header / stats */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">

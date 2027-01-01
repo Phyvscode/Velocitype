@@ -3,13 +3,14 @@ import { THEMES, DEFAULT_THEME, Theme, ThemeCategory } from '@/lib/themes';
 import { applyFullTheme, getStoredTheme } from '@/lib/colors';
 import { api } from '@/lib/api';
 import { useAuth } from '@/contexts/AuthContext';
+import ThemeBackdrop from '@/components/ThemeBackdrop';
 
 interface Props {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const CATEGORIES: Array<'All' | ThemeCategory> = ['All', 'Signature', 'Neon', 'Luxury', 'Calm', 'Light'];
+const CATEGORIES: Array<'All' | ThemeCategory> = ['All', 'Neon', 'Atmospheric', 'Cosmic', 'Artisan', 'Light'];
 
 export default function FullThemeModal({ isOpen, onClose }: Props) {
   const { user } = useAuth();
@@ -155,6 +156,10 @@ export default function FullThemeModal({ isOpen, onClose }: Props) {
                         : '0 12px 28px -18px rgba(0, 0, 0, 0.85)',
                   }}
                 >
+                  {/* Living Art-Directed Background Preview */}
+                  <ThemeBackdrop themeId={t.id} preview />
+
+                  <div className="relative z-10">
                   {/* Top Row: Name + Category + Active */}
                   <div className="flex items-start justify-between gap-3 mb-2">
                     <div className="min-w-0">
@@ -286,6 +291,7 @@ export default function FullThemeModal({ isOpen, onClose }: Props) {
                     >
                       {t.mainColor.toUpperCase()}
                     </span>
+                  </div>
                   </div>
                 </button>
               );

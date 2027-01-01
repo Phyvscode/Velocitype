@@ -30,6 +30,7 @@ export const saveResult = async (req: AuthRequest, res: Response): Promise<Respo
       rows,
       cia,
       typed,
+      timeline,
     } = req.body;
 
     const numDuration = Number(duration);
@@ -46,7 +47,7 @@ export const saveResult = async (req: AuthRequest, res: Response): Promise<Respo
     if (Array.isArray(typed) && typed.length > 0 && typed.length <= 5000) {
       finalTotalWords = typed.length;
       const validCorrectWords = typed.filter(
-        (t: any) => t && typeof t.word === 'string' && t.word.length <= 60 && Boolean(t.correct)
+        (t: any) => t && typeof t.word === 'string' && t.word.length <= 600 && Boolean(t.correct)
       );
       finalCorrectCount = validCorrectWords.length;
       const chars = validCorrectWords.reduce((sum: number, t: any) => sum + t.word.trim().length, 0);
@@ -136,6 +137,28 @@ export const saveResult = async (req: AuthRequest, res: Response): Promise<Respo
           }
         : undefined;
 
+    const cleanTimeline = Array.isArray(timeline)
+      ? timeline
+          .slice(0, 3600)
+          .filter((pt: any) => pt && typeof pt === 'object')
+          .map((pt: any) => ({
+            sec: Math.min(3600, Math.max(0, Math.round(Number(pt.sec) || 0))),
+            wpm: Math.min(450, Math.max(0, Math.round(Number(pt.wpm) || 0))),
+            raw: Math.min(600, Math.max(0, Math.round(Number(pt.raw) || 0))),
+            errors: Math.min(500, Math.max(0, Math.round(Number(pt.errors) || 0))),
+          }))
+      : undefined;
+
+    const cleanTypedWords = Array.isArray(typed)
+      ? typed
+          .slice(0, 500)
+          .filter((t: any) => t && typeof t.word === 'string')
+          .map((t: any) => ({
+            word: String(t.word).slice(0, 600),
+            correct: Boolean(t.correct),
+          }))
+      : undefined;
+
     const result = await TestResult.create({
       user: req.user._id,
       wpm: computedWpm,
@@ -154,6 +177,8 @@ export const saveResult = async (req: AuthRequest, res: Response): Promise<Respo
       mode: cleanMode,
       rows: cleanRows,
       cia: cleanCia,
+      timeline: cleanTimeline,
+      typedWords: cleanTypedWords,
     });
 
     return res.status(201).json({
@@ -167,6 +192,8 @@ export const saveResult = async (req: AuthRequest, res: Response): Promise<Respo
       duration: result.duration,
       mode: result.mode,
       cia: result.cia,
+      timeline: result.timeline,
+      typedWords: result.typedWords,
       createdAt: result.createdAt,
     });
   } catch (error: any) {
@@ -184,11 +211,16 @@ export const getHistory = async (req: AuthRequest, res: Response): Promise<Respo
       return res.status(401).json({ message: 'Not authenticated' });
     }
 
-    const limit = Math.min(100, Math.max(1, parseInt(String(req.query.limit || '20'), 10) || 20));
+    const limit = Math.min(500, Math.max(1, parseInt(String(req.query.limit || '20'), 10) || 20));
     const page = Math.max(1, parseInt(String(req.query.page || '1'), 10) || 1);
     const skip = (page - 1) * limit;
 
-    const results = await TestResult.find({ user: req.user._id })
+    const filter: Record<string, any> = { user: req.user._id };
+    if (typeof req.query.mode === 'string' && VALID_MODES.has(req.query.mode)) {
+      filter.mode = req.query.mode;
+    }
+
+    const results = await TestResult.find(filter)
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit);

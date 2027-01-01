@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { flushSync } from 'react-dom';
 
 import SetupScreen, { type GameConfig } from '@/components/SetupScreen';
-import GameScreen, { type TypedWord } from '@/components/GameScreen';
+import GameScreen, { type TypedWord, type GameTelemetry } from '@/components/GameScreen';
 import ResultsScreen from '@/components/ResultsScreen';
 import LibraryScreen from '@/components/LibraryScreen';
 import AuthModal from '@/components/AuthModal';
@@ -11,6 +11,7 @@ import FontModal from '@/components/FontModal';
 import BorderModal from '@/components/BorderModal';
 import ConfigureModal from '@/components/ConfigureModal';
 import FullThemeModal from '@/components/FullThemeModal';
+import ThemeBackdrop from '@/components/ThemeBackdrop';
 import { useAuth } from '@/contexts/AuthContext';
 import { initializeActiveFont } from '@/lib/fonts';
 import { getLayoutConfig } from '@/lib/layoutConfig';
@@ -164,6 +165,7 @@ function App() {
   const [typed, setTyped] = useState<TypedWord[]>([]);
   const [finalTime, setFinalTime] = useState<number | undefined>(undefined);
   const [finalCia, setFinalCia] = useState<{c: number, i: number, a: number} | undefined>(undefined);
+  const [finalTelemetry, setFinalTelemetry] = useState<GameTelemetry | undefined>(undefined);
   const [isAuthOpen, setIsAuthOpen] = useState<boolean>(false);
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('signup');
   const [isLeaderboardOpen, setIsLeaderboardOpen] = useState<boolean>(false);
@@ -239,18 +241,26 @@ function App() {
   const handleStart = (cfg: GameConfig) => {
     setConfig(cfg);
     setTyped([]);
+    setFinalTelemetry(undefined);
     navigate('game');
   };
 
-  const handleFinish = (results: TypedWord[], finalTimeElapsed?: number, cia?: {c: number, i: number, a: number}) => {
+  const handleFinish = (
+    results: TypedWord[],
+    finalTimeElapsed?: number,
+    cia?: {c: number, i: number, a: number},
+    telemetry?: GameTelemetry
+  ) => {
     setTyped(results);
     setFinalTime(finalTimeElapsed);
     setFinalCia(cia);
+    setFinalTelemetry(telemetry);
     navigate('results');
   };
 
   const handlePlayAgain = () => {
     setTyped([]);
+    setFinalTelemetry(undefined);
     navigate('game');
   };
 
@@ -271,7 +281,9 @@ function App() {
   }
 
   return (
-    <div className="font-sans antialiased text-slate-100 bg-background h-[100dvh] w-full overflow-y-auto overflow-x-hidden relative">
+    <div className="font-sans antialiased text-slate-100 bg-transparent h-[100dvh] w-full overflow-y-auto overflow-x-hidden relative">
+      {screen !== 'ranked' && screen !== 'ranked_test' && <ThemeBackdrop />}
+      <div className="relative z-10 h-full w-full">
       {screen === 'casual' && (
         <div className="min-h-screen bg-transparent text-slate-100 flex flex-col items-center p-8">
           <header className="w-full flex flex-col items-center justify-center mb-12">
@@ -343,7 +355,7 @@ function App() {
         <div className="h-full w-full">
           <GameScreen
             config={config}
-            onFinish={(results, t, cia) => handleFinish(results, t, cia)}
+            onFinish={(results, t, cia, telemetry) => handleFinish(results, t, cia, telemetry)}
             onQuit={handleHome}
           />
         </div>
@@ -355,6 +367,10 @@ function App() {
             duration={finalTime !== undefined ? finalTime : config.duration}
             rows={config.rows}
             cia={finalCia}
+            mode={(config as any).mode}
+            rawWpm={finalTelemetry?.rawWpm}
+            consistency={finalTelemetry?.consistency}
+            timeline={finalTelemetry?.timeline}
             onPlayAgain={handlePlayAgain}
             onHome={handleHome}
           />
@@ -376,6 +392,7 @@ function App() {
       <FullThemeModal isOpen={isThemeModalOpen} onClose={() => setIsThemeModalOpen(false)} />
       {screen === 'configure' && <ConfigureModal />}
       {useVirtualKeyboard && <VirtualKeyboardConnector />}
+      </div>
     </div>
   );
 }

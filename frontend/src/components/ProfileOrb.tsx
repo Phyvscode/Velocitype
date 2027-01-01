@@ -6,9 +6,11 @@ import { resetDictionary } from '@/lib/words';
 
 type Props = {
   onOpenAuth: () => void;
+  onOpenStatistics?: () => void;
+  onOpenSettings?: () => void;
 };
 
-export function ProfileOrb({ onOpenAuth }: Props) {
+export function ProfileOrb({ onOpenAuth, onOpenStatistics, onOpenSettings }: Props) {
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
@@ -134,6 +136,11 @@ export function ProfileOrb({ onOpenAuth }: Props) {
               key={item}
               role="menuitem"
               type="button"
+              onClick={() => {
+                if (item === "Statistics") onOpenStatistics?.();
+                if (item === "Settings") onOpenSettings?.();
+                setOpen(false);
+              }}
               className="block w-full rounded-[3px] px-3 py-1.5 text-left text-[10px] uppercase tracking-[0.18em] text-slate-400 transition-colors hover:bg-slate-800 hover:text-[var(--hot)]"
             >
               {item}

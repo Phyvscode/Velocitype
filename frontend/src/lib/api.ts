@@ -38,6 +38,30 @@ export interface SavedWord {
   created_at: string;
 }
 
+export interface TimelinePoint {
+  sec: number;
+  wpm: number;
+  raw: number;
+  errors: number;
+}
+
+export interface TestHistoryEntry {
+  _id: string;
+  wpm: number;
+  rawWpm?: number;
+  accuracy: number;
+  consistency?: number;
+  correctCount: number;
+  totalWords: number;
+  duration: number;
+  mode?: string;
+  rows?: string[];
+  cia?: { c: number; i: number; a: number };
+  timeline?: TimelinePoint[];
+  typedWords?: Array<{ word: string; correct: boolean }>;
+  createdAt: string;
+}
+
 export interface TestResultData {
   wpm: number;
   rawWpm?: number;
@@ -51,6 +75,7 @@ export interface TestResultData {
   rows?: string[];
   cia?: { c: number; i: number; a: number };
   typed?: Array<{ word: string; correct: boolean }>;
+  timeline?: TimelinePoint[];
 }
 
 export interface LeaderboardEntry {
@@ -215,8 +240,9 @@ class ApiClient {
     });
   }
 
-  public async getHistory(limit = 20, page = 1): Promise<any[]> {
-    return this.request<any[]>(`/results/history?limit=${limit}&page=${page}`);
+  public async getHistory(limit = 20, page = 1, mode?: string): Promise<TestHistoryEntry[]> {
+    const modeQs = mode ? `&mode=${encodeURIComponent(mode)}` : '';
+    return this.request<TestHistoryEntry[]>(`/results/history?limit=${limit}&page=${page}${modeQs}`);
   }
 
   public async getUserStats(): Promise<any> {

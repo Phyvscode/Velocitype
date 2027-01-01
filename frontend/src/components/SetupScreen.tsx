@@ -11,9 +11,12 @@ import '../ranked.css';
 import VersusModeSetup from './VersusModeSetup';
 import { ProfileOrb } from './ProfileOrb';
 import VirtualKeyboardConnector from './VirtualKeyboardConnector';
-import BorderModal from './BorderModal';
+import BorderModal, { BORDER_STYLES } from './BorderModal';
 import ClockTimeSelector from './ClockTimeSelector';
 import PortalBorderOverlay from './PortalBorderOverlay';
+import AnalyticsView from './AnalyticsView';
+import { getStoredFont } from '@/lib/fonts';
+import { getStoredTheme } from '@/lib/colors';
 
 export interface GameConfig {
   rows: RowKey[];
@@ -134,7 +137,7 @@ const PortalButton = ({ active, onClick, letter, label, title, borderStyle }: { 
       {/* Content wrapper */}
       <div className="flex flex-col items-center justify-center leading-none">
         <span className="text-[clamp(1.5rem,2vw,2.5rem)] font-display font-bold leading-none mb-1 scale-x-[1.15] origin-center inline-block">➔</span>
-        <span className="text-[clamp(2rem,3.5vw,4rem)] font-display uppercase leading-none">{letter}</span>
+        <span className={`${letter.length > 1 ? 'text-[clamp(1.5rem,2.6vw,3rem)]' : 'text-[clamp(2rem,3.5vw,4rem)]'} font-display uppercase leading-none`}>{letter}</span>
       </div>
 
       <PortalBorderOverlay borderStyle={borderStyle} />
@@ -191,27 +194,323 @@ export default function SetupScreen({
     if (spinnerTimerRef.current) clearInterval(spinnerTimerRef.current);
   };
 
-  const renderSpinner = (label: string, val: number | string, onInc: () => void, onDec: () => void) => (
-    <div className="flex flex-col items-center gap-2">
-      <span className="text-[10px] text-slate-500 uppercase tracking-widest mb-1">{label}</span>
-      <button
-        onMouseDown={() => startSpin(onInc)} onMouseUp={stopSpin} onMouseLeave={stopSpin}
-        onTouchStart={(e) => { e.preventDefault(); startSpin(onInc); }} onTouchEnd={stopSpin}
-        className="w-16 h-12 flex items-center justify-center text-[var(--hot)] hover:opacity-80 transition-opacity select-none"
-      >
-        <svg viewBox="0 0 24 24" fill="currentColor" className="w-12 h-12"><polygon points="12,6 20,20 4,20"/></svg>
-      </button>
-      <div className="flex items-center justify-center text-4xl font-bold text-white select-none py-2">
-        {val}
+  const [showApiKey, setShowApiKey] = useState(false);
+  const [isDraggingFile, setIsDraggingFile] = useState(false);
+
+  const renderRangeControls = () => {
+    const minVal = Math.max(2, Math.min(45, parseInt(String(minLen), 10) || 2));
+    const maxVal = Math.max(minVal, Math.min(45, parseInt(String(maxLen), 10) || 8));
+    const pctLeft = ((minVal - 2) / 43) * 100;
+    const pctWidth = Math.max(3, ((maxVal - minVal) / 43) * 100);
+
+    const stepCard = (
+      label: string,
+      val: number | string,
+      onInc: () => void,
+      onDec: () => void,
+      sub: string
+    ) => (
+      <div className="flex-1 min-w-[160px] rounded-xl border border-[var(--border)] bg-slate-950/35 px-4 py-3 flex items-center justify-between gap-3">
+        <div>
+          <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">
+            {label}
+          </span>
+          <span className="block font-mono text-[10px] text-slate-500 mt-0.5">{sub}</span>
+        </div>
+        <div className="flex items-center gap-1 rounded-lg border border-[var(--border)] bg-slate-900/60 overflow-hidden">
+          <button
+            type="button"
+            onMouseDown={() => startSpin(onDec)}
+            onMouseUp={stopSpin}
+            onMouseLeave={stopSpin}
+            onTouchStart={(e) => {
+              e.preventDefault();
+              startSpin(onDec);
+            }}
+            onTouchEnd={stopSpin}
+            aria-label={`Decrease ${label}`}
+            className="w-8 h-9 flex items-center justify-center text-slate-300 hover:text-[var(--hot)] hover:bg-[var(--hot)]/10 transition-colors cursor-pointer font-mono font-bold select-none"
+          >
+            −
+          </button>
+          <span className="w-9 text-center font-display text-xl text-slate-100 select-none tabular-nums">
+            {val}
+          </span>
+          <button
+            type="button"
+            onMouseDown={() => startSpin(onInc)}
+            onMouseUp={stopSpin}
+            onMouseLeave={stopSpin}
+            onTouchStart={(e) => {
+              e.preventDefault();
+              startSpin(onInc);
+            }}
+            onTouchEnd={stopSpin}
+            aria-label={`Increase ${label}`}
+            className="w-8 h-9 flex items-center justify-center text-slate-300 hover:text-[var(--hot)] hover:bg-[var(--hot)]/10 transition-colors cursor-pointer font-mono font-bold select-none"
+          >
+            +
+          </button>
+        </div>
       </div>
-      <button
-        onMouseDown={() => startSpin(onDec)} onMouseUp={stopSpin} onMouseLeave={stopSpin}
-        onTouchStart={(e) => { e.preventDefault(); startSpin(onDec); }} onTouchEnd={stopSpin}
-        className="w-16 h-12 flex items-center justify-center text-[var(--hot)] hover:opacity-80 transition-opacity select-none"
-      >
-        <svg viewBox="0 0 24 24" fill="currentColor" className="w-12 h-12"><polygon points="12,18 20,4 4,4"/></svg>
-      </button>
-    </div>
+    );
+
+    return (
+      <div className="space-y-4">
+        <div className="flex flex-wrap gap-3">
+          {stepCard(
+            'Min Letters',
+            minLen,
+            () =>
+              setMinLen((v) => {
+                const c = parseInt(String(v), 10) || 2;
+                const m = parseInt(String(maxLen), 10) || 45;
+                return Math.min(45, Math.min(m, c + 1));
+              }),
+            () =>
+              setMinLen((v) => {
+                const c = parseInt(String(v), 10) || 2;
+                return Math.max(2, c - 1);
+              }),
+            'Shortest word'
+          )}
+          {stepCard(
+            'Max Letters',
+            maxLen,
+            () =>
+              setMaxLen((v) => {
+                const c = parseInt(String(v), 10) || 15;
+                return Math.min(45, c + 1);
+              }),
+            () =>
+              setMaxLen((v) => {
+                const c = parseInt(String(v), 10) || 15;
+                const min = parseInt(String(minLen), 10) || 2;
+                return Math.max(min, c - 1);
+              }),
+            'Longest word'
+          )}
+        </div>
+
+        {/* Visual Span Indicator */}
+        <div className="px-1">
+          <div className="h-1.5 w-full rounded-full bg-slate-800/70 relative overflow-hidden">
+            <div
+              className="absolute top-0 bottom-0 rounded-full transition-all duration-200"
+              style={{
+                left: `${pctLeft}%`,
+                width: `${pctWidth}%`,
+                background: 'linear-gradient(90deg, var(--hot), var(--ember, var(--hot)))',
+                boxShadow: '0 0 12px var(--hot-soft)',
+              }}
+            />
+          </div>
+          <div className="flex justify-between font-mono text-[9px] text-slate-500 mt-1.5 uppercase tracking-widest">
+            <span>2 chars</span>
+            <span className="text-[var(--hot)] font-bold">
+              Active range: {minVal}–{maxVal} letters
+            </span>
+            <span>45 chars</span>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const renderToggleSwitch = (checked: boolean, onToggle: () => void, disabled = false) => (
+    <button
+      type="button"
+      disabled={disabled}
+      onClick={onToggle}
+      className={`w-12 h-6 rounded-full relative transition-all duration-300 flex-shrink-0 border ${
+        disabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'
+      }`}
+      style={{
+        backgroundColor: checked ? 'var(--hot)' : 'rgba(15, 23, 42, 0.7)',
+        borderColor: checked ? 'var(--hot)' : 'var(--border)',
+        boxShadow: checked ? '0 0 14px var(--hot-soft)' : 'inset 0 2px 4px rgba(0,0,0,0.3)',
+      }}
+    >
+      <div
+        className={`w-4 h-4 rounded-full bg-white absolute top-[3px] shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+          checked ? 'translate-x-[27px]' : 'translate-x-[3px]'
+        }`}
+      />
+    </button>
+  );
+
+  const renderKeyRowsAndFilters = () => (
+    <>
+      {/* 1. Key Rows Card Grid */}
+      <div className="rounded-2xl border border-[var(--border)] bg-slate-900/50 backdrop-blur-xl p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
+              1. Key Rows
+            </h2>
+            <p className="font-mono text-[10px] text-slate-400 mt-0.5">
+              {enableCustom
+                ? 'Disabled while Custom Letters is active.'
+                : 'Choose which keyboard rows your words are drawn from.'}
+            </p>
+          </div>
+          <span className="px-2.5 py-0.5 rounded-full font-mono text-[10px] uppercase tracking-widest border border-[var(--border)] text-[var(--hot)]">
+            {enableCustom ? 'Custom Active' : `${rows.length}/3 Selected`}
+          </span>
+        </div>
+
+        <div className="grid sm:grid-cols-3 gap-3.5">
+          {ROW_LABELS.map((r) => {
+            const active = rows.includes(r.key) && !enableCustom;
+            return (
+              <div
+                key={r.key}
+                role="button"
+                tabIndex={enableCustom ? -1 : 0}
+                onClick={() => !enableCustom && toggleRow(r.key)}
+                onKeyDown={(e) => {
+                  if (!enableCustom && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
+                    toggleRow(r.key);
+                  }
+                }}
+                className={`rounded-xl p-4 border transition-all duration-200 flex flex-col gap-3.5 select-none ${
+                  enableCustom
+                    ? 'opacity-40 cursor-not-allowed border-[var(--border)] bg-slate-950/30'
+                    : active
+                      ? 'cursor-pointer border-[var(--hot)] bg-[var(--hot)]/10 shadow-[0_0_22px_-6px_var(--hot-soft)]'
+                      : 'cursor-pointer border-[var(--border)] bg-slate-950/35 hover:border-[var(--hot)]/50'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`font-display text-lg uppercase tracking-wider ${
+                      active ? 'text-[var(--hot)]' : 'text-slate-200'
+                    }`}
+                  >
+                    {r.label}
+                  </span>
+                  <span
+                    className={`w-2.5 h-2.5 rounded-full transition-all ${
+                      active ? 'bg-[var(--hot)] shadow-[0_0_10px_var(--hot)]' : 'bg-slate-600/60'
+                    }`}
+                  />
+                </div>
+                <div className="flex flex-wrap gap-1">
+                  {r.keys.split(' ').map((k) => (
+                    <span
+                      key={k}
+                      className={`w-6 h-6 rounded-md font-mono text-[10px] font-bold flex items-center justify-center border transition-colors ${
+                        active
+                          ? 'bg-[var(--hot)]/20 border-[var(--hot)]/60 text-slate-100'
+                          : 'bg-slate-900/60 border-[var(--border)] text-slate-400'
+                      }`}
+                    >
+                      {k}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* 2. Custom Letters & Extra Affixes */}
+      <div className="rounded-2xl border border-[var(--border)] bg-slate-900/50 backdrop-blur-xl p-5 sm:p-6">
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <h3 className="font-mono text-xs text-slate-200 uppercase tracking-[0.18em] font-bold">
+                  Custom Letters
+                </h3>
+                <p className="font-mono text-[10px] text-slate-400 mt-0.5">
+                  Overrides row selection
+                </p>
+              </div>
+              {renderToggleSwitch(enableCustom, () => {
+                const next = !enableCustom;
+                setEnableCustom(next);
+                if (next) setRows([]);
+              })}
+            </div>
+            <div className={enableCustom ? 'opacity-100' : 'opacity-40 pointer-events-none'}>
+              <input
+                type="text"
+                placeholder="e.g. a s d f j k l"
+                value={customLetters}
+                onChange={(e) => handleCustomLettersChange(e.target.value)}
+                disabled={!enableCustom}
+                className="w-full bg-slate-950/50 border border-[var(--border)] px-3.5 py-2.5 rounded-xl text-slate-100 font-mono text-sm focus:outline-none focus:border-[var(--hot)] transition-colors"
+              />
+              <p className="text-[10px] text-slate-500 font-mono mt-1.5">
+                Type unique letters separated by spaces.
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-3 md:border-l md:border-[var(--border)] md:pl-6">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <h3 className="font-mono text-xs text-slate-200 uppercase tracking-[0.18em] font-bold">
+                  Extra Affixes
+                </h3>
+                <p className="font-mono text-[10px] text-slate-400 mt-0.5">
+                  Force word patterns
+                </p>
+              </div>
+              {renderToggleSwitch(enableExtra, () => setEnableExtra(!enableExtra))}
+            </div>
+            <div
+              className={`grid grid-cols-3 gap-2 ${
+                enableExtra ? 'opacity-100' : 'opacity-40 pointer-events-none'
+              }`}
+            >
+              <div>
+                <label className="block font-mono text-[9px] uppercase tracking-widest text-slate-400 mb-1">
+                  Prefix
+                </label>
+                <input
+                  type="text"
+                  placeholder="un"
+                  value={extraInitial}
+                  onChange={(e) => setExtraInitial(e.target.value)}
+                  disabled={!enableExtra}
+                  className="w-full bg-slate-950/50 border border-[var(--border)] px-3 py-2 rounded-xl text-slate-100 font-mono text-sm focus:outline-none focus:border-[var(--hot)] transition-colors"
+                />
+              </div>
+              <div>
+                <label className="block font-mono text-[9px] uppercase tracking-widest text-slate-400 mb-1">
+                  Contains
+                </label>
+                <input
+                  type="text"
+                  placeholder="ly"
+                  value={extraMiddle}
+                  onChange={(e) => setExtraMiddle(e.target.value)}
+                  disabled={!enableExtra}
+                  className="w-full bg-slate-950/50 border border-[var(--border)] px-3 py-2 rounded-xl text-slate-100 font-mono text-sm focus:outline-none focus:border-[var(--hot)] transition-colors"
+                />
+              </div>
+              <div>
+                <label className="block font-mono text-[9px] uppercase tracking-widest text-slate-400 mb-1">
+                  Suffix
+                </label>
+                <input
+                  type="text"
+                  placeholder="ing"
+                  value={extraFinal}
+                  onChange={(e) => setExtraFinal(e.target.value)}
+                  disabled={!enableExtra}
+                  className="w-full bg-slate-950/50 border border-[var(--border)] px-3 py-2 rounded-xl text-slate-100 font-mono text-sm focus:outline-none focus:border-[var(--hot)] transition-colors"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
   );
   const [isRandomSentencesLive, setIsRandomSentencesLive] = useState(false);
   const [liveTargetSentence, setLiveTargetSentence] = useState('');
@@ -529,9 +828,7 @@ export default function SetupScreen({
     if (typeof window !== 'undefined') localStorage.setItem('gemini_api_key', val);
   };
 
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const processUploadedFile = async (file: File) => {
     setFileName(file.name);
     setIsParsing(true);
     setFileError('');
@@ -546,6 +843,12 @@ export default function SetupScreen({
     } finally {
       setIsParsing(false);
     }
+  };
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    await processUploadedFile(file);
   };
 
   const handleStartFile = () => {
@@ -604,11 +907,12 @@ export default function SetupScreen({
     // Ensure the selected language dictionary is fully loaded before filtering
     await loadDictionary();
 
+    const cl = enableCustom ? customLetters : undefined;
+    const ei = enableExtra ? extraInitial : undefined;
+    const em = enableExtra ? extraMiddle : undefined;
+    const ef = enableExtra ? extraFinal : undefined;
+
     if (activeMode === 'random-sentences' && rows.length > 0) {
-      const cl = enableCustom ? customLetters : undefined;
-      const ei = enableExtra ? extraInitial : undefined;
-      const em = enableExtra ? extraMiddle : undefined;
-      const ef = enableExtra ? extraFinal : undefined;
       const available = filterWords(rows, 1, 15, cl, ei, em, ef);
       if (available.length === 0) {
         setQuoteError('No words or sentences available with the chosen rows.');
@@ -650,31 +954,40 @@ export default function SetupScreen({
     setWordLimitInput?: (v: string) => void
   ) => {
     return (
-      <section className="pt-2">
-        <ClockTimeSelector 
-          durationVal={limitMode === 'words' ? (parseInt(wordLimitInput || '20', 10) || 20) : durationVal} 
-          durationRawInput={limitMode === 'words' ? wordLimitInput : durationInput}
-          setDurationInput={limitMode === 'words' && setWordLimitInput ? setWordLimitInput : setDurationInput}
-          mode={limitMode || 'time'}
-          limitToggle={
-            setLimitMode ? (
-              <div className="flex items-center justify-center">
-                <button
-                  onClick={() => setLimitMode(limitMode === 'time' ? 'words' : 'time')}
-                  className={`w-14 h-7 rounded-full relative transition-all duration-300 flex-shrink-0 bg-slate-800 shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)] border border-slate-700/50`}
-                >
-                  <div
-                    className={`w-5 h-5 rounded-full bg-white absolute top-1 shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
-                      limitMode === 'words' ? 'translate-x-[30px]' : 'translate-x-1'
+      <ClockTimeSelector
+        durationVal={limitMode === 'words' ? parseInt(wordLimitInput || '20', 10) || 20 : durationVal}
+        durationRawInput={limitMode === 'words' ? wordLimitInput : durationInput}
+        setDurationInput={limitMode === 'words' && setWordLimitInput ? setWordLimitInput : setDurationInput}
+        mode={limitMode || 'time'}
+        limitToggle={
+          setLimitMode ? (
+            <div className="grid grid-cols-2 p-1 rounded-xl border border-[var(--border)] bg-slate-950/50 gap-1">
+              {(['time', 'words'] as const).map((m) => {
+                const active = (limitMode || 'time') === m;
+                return (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => setLimitMode(m)}
+                    className={`py-2 rounded-lg font-mono text-[11px] uppercase tracking-widest transition-all cursor-pointer ${
+                      active
+                        ? 'bg-[var(--hot)] font-bold exclude-theme'
+                        : 'text-slate-400 hover:text-slate-100'
                     }`}
-                  />
-                </button>
-              </div>
-            ) : undefined
-          }
-        />
-      
-                    </section>
+                    style={
+                      active
+                        ? { color: 'var(--key-text)', boxShadow: '0 0 14px var(--hot-soft)' }
+                        : undefined
+                    }
+                  >
+                    {m === 'time' ? 'Time' : 'Words'}
+                  </button>
+                );
+              })}
+            </div>
+          ) : undefined
+        }
+      />
     );
   };
 
@@ -749,26 +1062,36 @@ export default function SetupScreen({
         </div>
       </header>
 
-      <div className="fixed top-8 right-8 z-50 flex flex-col items-end gap-3">
+      <div className="fixed top-6 right-5 z-50 flex flex-col items-end gap-2.5">
         <div className="flex items-start gap-4">
-          <ProfileOrb onOpenAuth={onOpenAuth} />
+          <ProfileOrb
+            onOpenAuth={onOpenAuth}
+            onOpenStatistics={() => navigateMode('statistics')}
+            onOpenSettings={() => navigateMode('customization')}
+          />
         </div>
-        <div className="flex items-center gap-3 mr-2">
-          <span className="text-[10px] font-mono text-[var(--hot)] uppercase tracking-widest">AI Webcam Input:</span>
-          <button
-            onClick={() => {
-              const newVal = !useVirtualKeyboard;
-              setUseVirtualKeyboard(newVal);
-              if (typeof window !== 'undefined') {
-                localStorage.setItem('velocitype_ai_webcam', String(newVal));
-                window.dispatchEvent(new Event('ai_webcam_toggled'));
-              }
-            }}
-            className={`text-[10px] font-mono font-bold uppercase transition-colors hover:text-white ${useVirtualKeyboard ? 'text-emerald-500' : 'text-[var(--hot)]'}`}
-          >
+        <button
+          type="button"
+          onClick={() => {
+            const newVal = !useVirtualKeyboard;
+            setUseVirtualKeyboard(newVal);
+            if (typeof window !== 'undefined') {
+              localStorage.setItem('velocitype_ai_webcam', String(newVal));
+              window.dispatchEvent(new Event('ai_webcam_toggled'));
+            }
+          }}
+          className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border)] bg-slate-900/60 backdrop-blur-xl text-[10px] font-mono uppercase tracking-widest cursor-pointer hover:border-[var(--hot)] transition-colors whitespace-nowrap"
+        >
+          <span
+            className={`w-1.5 h-1.5 rounded-full ${
+              useVirtualKeyboard ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'bg-slate-500'
+            }`}
+          />
+          <span className="text-slate-300">AI Webcam:</span>
+          <span className={`font-bold ${useVirtualKeyboard ? 'text-emerald-400' : 'text-[var(--hot)]'}`}>
             {useVirtualKeyboard ? 'ON' : 'OFF'}
-          </button>
-        </div>
+          </span>
+        </button>
       </div>
 
       {/* Main Hero */}
@@ -825,11 +1148,11 @@ export default function SetupScreen({
             />
 
             <PortalButton
-              active={activeMode === 'graph'}
-              onClick={() => navigateMode(activeMode === 'graph' ? null : 'graph')}
-              letter="G"
-              label="Graph"
-              title="Graph: View your typing statistics."
+              active={activeMode === 'statistics' || activeMode === 'graph'}
+              onClick={() => navigateMode(activeMode === 'statistics' || activeMode === 'graph' ? null : 'statistics')}
+              letter="ST"
+              label="Statistics"
+              title="Statistics: View all games played, detailed results, and Monkeytype-style graphs."
               borderStyle={borderStyle}
             />
 
@@ -872,7 +1195,7 @@ export default function SetupScreen({
                 <div ref={textContainerRef} className="font-mono text-2xl sm:text-3xl text-[var(--hot)] leading-[1.6] break-words whitespace-pre-wrap w-full h-full overflow-hidden text-ellipsis relative">
                   {!isHoveringKeyboard && !isRandomSentencesLive ? (
                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                      <span className="text-slate-400">Hover here to try the keyboard...</span>
+                      <span className="text-slate-400">Hover over the keyboard to type</span>
                     </div>
                   ) : (
                     <>
@@ -982,565 +1305,769 @@ export default function SetupScreen({
       )}
 
       {/* Configuration View */}
-      {activeMode && (
-      <section className="w-full px-8 py-[clamp(3vh,5vh,6rem)] flex-1 grid grid-cols-[1fr_auto] gap-8 items-start">
-          <div className="w-full max-w-4xl mr-auto animate-in fade-in slide-in-from-top-4 duration-500 mb-20">
-            <div className="w-full rounded-lg p-[clamp(1rem,2vh,2.5rem)]">
-            
-            {activeMode === 'customization' && (
-              <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6 py-8 mt-4 max-w-4xl mx-auto">
-                <button onClick={onOpenFont} className="text-3xl font-display tracking-widest text-[var(--hot)] hover:text-white transition-colors">Fonts</button>
-                <button onClick={onOpenTheme} className="text-3xl font-display tracking-widest text-[var(--hot)] hover:text-white transition-colors">Themes</button>
-                <button onClick={onOpenBorder} className="text-3xl font-display tracking-widest text-[var(--hot)] hover:text-white transition-colors">Border</button>
-                <button onClick={onOpenConfigure} className="text-3xl font-display tracking-widest text-[var(--hot)] hover:text-white transition-colors">Configure</button>
+      {activeMode && (() => {
+        const MODE_META: Record<string, { title: string; subtitle: string; badge: string }> = {
+          words: {
+            title: 'Words Drill',
+            subtitle: 'Configure keyboard rows, custom letter pools, affix patterns, and word lengths.',
+            badge: 'Solo Practice',
+          },
+          file: {
+            title: 'File Practice',
+            subtitle: 'Upload TXT, PDF, DOCX, or PPTX documents and type directly through your own material.',
+            badge: 'Custom Corpus',
+          },
+          'random-sentences': {
+            title: 'Random Sentences',
+            subtitle: 'Generate natural or AI-themed sentences tailored to your chosen keys and word lengths.',
+            badge: 'Flow Mode',
+          },
+          versus: {
+            title: 'Versus Arena',
+            subtitle: 'Race live against friends, climb Ranked ELO with champions, or experiment in Sandbox.',
+            badge: 'Multiplayer',
+          },
+          statistics: {
+            title: 'Statistics',
+            subtitle: 'Browse every game you have played. Click any game to inspect its full Monkeytype-style results and WPM/Raw/Error graph.',
+            badge: 'History & Telemetry',
+          },
+          graph: {
+            title: 'Statistics',
+            subtitle: 'Browse every game you have played. Click any game to inspect its full Monkeytype-style results and WPM/Raw/Error graph.',
+            badge: 'History & Telemetry',
+          },
+          customization: {
+            title: 'Studio Customization',
+            subtitle: 'Personalize typography, living creative themes, portal animations, and HUD layout.',
+            badge: 'Appearance',
+          },
+        };
+
+        const meta = MODE_META[activeMode] || { title: activeMode, subtitle: '', badge: 'Mode' };
+        const showLaunchConsole = ['words', 'file', 'random-sentences'].includes(activeMode);
+
+        const navTabs = [
+          { id: 'words', label: 'Words' },
+          { id: 'file', label: 'File' },
+          { id: 'random-sentences', label: 'Sentences' },
+          { id: 'versus', label: 'Versus' },
+          { id: 'statistics', label: 'Statistics' },
+          { id: 'customization', label: 'Customize' },
+        ];
+
+        const activeFontName = typeof window !== 'undefined' ? getStoredFont() : 'Inter';
+        const activeThemeName = typeof window !== 'undefined' ? getStoredTheme() || 'Synthwave Horizon' : 'Synthwave Horizon';
+        const activeBorderName = BORDER_STYLES.find((b) => b.id === borderStyle)?.name || borderStyle;
+
+        const drillSummaryValue =
+          activeMode === 'words'
+            ? limitModeWords === 'words'
+              ? `${parseInt(wordLimitWords, 10) || 20} words`
+              : `${durWords}s`
+            : activeMode === 'file'
+              ? `${durFile}s`
+              : limitModeSentences === 'words'
+                ? `${parseInt(wordLimitSentences, 10) || 10} words`
+                : `${durSentences}s`;
+
+        return (
+          <section className="w-full max-w-6xl mx-auto px-5 sm:px-8 pt-2 pb-16 flex-1 animate-in fade-in slide-in-from-top-3 duration-300">
+            {/* Unified Mode Sub-Header */}
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+              <button
+                type="button"
+                onClick={() => navigateMode(null)}
+                className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl font-mono text-xs uppercase tracking-widest text-slate-300 hover:text-[var(--hot)] hover:border-[var(--hot)] transition-colors cursor-pointer"
+              >
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+                Back
+                <span className="px-1.5 py-0.5 rounded bg-slate-800/80 text-[9px] text-slate-400">
+                  ESC
+                </span>
+              </button>
+
+              <div className="flex items-center gap-1 p-1 rounded-xl border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl overflow-x-auto max-w-full">
+                {navTabs.map((tab) => {
+                  const isActive = activeMode === tab.id || (tab.id === 'statistics' && activeMode === 'graph');
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => navigateMode(tab.id)}
+                      className={`px-3 py-1.5 rounded-lg font-mono text-[10px] uppercase tracking-widest transition-all shrink-0 cursor-pointer ${
+                        isActive
+                          ? 'bg-[var(--hot)] font-bold exclude-theme'
+                          : 'text-slate-400 hover:text-slate-100'
+                      }`}
+                      style={
+                        isActive
+                          ? { color: 'var(--key-text)', boxShadow: '0 0 12px var(--hot-soft)' }
+                          : undefined
+                      }
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
               </div>
-            )}
-            
-            {activeMode === 'words' && (
-              <div className="space-y-10">
-                <div className="flex flex-col items-start w-full">
-                  <section className="shrink-0">
-                    <h2 className="text-sm font-mono text-slate-500 uppercase tracking-widest mb-4">1. Choose your key rows</h2>
-                    <div className="grid sm:grid-cols-3 gap-4">
-                      {ROW_LABELS.map((r) => {
-                        const active = rows.includes(r.key);
-                        return (
-                          <div key={r.key} className="text-left p-6 transition-all rounded flex flex-col items-start gap-4">
-                            <div className={`transition-all duration-300 ${active ? 'text-[var(--hot)] drop-shadow-[0_0_10px_var(--color-hot-soft)]' : 'text-slate-400'}`}>
-                              <div className="flex items-center mb-3">
-                                <span className="font-semibold tracking-wide">{r.label}</span>
-                              </div>
-                              <code className={`text-[10px] tracking-widest transition-opacity duration-300 ${active ? 'opacity-100' : 'opacity-70'}`}>{r.keys}</code>
-                            </div>
+            </div>
+
+            {/* Mode Title Banner */}
+            <div className="mb-7 space-y-1.5">
+              <span className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full font-mono text-[9px] uppercase tracking-[0.22em] border border-[var(--hot)]/40 bg-[var(--hot)]/10 text-[var(--hot)]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--hot)]" />
+                {meta.badge}
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl uppercase tracking-widest text-slate-100">
+                {meta.title}
+              </h2>
+              <p className="font-mono text-xs text-slate-400 max-w-2xl leading-relaxed">
+                {meta.subtitle}
+              </p>
+            </div>
+
+            {/* Main Grid: Content + Sticky Launch Console (for solo drill modes) */}
+            <div
+              className={
+                showLaunchConsole
+                  ? 'grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-6 items-start'
+                  : 'w-full'
+              }
+            >
+              <div className="w-full space-y-5 min-w-0">
+                {/* CUSTOMIZATION */}
+                {activeMode === 'customization' && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl">
+                    {[
+                      {
+                        title: 'Typography & Fonts',
+                        desc: 'Browse hundreds of Google Fonts or upload your own .ttf, .otf, .woff, or .woff2 typeface.',
+                        value: activeFontName,
+                        onClick: onOpenFont,
+                        icon: (
+                          <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M4 7V5h16v2M9 20h6M12 5v15" />
+                          </svg>
+                        ),
+                      },
+                      {
+                        title: 'Creative Themes',
+                        desc: 'Switch between 10 handcrafted palettes paired with living, art-directed background scenes.',
+                        value: activeThemeName,
+                        onClick: onOpenTheme,
+                        icon: (
+                          <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                          </svg>
+                        ),
+                      },
+                      {
+                        title: 'Portal Borders',
+                        desc: 'Pick from 13 kinetic animations for the home menu portals and launch button.',
+                        value: activeBorderName,
+                        onClick: onOpenBorder,
+                        icon: (
+                          <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-5a5 5 0 100 10 5 5 0 000-10z" />
+                          </svg>
+                        ),
+                      },
+                      {
+                        title: 'HUD & Layout',
+                        desc: 'Drag, scale, and fine-tune the typing box, keyboard, glow intensity, and visible lines.',
+                        value: 'Interactive Editor',
+                        onClick: onOpenConfigure,
+                        icon: (
+                          <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M4 5a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v10a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h6a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4z" />
+                          </svg>
+                        ),
+                      },
+                    ].map((card) => (
+                      <button
+                        key={card.title}
+                        type="button"
+                        onClick={card.onClick}
+                        className="group rounded-2xl border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl p-6 text-left hover:border-[var(--hot)] hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col justify-between gap-5"
+                      >
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="w-12 h-12 rounded-xl border border-[var(--hot)]/40 bg-[var(--hot)]/10 flex items-center justify-center text-[var(--hot)] group-hover:scale-105 transition-transform">
+                            {card.icon}
+                          </div>
+                          <span className="px-2.5 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider border border-[var(--border)] bg-slate-950/40 text-slate-300 truncate max-w-[160px]">
+                            {card.value}
+                          </span>
+                        </div>
+                        <div>
+                          <h3 className="font-display text-2xl uppercase tracking-wider text-slate-100 group-hover:text-[var(--hot)] transition-colors">
+                            {card.title}
+                          </h3>
+                          <p className="font-mono text-xs text-slate-400 leading-relaxed mt-1.5">
+                            {card.desc}
+                          </p>
+                        </div>
+                        <div className="font-mono text-[10px] uppercase tracking-widest text-[var(--hot)] flex items-center gap-1.5">
+                          Open Studio <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* STATISTICS / HISTORY */}
+                {(activeMode === 'statistics' || activeMode === 'graph') && (
+                  <AnalyticsView onOpenAuth={onOpenAuth} highestLocalWpm={highestWpm} />
+                )}
+
+                {/* WORDS MODE */}
+                {activeMode === 'words' && (
+                  <div className="space-y-5">
+                    {renderKeyRowsAndFilters()}
+
+                    <div className="rounded-2xl border border-[var(--border)] bg-slate-900/50 backdrop-blur-xl p-5 sm:p-6 space-y-4">
+                      <div>
+                        <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
+                          3. Word Length Range
+                        </h2>
+                        <p className="font-mono text-[10px] text-slate-400 mt-0.5">
+                          Control how short or long generated words can be.
+                        </p>
+                      </div>
+                      {renderRangeControls()}
+                    </div>
+                  </div>
+                )}
+
+                {/* FILE MODE */}
+                {activeMode === 'file' && (
+                  <div className="space-y-5">
+                    {/* 1. Drag & Drop Upload Card */}
+                    <div className="rounded-2xl border border-[var(--border)] bg-slate-900/50 backdrop-blur-xl p-5 sm:p-6 space-y-4">
+                      <div className="flex items-center justify-between gap-2">
+                        <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
+                          1. Upload Document
+                        </h2>
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-slate-400">
+                          TXT · PDF · DOCX · PPTX
+                        </span>
+                      </div>
+
+                      <label
+                        onDragOver={(e) => {
+                          e.preventDefault();
+                          setIsDraggingFile(true);
+                        }}
+                        onDragLeave={() => setIsDraggingFile(false)}
+                        onDrop={(e) => {
+                          e.preventDefault();
+                          setIsDraggingFile(false);
+                          const dropped = e.dataTransfer.files?.[0];
+                          if (dropped) processUploadedFile(dropped);
+                        }}
+                        className={`block rounded-xl border-2 border-dashed p-7 text-center cursor-pointer transition-all ${
+                          isDraggingFile
+                            ? 'border-[var(--hot)] bg-[var(--hot)]/10 scale-[1.01]'
+                            : parsedDoc
+                              ? 'border-emerald-500/50 bg-emerald-500/5'
+                              : 'border-[var(--border)] bg-slate-950/35 hover:border-[var(--hot)]/60'
+                        }`}
+                      >
+                        <input
+                          type="file"
+                          accept=".txt,.pdf,.docx,.pptx"
+                          onChange={handleFileUpload}
+                          className="hidden"
+                        />
+                        <div className="w-12 h-12 mx-auto mb-3 rounded-xl border border-[var(--hot)]/40 bg-[var(--hot)]/10 flex items-center justify-center text-[var(--hot)]">
+                          <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12l-4 4m4-4l4 4" />
+                          </svg>
+                        </div>
+                        <div className="font-display text-xl uppercase tracking-wider text-slate-100">
+                          {isParsing
+                            ? 'Parsing Document...'
+                            : fileName || 'Drop your file here, or click to browse'}
+                        </div>
+                        <p className="font-mono text-[11px] text-slate-400 mt-1.5">
+                          {parsedDoc && !isParsing
+                            ? `Ready to practice · ${parsedDoc.pages.length} ${parsedDoc.pages.length === 1 ? 'page' : 'pages'} detected`
+                            : 'Extracts sentences directly in your browser — nothing is uploaded externally.'}
+                        </p>
+                      </label>
+                    </div>
+
+                    {/* 2. Sentence Order Segmented Cards */}
+                    <div className="rounded-2xl border border-[var(--border)] bg-slate-900/50 backdrop-blur-xl p-5 sm:p-6 space-y-4">
+                      <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
+                        2. Sentence Order
+                      </h2>
+                      <div className="grid sm:grid-cols-2 gap-3.5">
+                        {[
+                          {
+                            seq: false,
+                            title: 'Random Shuffle',
+                            desc: 'Pulls sentences in a fresh shuffled order every session.',
+                          },
+                          {
+                            seq: true,
+                            title: 'Line by Line',
+                            desc: 'Read through your document sequentially from start to finish.',
+                          },
+                        ].map((opt) => {
+                          const active = fileSequential === opt.seq;
+                          return (
                             <button
-                              onClick={() => !enableCustom && toggleRow(r.key)}
-                              className={`w-14 h-7${enableCustom ? ' opacity-50 cursor-not-allowed' : ''}  rounded-full relative transition-all duration-300 flex-shrink-0 bg-slate-800 shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)] border border-slate-700/50`}
+                              key={opt.title}
+                              type="button"
+                              onClick={() => setFileSequential(opt.seq)}
+                              className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
+                                active
+                                  ? 'border-[var(--hot)] bg-[var(--hot)]/10 shadow-[0_0_20px_-6px_var(--hot-soft)]'
+                                  : 'border-[var(--border)] bg-slate-950/35 hover:border-[var(--hot)]/50'
+                              }`}
                             >
-                              <div
-                                className={`w-5 h-5 rounded-full bg-white absolute top-1 shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
-                                  active ? 'translate-x-[30px]' : 'translate-x-1'
-                                }`}
-                              />
+                              <div className="flex items-center justify-between mb-1">
+                                <span
+                                  className={`font-display text-lg uppercase tracking-wider ${
+                                    active ? 'text-[var(--hot)]' : 'text-slate-200'
+                                  }`}
+                                >
+                                  {opt.title}
+                                </span>
+                                <span
+                                  className={`w-2.5 h-2.5 rounded-full ${
+                                    active ? 'bg-[var(--hot)] shadow-[0_0_8px_var(--hot)]' : 'bg-slate-600/60'
+                                  }`}
+                                />
+                              </div>
+                              <p className="font-mono text-[10px] text-slate-400 leading-relaxed">
+                                {opt.desc}
+                              </p>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* 3. Page Range */}
+                    <div
+                      className={`rounded-2xl border border-[var(--border)] bg-slate-900/50 backdrop-blur-xl p-5 sm:p-6 space-y-4 transition-opacity ${
+                        !parsedDoc || parsedDoc.isTextFile ? 'opacity-50 pointer-events-none' : ''
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
+                          3. Page Range
+                        </h2>
+                        {parsedDoc && !parsedDoc.isTextFile && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setStartPage(1);
+                              setEndPage(parsedDoc.pages.length);
+                            }}
+                            className="font-mono text-[10px] uppercase tracking-widest text-[var(--hot)] hover:underline cursor-pointer"
+                          >
+                            All Pages (1–{parsedDoc.pages.length})
+                          </button>
+                        )}
+                      </div>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <label className="block font-mono text-[10px] text-slate-400 mb-1.5 uppercase tracking-widest">
+                            Start Page
+                          </label>
+                          <input
+                            type="text"
+                            inputMode="numeric"
+                            value={!parsedDoc || parsedDoc.isTextFile ? '—' : startPage}
+                            onChange={(e) => setStartPage(e.target.value.replace(/[^0-9-]/g, ''))}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') {
+                                let v = parseInt(String(startPage), 10);
+                                if (isNaN(v)) v = 1;
+                                const maxP = parsedDoc ? parsedDoc.pages.length : 1;
+                                const currentEnd = parseInt(String(endPage), 10) || 1;
+                                v = Math.max(1, Math.min(maxP, Math.min(currentEnd, v)));
+                                setStartPage(v);
+                                e.currentTarget.blur();
+                              }
+                            }}
+                            onBlur={() => {
+                              let v = parseInt(String(startPage), 10);
+                              if (isNaN(v)) v = 1;
+                              const maxP = parsedDoc ? parsedDoc.pages.length : 1;
+                              const currentEnd = parseInt(String(endPage), 10) || 1;
+                              v = Math.max(1, Math.min(maxP, Math.min(currentEnd, v)));
+                              setStartPage(v);
+                            }}
+                            disabled={!parsedDoc || parsedDoc.isTextFile}
+                            className="w-full px-4 py-2.5 bg-slate-950/50 border border-[var(--border)] rounded-xl focus:border-[var(--hot)] focus:outline-none text-lg font-mono text-slate-100 disabled:opacity-50"
+                          />
+                        </div>
+                        <div>
+                          <label className="block font-mono text-[10px] text-slate-400 mb-1.5 uppercase tracking-widest">
+                            End Page
+                          </label>
+                          <input
+                            type="text"
+                            inputMode="numeric"
+                            value={!parsedDoc || parsedDoc.isTextFile ? '—' : endPage}
+                            onChange={(e) => setEndPage(e.target.value.replace(/[^0-9-]/g, ''))}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') {
+                                let v = parseInt(String(endPage), 10);
+                                if (isNaN(v)) v = 1;
+                                const maxP = parsedDoc ? parsedDoc.pages.length : 1;
+                                const currentStart = parseInt(String(startPage), 10) || 1;
+                                v = Math.max(1, Math.min(maxP, Math.max(currentStart, v)));
+                                setEndPage(v);
+                                e.currentTarget.blur();
+                              }
+                            }}
+                            onBlur={() => {
+                              let v = parseInt(String(endPage), 10);
+                              if (isNaN(v)) v = 1;
+                              const maxP = parsedDoc ? parsedDoc.pages.length : 1;
+                              const currentStart = parseInt(String(startPage), 10) || 1;
+                              v = Math.max(1, Math.min(maxP, Math.max(currentStart, v)));
+                              setEndPage(v);
+                            }}
+                            disabled={!parsedDoc || parsedDoc.isTextFile}
+                            className="w-full px-4 py-2.5 bg-slate-950/50 border border-[var(--border)] rounded-xl focus:border-[var(--hot)] focus:outline-none text-lg font-mono text-slate-100 disabled:opacity-50"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* RANDOM SENTENCES */}
+                {activeMode === 'random-sentences' && (
+                  <div className="space-y-5">
+                    {renderKeyRowsAndFilters()}
+
+                    {/* AI Sentence Theme Card */}
+                    <div className="rounded-2xl border border-[var(--border)] bg-slate-900/50 backdrop-blur-xl p-5 sm:p-6 space-y-4">
+                      <div>
+                        <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
+                          3. AI Topic Generation (Optional)
+                        </h2>
+                        <p className="font-mono text-[10px] text-slate-400 mt-0.5">
+                          Provide your Gemini API key to generate custom themed sentences.
+                        </p>
+                      </div>
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="font-mono text-[10px] text-slate-400 uppercase tracking-widest mb-1.5 block">
+                            Gemini API Key
+                          </label>
+                          <div className="relative">
+                            <input
+                              type={showApiKey ? 'text' : 'password'}
+                              value={apiKey}
+                              onChange={(e) => handleApiKeyChange(e.target.value)}
+                              placeholder="AIzaSy..."
+                              className="w-full pl-3.5 pr-14 py-2.5 bg-slate-950/50 border border-[var(--border)] rounded-xl focus:outline-none focus:border-[var(--hot)] text-sm font-mono text-slate-100 transition-colors"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => setShowApiKey((s) => !s)}
+                              className="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[10px] uppercase tracking-wider text-slate-400 hover:text-[var(--hot)] cursor-pointer"
+                            >
+                              {showApiKey ? 'Hide' : 'Show'}
                             </button>
                           </div>
-                        );
-                      })}
-                    </div>
-                  </section>
-
-                  <section className="shrink-0 mt-8">
-                    <div className="flex flex-col md:flex-row gap-8 w-full border border-slate-800 rounded p-6 bg-slate-900/50">
-                      
-                      <div className="flex-1 flex flex-col gap-4">
-                        <label className="flex items-center gap-3 cursor-pointer group">
-                          <input 
-                            type="checkbox" 
-                            checked={enableCustom} 
-                            onChange={e => {
-                              setEnableCustom(e.target.checked);
-                              if (e.target.checked) setRows([]);
-                            }}
-                            className="w-5 h-5 rounded border-slate-700 bg-slate-800 text-[var(--hot)] focus:ring-[var(--hot)] focus:ring-offset-slate-900"
-                          />
-                          <span className="text-sm font-mono tracking-widest text-slate-300 group-hover:text-white transition-colors">CUSTOM LETTERS</span>
-                        </label>
-                        <div className={`transition-all duration-300 ${enableCustom ? 'opacity-100' : 'opacity-30 pointer-events-none'}`}>
+                        </div>
+                        <div>
+                          <label className="font-mono text-[10px] text-slate-400 uppercase tracking-widest mb-1.5 block">
+                            Topic / Theme
+                          </label>
                           <input
                             type="text"
-                            placeholder="e.g. h t a d a f c a c"
-                            value={customLetters}
-                            onChange={e => handleCustomLettersChange(e.target.value)}
-                            disabled={!enableCustom}
-                            className="w-full bg-slate-800 border border-slate-700 p-3 rounded text-white font-mono text-sm focus:outline-none focus:border-[var(--hot)] transition-colors"
+                            value={sentenceTheme}
+                            onChange={(e) => setSentenceTheme(e.target.value)}
+                            disabled={!apiKey}
+                            placeholder={apiKey ? 'e.g. space exploration, cyberpunk' : 'Enter API key first'}
+                            className="w-full px-3.5 py-2.5 bg-slate-950/50 border border-[var(--border)] rounded-xl focus:outline-none focus:border-[var(--hot)] text-sm font-mono text-slate-100 disabled:opacity-45 disabled:cursor-not-allowed transition-colors"
                           />
-                          <p className="text-[10px] text-slate-500 font-mono tracking-widest mt-2 uppercase">Type letters separated by spaces. Disables row selection.</p>
                         </div>
                       </div>
-
-                      <div className="w-px bg-slate-800 hidden md:block"></div>
-
-                      <div className="flex-1 flex flex-col gap-4">
-                        <label className="flex items-center gap-3 cursor-pointer group">
-                          <input 
-                            type="checkbox" 
-                            checked={enableExtra} 
-                            onChange={e => setEnableExtra(e.target.checked)}
-                            className="w-5 h-5 rounded border-slate-700 bg-slate-800 text-[var(--hot)] focus:ring-[var(--hot)] focus:ring-offset-slate-900"
-                          />
-                          <span className="text-sm font-mono tracking-widest text-slate-300 group-hover:text-white transition-colors">EXTRA AFFIXES</span>
-                        </label>
-                        <div className={`flex gap-2 transition-all duration-300 ${enableExtra ? 'opacity-100' : 'opacity-30 pointer-events-none'}`}>
-                          <input
-                            type="text"
-                            placeholder="Initial (e.g. un)"
-                            value={extraInitial}
-                            onChange={e => setExtraInitial(e.target.value)}
-                            disabled={!enableExtra}
-                            className="w-1/3 min-w-0 bg-slate-800 border border-slate-700 p-3 rounded text-white font-mono text-sm focus:outline-none focus:border-[var(--hot)] transition-colors"
-                          />
-                          <input
-                            type="text"
-                            placeholder="Middle (e.g. ly)"
-                            value={extraMiddle}
-                            onChange={e => setExtraMiddle(e.target.value)}
-                            disabled={!enableExtra}
-                            className="w-1/3 min-w-0 bg-slate-800 border border-slate-700 p-3 rounded text-white font-mono text-sm focus:outline-none focus:border-[var(--hot)] transition-colors"
-                          />
-                          <input
-                            type="text"
-                            placeholder="Final (e.g. ing)"
-                            value={extraFinal}
-                            onChange={e => setExtraFinal(e.target.value)}
-                            disabled={!enableExtra}
-                            className="w-1/3 min-w-0 bg-slate-800 border border-slate-700 p-3 rounded text-white font-mono text-sm focus:outline-none focus:border-[var(--hot)] transition-colors"
-                          />
-                        </div>
-                        <p className={`text-[10px] text-slate-500 font-mono tracking-widest uppercase transition-opacity ${enableExtra ? 'opacity-100' : 'opacity-30'}`}>Forces words to match these patterns.</p>
-                      </div>
                     </div>
-                  </section>
-                </div>
-                <section>
-                  <h2 className="text-sm font-mono text-slate-500 uppercase tracking-widest mb-6">3. Set letter length</h2>
-                  <div className="flex items-center gap-10">
-                    {/* Min Letters Spinner */}
-                    {renderSpinner('Min', minLen, 
-                      () => setMinLen(v => { const c = parseInt(String(v), 10) || 2; const m = parseInt(String(maxLen), 10) || 45; return Math.min(45, Math.min(m, c + 1)); }),
-                      () => setMinLen(v => { const c = parseInt(String(v), 10) || 2; return Math.max(2, c - 1); })
-                    )}
 
-                    <div className="w-px h-20 bg-slate-800 self-center" />
-
-                    {/* Max Letters Spinner */}
-                    {renderSpinner('Max', maxLen, 
-                      () => setMaxLen(v => { const c = parseInt(String(v), 10) || 15; return Math.min(45, c + 1); }),
-                      () => setMaxLen(v => { const c = parseInt(String(v), 10) || 15; const min = parseInt(String(minLen), 10) || 2; return Math.max(min, c - 1); })
-                    )}
+                    <div className="rounded-2xl border border-[var(--border)] bg-slate-900/50 backdrop-blur-xl p-5 sm:p-6 space-y-4">
+                      <div>
+                        <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
+                          4. Sentence Word Count
+                        </h2>
+                        <p className="font-mono text-[10px] text-slate-400 mt-0.5">
+                          Keep each sentence within your preferred length range.
+                        </p>
+                      </div>
+                      {renderRangeControls()}
+                    </div>
                   </div>
-                </section>
+                )}
 
+                {/* VERSUS MODE */}
+                {activeMode === 'versus' && (
+                  <div className="pt-2">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl">
+                      <button
+                        onClick={onOpenCasual}
+                        className="group relative p-7 border border-[var(--border)] rounded-2xl bg-slate-900/50 backdrop-blur-xl hover:border-[var(--hot)] hover:-translate-y-1 transition-all duration-300 text-left overflow-hidden flex flex-col justify-between cursor-pointer"
+                      >
+                        <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 group-hover:scale-110 transition-all duration-500">
+                          <svg viewBox="0 0 24 24" className="w-24 h-24 text-[var(--hot)]" fill="currentColor">
+                            <path d="M12 2L2 22h20L12 2zm0 6l5.5 11h-11L12 8z" />
+                          </svg>
+                        </div>
+                        <div className="relative z-10">
+                          <span className="inline-block mb-3 px-2.5 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-widest border border-[var(--border)] text-slate-300">
+                            Lobbies
+                          </span>
+                          <h3 className="font-display text-2xl tracking-widest text-[var(--hot)] uppercase mb-2">
+                            Casual
+                          </h3>
+                          <p className="font-mono text-xs text-slate-400 leading-relaxed">
+                            Create public or private lobbies to race friends and strangers in a relaxed environment.
+                          </p>
+                        </div>
+                      </button>
 
+                      <button
+                        onClick={() => {
+                          if (!user) {
+                            onOpenAuth();
+                          } else {
+                            onOpenRanked();
+                          }
+                        }}
+                        className="ranked-entry-card group relative p-7 rounded-2xl text-left overflow-hidden flex flex-col justify-between cursor-pointer"
+                      >
+                        <div
+                          aria-hidden="true"
+                          className="absolute top-0 left-0 right-0 h-[2px] exclude-theme"
+                          style={{
+                            background: 'linear-gradient(90deg, #22d3ee, #f5c451, #ff3b5c)',
+                          }}
+                        />
+                        <div className="absolute -top-2 -right-2 p-4 opacity-15 group-hover:opacity-30 group-hover:scale-110 transition-all duration-500">
+                          <svg viewBox="0 0 24 24" className="w-28 h-28 exclude-theme" fill="#f5c451">
+                            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z" />
+                          </svg>
+                        </div>
+                        <div className="relative z-10">
+                          <span
+                            className="inline-flex items-center gap-1.5 mb-3 px-2.5 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-widest font-bold exclude-theme"
+                            style={{
+                              background: 'rgba(245, 196, 81, 0.16)',
+                              border: '1px solid rgba(245, 196, 81, 0.5)',
+                              color: '#ffe08a',
+                              textShadow: 'none',
+                            }}
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#f5c451] animate-pulse" />
+                            Competitive · ELO
+                          </span>
+                          <h3
+                            className="font-display text-3xl tracking-widest uppercase mb-2 ranked-gold-text exclude-theme"
+                            style={{ textShadow: 'none' }}
+                          >
+                            Ranked
+                          </h3>
+                          <p
+                            className="font-mono text-xs leading-relaxed exclude-theme"
+                            style={{ color: '#cbd5e1', textShadow: 'none' }}
+                          >
+                            Enter the Championship Arena. Draft 3 champions, out-type rivals, unleash abilities, and climb the ELO ladder.
+                          </p>
+                          <div
+                            className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest font-bold exclude-theme"
+                            style={{ color: '#f5c451', textShadow: 'none' }}
+                          >
+                            Enter Arena <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
+                          </div>
+                        </div>
+                      </button>
+
+                      <button
+                        onClick={onOpenRankedTest}
+                        className="group relative p-7 border border-[var(--border)] rounded-2xl bg-slate-900/50 backdrop-blur-xl hover:border-cyan-400/70 hover:-translate-y-1 transition-all duration-300 text-left overflow-hidden flex flex-col justify-between cursor-pointer"
+                      >
+                        <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 group-hover:scale-110 transition-all duration-500">
+                          <svg viewBox="0 0 24 24" className="w-24 h-24 text-cyan-400" fill="currentColor">
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09c-.658.003-1.25.396-1.51 1z" />
+                          </svg>
+                        </div>
+                        <div className="relative z-10">
+                          <span className="inline-block mb-3 px-2.5 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-widest border border-cyan-500/40 text-cyan-300 bg-cyan-500/10">
+                            Practice · Lab
+                          </span>
+                          <h3 className="font-display text-2xl tracking-widest text-cyan-300 uppercase mb-2">
+                            Ranked Sandbox
+                          </h3>
+                          <p className="font-mono text-xs text-slate-400 leading-relaxed">
+                            Test every champion, trigger abilities on demand, control AI speeds, and preview both POVs.
+                          </p>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
-            )}
 
-            {activeMode === 'file' && (
-              <div className="space-y-10">
-                <section>
-                  <h2 className="text-sm font-mono text-slate-500 uppercase tracking-widest mb-4">1. Upload Document</h2>
-                  <div className="flex items-center">
-                    <label className="cursor-pointer px-6 py-3 rounded border border-[var(--hot)] text-[10px] uppercase tracking-widest bg-[var(--hot)]/10 text-[var(--hot)] hover:bg-[var(--hot)] hover:text-black transition-colors font-mono mr-4">
-                      Choose File
-                      <input type="file" accept=".txt,.pdf,.docx,.pptx" onChange={handleFileUpload} className="hidden" />
-                    </label>
-                    <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest max-w-[200px] truncate">
-                      {fileName || 'No file chosen'}
+              {/* Sticky Right Launch Console */}
+              {showLaunchConsole && (
+                <aside className="lg:sticky lg:top-6 rounded-2xl border border-[var(--border)] bg-slate-900/55 backdrop-blur-xl p-6 flex flex-col items-center gap-6">
+                  {activeMode === 'words' &&
+                    renderDurationSelector(
+                      2,
+                      durationWords,
+                      setDurationWords,
+                      showCustomWords,
+                      setShowCustomWords,
+                      durWords,
+                      limitModeWords,
+                      setLimitModeWords,
+                      wordLimitWords,
+                      setWordLimitWords
+                    )}
+                  {activeMode === 'file' &&
+                    renderDurationSelector(
+                      3,
+                      durationFile,
+                      setDurationFile,
+                      showCustomFile,
+                      setShowCustomFile,
+                      durFile
+                    )}
+                  {activeMode === 'random-sentences' &&
+                    renderDurationSelector(
+                      2,
+                      durationSentences,
+                      setDurationSentences,
+                      showCustomSentences,
+                      setShowCustomSentences,
+                      durSentences,
+                      limitModeSentences,
+                      setLimitModeSentences,
+                      wordLimitSentences,
+                      setWordLimitSentences
+                    )}
+
+                  {/* Compact Live Summary Strip */}
+                  <div className="w-full rounded-xl border border-[var(--border)] bg-slate-950/40 px-3.5 py-2.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest">
+                    <span className="text-slate-400">Session</span>
+                    <span className="text-[var(--hot)] font-bold">
+                      {meta.title} · {drillSummaryValue}
                     </span>
                   </div>
-                  {isParsing && <p className="text-[var(--hot)] mt-3 text-xs font-mono uppercase tracking-widest">Parsing file...</p>}
-                  {parsedDoc && !isParsing && <p className="text-emerald-400 mt-3 text-xs font-mono uppercase tracking-widest">✓ File parsed ({parsedDoc.pages.length} pages)</p>}
-                </section>
-                <section>
-                  <h2 className="text-sm font-mono text-slate-500 uppercase tracking-widest mb-4">2. Sentence Order</h2>
-                  <div className="flex items-center gap-6">
-                    <span className={`text-sm font-mono tracking-widest uppercase transition-colors ${!fileSequential ? 'text-[var(--hot)] drop-shadow-[0_0_8px_var(--color-hot-soft)]' : 'text-slate-500'}`}>Random</span>
+
+                  {/* Start Portal Button (preserves PortalBorderOverlay & borderStyle) */}
+                  <div
+                    className={`flex flex-col items-center gap-3 relative group pb-4 ${
+                      (activeMode === 'file' && (!parsedDoc || isParsing)) ||
+                      (activeMode === 'random-sentences' && isLoadingQuotes)
+                        ? 'opacity-50 pointer-events-none'
+                        : ''
+                    }`}
+                    style={{ perspective: '1500px' }}
+                  >
                     <button
-                      onClick={() => setFileSequential(!fileSequential)}
-                      className={`w-14 h-7 rounded-full relative transition-all duration-300 flex-shrink-0 bg-slate-800 shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)] border border-slate-700/50`}
-                    >
-                      <div
-                        className={`w-5 h-5 rounded-full bg-white absolute top-1 shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
-                          fileSequential ? 'translate-x-[30px]' : 'translate-x-1'
-                        }`}
-                      />
-                    </button>
-                    <span className={`text-sm font-mono tracking-widest uppercase transition-colors ${fileSequential ? 'text-[var(--hot)] drop-shadow-[0_0_8px_var(--color-hot-soft)]' : 'text-slate-500'}`}>Line by Line</span>
-                  </div>
-                </section>
-                <section className={`transition-opacity ${parsedDoc?.isTextFile ? 'opacity-50 pointer-events-none' : ''}`}>
-                  <h2 className="text-sm font-mono text-slate-500 uppercase tracking-widest mb-4">3. Select Page Range</h2>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-bold text-slate-400 mb-2 uppercase tracking-wider">Start Page</label>
-                      <input 
-                        type="text" 
-                        inputMode="numeric"
-                        value={(!parsedDoc || parsedDoc.isTextFile) ? 'None' : startPage} 
-                        onChange={(e) => setStartPage(e.target.value.replace(/[^0-9-]/g, ''))} 
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter') {
-                            let v = parseInt(String(startPage), 10);
-                            if (isNaN(v)) v = 1;
-                            const maxP = parsedDoc ? parsedDoc.pages.length : 1;
-                            let currentEnd = parseInt(String(endPage), 10) || 1;
-                            v = Math.max(1, Math.min(maxP, Math.min(currentEnd, v)));
-                            setStartPage(v);
-                            e.currentTarget.blur();
-                          }
-                        }}
-                        onBlur={() => {
-                          let v = parseInt(String(startPage), 10);
-                          if (isNaN(v)) v = 1;
-                          const maxP = parsedDoc ? parsedDoc.pages.length : 1;
-                          let currentEnd = parseInt(String(endPage), 10) || 1;
-                          v = Math.max(1, Math.min(maxP, Math.min(currentEnd, v)));
-                          setStartPage(v);
-                        }}
-                        disabled={!parsedDoc || parsedDoc.isTextFile} 
-                        className="w-full px-4 py-3 bg-slate-900/50 border border-slate-800 rounded focus:border-[var(--hot)] focus:outline-none text-lg font-mono text-white caret-[var(--hot)] disabled:opacity-50 disabled:cursor-not-allowed" 
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold text-slate-400 mb-2 uppercase tracking-wider">End Page</label>
-                      <input 
-                        type="text" 
-                        inputMode="numeric"
-                        value={(!parsedDoc || parsedDoc.isTextFile) ? 'None' : endPage} 
-                        onChange={(e) => setEndPage(e.target.value.replace(/[^0-9-]/g, ''))} 
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter') {
-                            let v = parseInt(String(endPage), 10);
-                            if (isNaN(v)) v = 1;
-                            const maxP = parsedDoc ? parsedDoc.pages.length : 1;
-                            let currentStart = parseInt(String(startPage), 10) || 1;
-                            v = Math.max(1, Math.min(maxP, Math.max(currentStart, v)));
-                            setEndPage(v);
-                            e.currentTarget.blur();
-                          }
-                        }}
-                        onBlur={() => {
-                          let v = parseInt(String(endPage), 10);
-                          if (isNaN(v)) v = 1;
-                          const maxP = parsedDoc ? parsedDoc.pages.length : 1;
-                          let currentStart = parseInt(String(startPage), 10) || 1;
-                          v = Math.max(1, Math.min(maxP, Math.max(currentStart, v)));
-                          setEndPage(v);
-                        }}
-                        disabled={!parsedDoc || parsedDoc.isTextFile} 
-                        className="w-full px-4 py-3 bg-slate-900/50 border border-slate-800 rounded focus:border-[var(--hot)] focus:outline-none text-lg font-mono text-white caret-[var(--hot)] disabled:opacity-50 disabled:cursor-not-allowed" 
-                      />
-                    </div>
-                  </div>
-                </section>
-              </div>
-            )}
-
-            {activeMode === 'random-sentences' && (
-              <div className="space-y-10">
-                <div className="flex flex-col items-start w-full">
-                  <section className="shrink-0">
-                    <h2 className="text-sm font-mono text-slate-500 uppercase tracking-widest mb-4">1. Choose your key rows</h2>
-                    <div className="grid sm:grid-cols-3 gap-4">
-                      {ROW_LABELS.map((r) => {
-                        const active = rows.includes(r.key);
-                        return (
-                          <div key={r.key} className="text-left p-6 transition-all rounded flex flex-col items-start gap-4">
-                            <div className={`transition-all duration-300 ${active ? 'text-[var(--hot)] drop-shadow-[0_0_10px_var(--color-hot-soft)]' : 'text-slate-400'}`}>
-                              <div className="flex items-center mb-3">
-                                <span className="font-semibold tracking-wide">{r.label}</span>
-                              </div>
-                              <code className={`text-[10px] tracking-widest transition-opacity duration-300 ${active ? 'opacity-100' : 'opacity-70'}`}>{r.keys}</code>
-                            </div>
-                            <button
-                              onClick={() => !enableCustom && toggleRow(r.key)}
-                              className={`w-14 h-7${enableCustom ? ' opacity-50 cursor-not-allowed' : ''}  rounded-full relative transition-all duration-300 flex-shrink-0 bg-slate-800 shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)] border border-slate-700/50`}
-                            >
-                              <div
-                                className={`w-5 h-5 rounded-full bg-white absolute top-1 shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
-                                  active ? 'translate-x-[30px]' : 'translate-x-1'
-                                }`}
-                              />
-                            </button>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </section>
-
-                  <section className="shrink-0 mt-8">
-                    <div className="flex flex-col md:flex-row gap-8 w-full border border-slate-800 rounded p-6 bg-slate-900/50">
-                      
-                      <div className="flex-1 flex flex-col gap-4">
-                        <label className="flex items-center gap-3 cursor-pointer group">
-                          <input 
-                            type="checkbox" 
-                            checked={enableCustom} 
-                            onChange={e => {
-                              setEnableCustom(e.target.checked);
-                              if (e.target.checked) setRows([]);
-                            }}
-                            className="w-5 h-5 rounded border-slate-700 bg-slate-800 text-[var(--hot)] focus:ring-[var(--hot)] focus:ring-offset-slate-900"
-                          />
-                          <span className="text-sm font-mono tracking-widest text-slate-300 group-hover:text-white transition-colors">CUSTOM LETTERS</span>
-                        </label>
-                        <div className={`transition-all duration-300 ${enableCustom ? 'opacity-100' : 'opacity-30 pointer-events-none'}`}>
-                          <input
-                            type="text"
-                            placeholder="e.g. h t a d a f c a c"
-                            value={customLetters}
-                            onChange={e => handleCustomLettersChange(e.target.value)}
-                            disabled={!enableCustom}
-                            className="w-full bg-slate-800 border border-slate-700 p-3 rounded text-white font-mono text-sm focus:outline-none focus:border-[var(--hot)] transition-colors"
-                          />
-                          <p className="text-[10px] text-slate-500 font-mono tracking-widest mt-2 uppercase">Type letters separated by spaces. Disables row selection.</p>
-                        </div>
-                      </div>
-
-                      <div className="w-px bg-slate-800 hidden md:block"></div>
-
-                      <div className="flex-1 flex flex-col gap-4">
-                        <label className="flex items-center gap-3 cursor-pointer group">
-                          <input 
-                            type="checkbox" 
-                            checked={enableExtra} 
-                            onChange={e => setEnableExtra(e.target.checked)}
-                            className="w-5 h-5 rounded border-slate-700 bg-slate-800 text-[var(--hot)] focus:ring-[var(--hot)] focus:ring-offset-slate-900"
-                          />
-                          <span className="text-sm font-mono tracking-widest text-slate-300 group-hover:text-white transition-colors">EXTRA AFFIXES</span>
-                        </label>
-                        <div className={`flex gap-2 transition-all duration-300 ${enableExtra ? 'opacity-100' : 'opacity-30 pointer-events-none'}`}>
-                          <input
-                            type="text"
-                            placeholder="Initial (e.g. un)"
-                            value={extraInitial}
-                            onChange={e => setExtraInitial(e.target.value)}
-                            disabled={!enableExtra}
-                            className="w-1/3 min-w-0 bg-slate-800 border border-slate-700 p-3 rounded text-white font-mono text-sm focus:outline-none focus:border-[var(--hot)] transition-colors"
-                          />
-                          <input
-                            type="text"
-                            placeholder="Middle (e.g. ly)"
-                            value={extraMiddle}
-                            onChange={e => setExtraMiddle(e.target.value)}
-                            disabled={!enableExtra}
-                            className="w-1/3 min-w-0 bg-slate-800 border border-slate-700 p-3 rounded text-white font-mono text-sm focus:outline-none focus:border-[var(--hot)] transition-colors"
-                          />
-                          <input
-                            type="text"
-                            placeholder="Final (e.g. ing)"
-                            value={extraFinal}
-                            onChange={e => setExtraFinal(e.target.value)}
-                            disabled={!enableExtra}
-                            className="w-1/3 min-w-0 bg-slate-800 border border-slate-700 p-3 rounded text-white font-mono text-sm focus:outline-none focus:border-[var(--hot)] transition-colors"
-                          />
-                        </div>
-                        <p className={`text-[10px] text-slate-500 font-mono tracking-widest uppercase transition-opacity ${enableExtra ? 'opacity-100' : 'opacity-30'}`}>Forces words to match these patterns.</p>
-                      </div>
-                    </div>
-                  </section>
-                </div>
-                <section>
-                  <h2 className="text-sm font-mono text-slate-500 uppercase tracking-widest mb-4">2. Sentence Configuration</h2>
-                  <div className="space-y-6">
-                    <div className="grid sm:grid-cols-2 gap-[clamp(0.5rem,1.5vh,1.5rem)]">
-                      <div>
-                        <label className="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-2 block">Gemini API Key (Optional)</label>
-                        <input type="password" value={apiKey} onChange={(e) => handleApiKeyChange(e.target.value)} placeholder="AIzaSy..." className="w-full px-4 py-3 bg-slate-900/50 border border-[var(--hot)] rounded focus:outline-none focus:ring-1 focus:ring-[var(--hot)] text-lg font-mono text-white caret-[var(--hot)] transition-colors" />
-                      </div>
-                      <div>
-                        <label className="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-2 block">Topic / Theme (Requires Key)</label>
-                        <input type="text" value={sentenceTheme} onChange={(e) => setSentenceTheme(e.target.value)} disabled={!apiKey} placeholder={apiKey ? "e.g., rick and morty" : ""} className="w-full px-4 py-3 bg-slate-900/50 border border-[var(--hot)] rounded focus:outline-none focus:ring-1 focus:ring-[var(--hot)] text-lg font-mono text-white caret-[var(--hot)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors" />
-                      </div>
-                    </div>
-                  </div>
-                </section>
-                <section>
-                  <h2 className="text-sm font-mono text-slate-500 uppercase tracking-widest mb-6">3. Set letter length</h2>
-                  <div className="flex items-center gap-10">
-                    {/* Min Letters Spinner */}
-                    {renderSpinner('Min', minLen, 
-                      () => setMinLen(v => { const c = parseInt(String(v), 10) || 2; const m = parseInt(String(maxLen), 10) || 45; return Math.min(45, Math.min(m, c + 1)); }),
-                      () => setMinLen(v => { const c = parseInt(String(v), 10) || 2; return Math.max(2, c - 1); })
-                    )}
-
-                    <div className="w-px h-20 bg-slate-800 self-center" />
-
-                    {/* Max Letters Spinner */}
-                    {renderSpinner('Max', maxLen, 
-                      () => setMaxLen(v => { const c = parseInt(String(v), 10) || 15; return Math.min(45, c + 1); }),
-                      () => setMaxLen(v => { const c = parseInt(String(v), 10) || 15; const min = parseInt(String(minLen), 10) || 2; return Math.max(min, c - 1); })
-                    )}
-                  </div>
-                </section>
-              </div>
-            )}
-
-            {activeMode === 'versus' && (
-              <div className="pt-8">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl mx-auto">
-                  <button
-                    onClick={onOpenCasual}
-                    className="group relative p-7 border border-slate-800 rounded-xl bg-slate-900/40 hover:bg-slate-800/50 hover:border-[var(--hot)] transition-all duration-300 text-left overflow-hidden flex flex-col justify-between cursor-pointer"
-                  >
-                    <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 group-hover:scale-110 transition-all duration-500">
-                      <svg viewBox="0 0 24 24" className="w-24 h-24 text-[var(--hot)]" fill="currentColor"><path d="M12 2L2 22h20L12 2zm0 6l5.5 11h-11L12 8z"/></svg>
-                    </div>
-                    <div className="relative z-10">
-                      <span className="inline-block mb-3 px-2.5 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-widest border border-slate-700 text-slate-400">
-                        Lobbies
-                      </span>
-                      <h3 className="font-display text-2xl tracking-widest text-[var(--hot)] uppercase mb-2">Casual</h3>
-                      <p className="font-mono text-xs text-slate-400 leading-relaxed">Create public or private lobbies to race friends and strangers in a relaxed environment.</p>
-                    </div>
-                  </button>
-
-                  <button
-                    onClick={() => {
-                      if (!user) {
-                        onOpenAuth();
-                      } else {
-                        onOpenRanked();
+                      onClick={
+                        activeMode === 'words'
+                          ? handleStart
+                          : activeMode === 'file'
+                            ? handleStartFile
+                            : handleStartRandomSentences
                       }
-                    }}
-                    className="ranked-entry-card group relative p-7 rounded-xl text-left overflow-hidden flex flex-col justify-between cursor-pointer"
-                  >
-                    <div
-                      aria-hidden="true"
-                      className="absolute top-0 left-0 right-0 h-[2px] exclude-theme"
-                      style={{
-                        background: 'linear-gradient(90deg, #22d3ee, #f5c451, #ff3b5c)',
+                      onMouseMove={(e) => {
+                        const stage = e.currentTarget;
+                        const rect = stage.getBoundingClientRect();
+                        const cx = rect.left + rect.width / 2;
+                        const cy = rect.top + rect.height / 2;
+                        const dx = e.clientX - cx;
+                        const dy = e.clientY - cy;
+                        const mx = Math.max(-1, Math.min(1, dx / (rect.width / 2)));
+                        const my = Math.max(-1, Math.min(1, dy / (rect.height / 2)));
+                        const dist = Math.min(1, Math.hypot(dx, dy) / (rect.width / 2));
+                        const angle = ((Math.atan2(dy, dx) * 180) / Math.PI + 90 + 360) % 360;
+                        stage.style.setProperty('--mx', mx.toFixed(3));
+                        stage.style.setProperty('--my', my.toFixed(3));
+                        stage.style.setProperty('--dist', dist.toFixed(3));
+                        stage.style.setProperty('--angle', angle.toFixed(1));
+                        const radar = stage.querySelector('#radar');
+                        if (radar) {
+                          radar.querySelectorAll('i').forEach((t) => {
+                            const tAngle = parseFloat(t.getAttribute('data-angle') || '0');
+                            let diff = Math.abs(angle - tAngle) % 360;
+                            diff = diff > 180 ? 360 - diff : diff;
+                            t.classList.toggle('lit', diff < 10);
+                            t.classList.toggle('near', diff >= 10 && diff < 28);
+                          });
+                        }
                       }}
-                    />
-                    <div className="absolute -top-2 -right-2 p-4 opacity-15 group-hover:opacity-30 group-hover:scale-110 transition-all duration-500">
-                      <svg viewBox="0 0 24 24" className="w-28 h-28 exclude-theme" fill="#f5c451">
-                        <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z" />
-                      </svg>
-                    </div>
-                    <div className="relative z-10">
-                      <span
-                        className="inline-flex items-center gap-1.5 mb-3 px-2.5 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-widest font-bold exclude-theme"
-                        style={{
-                          background: 'rgba(245, 196, 81, 0.16)',
-                          border: '1px solid rgba(245, 196, 81, 0.5)',
-                          color: '#ffe08a',
-                          textShadow: 'none',
-                        }}
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#f5c451] animate-pulse" />
-                        Competitive · ELO
-                      </span>
-                      <h3
-                        className="font-display text-3xl tracking-widest uppercase mb-2 ranked-gold-text exclude-theme"
-                        style={{ textShadow: 'none' }}
-                      >
-                        Ranked
-                      </h3>
-                      <p
-                        className="font-mono text-xs leading-relaxed exclude-theme"
-                        style={{ color: '#cbd5e1', textShadow: 'none' }}
-                      >
-                        Enter the Championship Arena. Draft 3 champions, out-type rivals, unleash abilities, and climb the ELO ladder.
-                      </p>
-                      <div
-                        className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest font-bold exclude-theme"
-                        style={{ color: '#f5c451', textShadow: 'none' }}
-                      >
-                        Enter Arena <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
+                      onMouseLeave={(e) => {
+                        const stage = e.currentTarget;
+                        stage.classList.add('leaving');
+                        stage.style.setProperty('--mx', '0');
+                        stage.style.setProperty('--my', '0');
+                        stage.style.setProperty('--dist', '0');
+                        const radar = stage.querySelector('#radar');
+                        if (radar)
+                          radar
+                            .querySelectorAll('i')
+                            .forEach((t) => {
+                              t.classList.remove('lit');
+                              t.classList.remove('near');
+                            });
+                        setTimeout(() => stage.classList.remove('leaving'), 650);
+                      }}
+                      style={{ transformStyle: 'preserve-3d' }}
+                      className={
+                        borderStyle === 'b16'
+                          ? `portal-stage relative inline-flex flex-col w-32 h-32 items-center justify-center rounded-2xl border-2 border-[var(--hot)] bg-[var(--key-cap)] font-semibold tracking-wide text-[var(--key-text)] key-gradient transform-gpu transition-all duration-150 ease-out z-10 key-3d hover:translate-y-2 hover:key-3d-pressed active:translate-y-3 active:scale-[0.98] cursor-pointer`
+                          : `portal-stage w-32 h-32 rounded-full flex items-center justify-center transition-all duration-700 ease-in-out ${
+                              borderStyle === 'b0'
+                                ? 'group-hover:-translate-y-[10%] group-hover:[transform:rotateX(75deg)] border'
+                                : ''
+                            } group-hover:border-transparent group-hover:bg-transparent group-hover:shadow-none relative z-10 ${
+                              borderStyle === 'b0' ? 'border-[var(--hot)] ' : ''
+                            }bg-[var(--hot)]/10 shadow-[0_0_40px_var(--color-hot-soft)] text-[var(--hot)] cursor-pointer`
+                      }
+                    >
+                      <div className="flex flex-col items-center justify-center leading-none">
+                        <svg viewBox="0 0 24 24" className="w-14" fill="currentColor">
+                          <polygon points="5,3 19,12 5,21" />
+                        </svg>
                       </div>
-                    </div>
-                  </button>
-
-                  <button
-                    onClick={onOpenRankedTest}
-                    className="group relative p-7 border border-slate-800 rounded-xl bg-slate-900/40 hover:bg-slate-800/50 hover:border-cyan-400/70 transition-all duration-300 text-left overflow-hidden flex flex-col justify-between cursor-pointer"
-                  >
-                    <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 group-hover:scale-110 transition-all duration-500">
-                      <svg viewBox="0 0 24 24" className="w-24 h-24 text-cyan-400" fill="currentColor"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg>
-                    </div>
-                    <div className="relative z-10">
-                      <span className="inline-block mb-3 px-2.5 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-widest border border-cyan-500/40 text-cyan-300 bg-cyan-500/10">
-                        Practice · Lab
-                      </span>
-                      <h3 className="font-display text-2xl tracking-widest text-cyan-300 uppercase mb-2">Ranked Sandbox</h3>
-                      <p className="font-mono text-xs text-slate-400 leading-relaxed">Test every champion, trigger abilities on demand, control AI speeds, and preview both POVs.</p>
-                    </div>
-                  </button>
-                </div>
-              </div>
-            )}
-            </div>
-          </div>
-          {['words', 'file', 'random-sentences'].includes(activeMode || '') && (
-            <div className="sticky top-20 self-start flex flex-col items-center gap-4">
-              {activeMode === 'words' && renderDurationSelector(2, durationWords, setDurationWords, showCustomWords, setShowCustomWords, durWords, limitModeWords, setLimitModeWords, wordLimitWords, setWordLimitWords)}
-              {activeMode === 'file' && renderDurationSelector(3, durationFile, setDurationFile, showCustomFile, setShowCustomFile, durFile)}
-              {activeMode === 'random-sentences' && renderDurationSelector(2, durationSentences, setDurationSentences, showCustomSentences, setShowCustomSentences, durSentences, limitModeSentences, setLimitModeSentences, wordLimitSentences, setWordLimitSentences)}
-              
-              {/* Start Typing — mirrors PortalButton exactly */}
-              <div className={`flex flex-col items-center gap-6 relative group ${(activeMode === 'file' && (!parsedDoc || isParsing)) || (activeMode === 'random-sentences' && isLoadingQuotes) ? 'opacity-50 pointer-events-none' : ''}`} style={{ perspective: '1500px' }}>
-                <button
-                  onClick={activeMode === 'words' ? handleStart : activeMode === 'file' ? handleStartFile : handleStartRandomSentences}
-                  onMouseMove={(e) => {
-                    const stage = e.currentTarget;
-                    const rect = stage.getBoundingClientRect();
-                    const cx = rect.left + rect.width / 2;
-                    const cy = rect.top + rect.height / 2;
-                    const dx = e.clientX - cx;
-                    const dy = e.clientY - cy;
-                    const mx = Math.max(-1, Math.min(1, dx / (rect.width / 2)));
-                    const my = Math.max(-1, Math.min(1, dy / (rect.height / 2)));
-                    const dist = Math.min(1, Math.hypot(dx, dy) / (rect.width / 2));
-                    const angle = (Math.atan2(dy, dx) * 180 / Math.PI + 90 + 360) % 360;
-                    stage.style.setProperty('--mx', mx.toFixed(3));
-                    stage.style.setProperty('--my', my.toFixed(3));
-                    stage.style.setProperty('--dist', dist.toFixed(3));
-                    stage.style.setProperty('--angle', angle.toFixed(1));
-                    const radar = stage.querySelector('#radar');
-                    if (radar) {
-                      radar.querySelectorAll('i').forEach((t) => {
-                        const tAngle = parseFloat(t.getAttribute('data-angle') || '0');
-                        let diff = Math.abs(angle - tAngle) % 360;
-                        diff = diff > 180 ? 360 - diff : diff;
-                        t.classList.toggle('lit', diff < 10);
-                        t.classList.toggle('near', diff >= 10 && diff < 28);
-                      });
-                    }
-                  }}
-                  onMouseLeave={(e) => {
-                    const stage = e.currentTarget;
-                    stage.classList.add('leaving');
-                    stage.style.setProperty('--mx', '0');
-                    stage.style.setProperty('--my', '0');
-                    stage.style.setProperty('--dist', '0');
-                    const radar = stage.querySelector('#radar');
-                    if (radar) radar.querySelectorAll('i').forEach((t) => { t.classList.remove('lit'); t.classList.remove('near'); });
-                    setTimeout(() => stage.classList.remove('leaving'), 650);
-                  }}
-                  style={{ transformStyle: 'preserve-3d' }}
-                  className={
-                    borderStyle === 'b16'
-                      ? `portal-stage relative inline-flex flex-col w-[clamp(7rem,10vw,12rem)] h-[clamp(7rem,10vw,12rem)] items-center justify-center rounded-2xl border-2 border-[var(--hot)] bg-[var(--key-cap)] font-semibold tracking-wide text-[var(--key-text)] key-gradient transform-gpu transition-all duration-150 ease-out z-10 key-3d hover:translate-y-3 hover:key-3d-pressed active:translate-y-4 active:scale-[0.98]`
-                      : `portal-stage w-[clamp(7rem,10vw,12rem)] h-[clamp(7rem,10vw,12rem)] rounded-full flex items-center justify-center transition-all duration-700 ease-in-out ${borderStyle === 'b0' ? 'group-hover:-translate-y-[10%] group-hover:[transform:rotateX(75deg)] border' : ''} group-hover:border-transparent group-hover:bg-transparent group-hover:shadow-none relative z-10 ${borderStyle === 'b0' ? 'border-[var(--hot)] ' : ''}bg-[var(--hot)]/10 shadow-[0_0_40px_var(--color-hot-soft)] text-[var(--hot)]`
-                  }
-                >
-                  {/* Play icon */}
-                  <div className="flex flex-col items-center justify-center leading-none">
-                    <svg viewBox="0 0 24 24" className="w-[clamp(2.8rem,5vw,6rem)]" fill="currentColor">
-                      <polygon points="5,3 19,12 5,21" />
-                    </svg>
+                      <PortalBorderOverlay borderStyle={borderStyle} />
+                    </button>
+                    <span className="font-mono text-xs uppercase tracking-[0.26em] text-[var(--hot)] font-bold">
+                      {activeMode === 'random-sentences' && isLoadingQuotes
+                        ? 'Generating...'
+                        : 'Start Typing'}
+                    </span>
                   </div>
-                  <PortalBorderOverlay borderStyle={borderStyle} />
-                </button>
 
-                {/* Floating label — same pattern as PortalButton */}
-                <span className={`absolute left-1/2 -translate-x-1/2 text-xl sm:text-2xl font-display uppercase tracking-widest text-[var(--hot)] whitespace-nowrap opacity-0 transition-all duration-700 ease-out pointer-events-none z-50 drop-shadow-[0_0_15px_var(--color-hot-soft)] ${
-                  borderStyle === 'b0'
-                    ? 'top-0 translate-y-4 group-hover:-translate-y-4'
-                    : '-bottom-10 -translate-y-4 group-hover:translate-y-8'
-                } group-hover:opacity-100`}>
-                  {activeMode === 'random-sentences' && isLoadingQuotes ? 'Loading...' : 'Start'}
-                </span>
-              </div>
-
-              {/* Error Messages Below Start Button */}
-              <div className="mt-6 flex flex-col items-center justify-center min-h-[24px]">
-                {activeMode === 'words' && error && <div className="text-[var(--hot)] text-sm font-mono tracking-widest text-center animate-in fade-in duration-300">{error}</div>}
-                {activeMode === 'file' && fileError && <div className="text-[var(--hot)] text-sm font-mono tracking-widest text-center animate-in fade-in duration-300">{fileError}</div>}
-                {activeMode === 'random-sentences' && quoteError && <div className="text-[var(--hot)] text-sm font-mono tracking-widest text-center animate-in fade-in duration-300">{quoteError}</div>}
-              </div>
+                  {/* Error Message */}
+                  {((activeMode === 'words' && error) ||
+                    (activeMode === 'file' && fileError) ||
+                    (activeMode === 'random-sentences' && quoteError)) && (
+                    <div className="w-full rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-rose-400 text-xs font-mono text-center animate-in fade-in duration-200">
+                      {activeMode === 'words' ? error : activeMode === 'file' ? fileError : quoteError}
+                    </div>
+                  )}
+                </aside>
+              )}
             </div>
-          )}
-        </section>
-      )}
+          </section>
+        );
+      })()}
     </div>
   );
 }

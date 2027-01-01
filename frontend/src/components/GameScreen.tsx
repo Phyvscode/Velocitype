@@ -7,15 +7,27 @@ import LiveKeyboard, { getKeyLabel } from './LiveKeyboard';
 import HourglassAnimation from './HourglassAnimation';
 import VirtualKeyboardConnector from './VirtualKeyboardConnector';
 import { getLayoutConfig, LayoutConfig } from '@/lib/layoutConfig';
+import type { TimelinePoint } from '@/lib/api';
 
 export interface TypedWord {
   word: string;
   correct: boolean;
 }
 
+export interface GameTelemetry {
+  rawWpm: number;
+  consistency: number;
+  timeline: TimelinePoint[];
+}
+
 interface Props {
   config: GameConfig;
-  onFinish: (typed: TypedWord[], finalTimeElapsed?: number, cia?: {c: number, i: number, a: number}) => void;
+  onFinish: (
+    typed: TypedWord[],
+    finalTimeElapsed?: number,
+    cia?: { c: number; i: number; a: number },
+    telemetry?: GameTelemetry
+  ) => void;
   onQuit: () => void;
   onProgress?: (progress: number, wpm: number, cia?: {c: number, i: number, a: number}) => void;
   hideHeader?: boolean;
@@ -149,18 +161,72 @@ export default function GameScreen({ config, onFinish, onQuit, onProgress, hideH
     setCurrentWord(nextStr);
   }, [pool, config]);
 
-  const finish = useCallback(() => {
-    if (finishedRef.current) return;
-    finishedRef.current = true;
-    const isWordsMode = (config as any).limitMode === 'words';
-    const elapsed = isWordsMode ? timeLeftRef.current : duration - timeLeftRef.current;
-    onFinish(completedRef.current, elapsed, { ...globalCiaRef.current });
-  }, [onFinish, config, duration]);
-
   const startTimeRef = useRef<number | null>(null);
   const letterStatesRef = useRef<number[]>([]);
   const globalCiaRef = useRef({ c: 0, i: 0, a: 0 });
   const [ciaState, setCiaState] = useState({ c: 0, i: 0, a: 0 });
+
+  // Per-second Monkeytype-style telemetry refs
+  const rawKeystrokesRef = useRef(0);
+  const prevTypedLenRef = useRef(0);
+  const errorsInSecRef = useRef(0);
+  const prevRawAtSecRef = useRef(0);
+  const timelineRef = useRef<TimelinePoint[]>([]);
+  const lastRecordedSecRef = useRef(0);
+
+  const calcNetWpmAt = useCallback((elapsedSec: number) => {
+    if (elapsedSec <= 0) return 0;
+    const completedCorrectChars = completedRef.current
+      .filter((w) => w.correct)
+      .reduce((s, w) => s + w.word.length, 0);
+    const activeCorrectChars = letterStatesRef.current.filter((st) => st === 1 || st === 3).length;
+    return Math.min(350, Math.round(((completedCorrectChars + activeCorrectChars) / 5) / (elapsedSec / 60)));
+  }, []);
+
+  const finish = useCallback(() => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    const isWordsMode = (config as any).limitMode === 'words';
+    const elapsed = Math.max(0.1, isWordsMode ? timeLeftRef.current : duration - timeLeftRef.current);
+
+    if (timelineRef.current.length === 0 || elapsed - lastRecordedSecRef.current >= 0.4) {
+      const sec = Math.max(1, Math.round(elapsed));
+      const lastPt = timelineRef.current[timelineRef.current.length - 1];
+      const deltaSec = Math.max(0.4, elapsed - lastRecordedSecRef.current);
+      const deltaRaw = Math.max(0, rawKeystrokesRef.current - prevRawAtSecRef.current);
+      const instantRaw = Math.min(450, Math.round((deltaRaw / 5) / (deltaSec / 60)));
+      const point: TimelinePoint = {
+        sec: lastPt && sec <= lastPt.sec ? lastPt.sec + 1 : sec,
+        wpm: calcNetWpmAt(elapsed),
+        raw: instantRaw,
+        errors: errorsInSecRef.current,
+      };
+      if (!lastPt || timelineRef.current.length === 0 || elapsed - lastRecordedSecRef.current >= 0.4) {
+        timelineRef.current.push(point);
+      }
+      prevRawAtSecRef.current = rawKeystrokesRef.current;
+      errorsInSecRef.current = 0;
+      lastRecordedSecRef.current = elapsed;
+    }
+
+    const rawWpm = Math.min(450, Math.round((rawKeystrokesRef.current / 5) / (elapsed / 60)));
+    const raws = timelineRef.current.map((p) => p.raw);
+    let consistency = 100;
+    if (raws.length > 1) {
+      const mean = raws.reduce((a, b) => a + b, 0) / raws.length;
+      if (mean > 0) {
+        const variance = raws.reduce((sum, v) => sum + (v - mean) ** 2, 0) / raws.length;
+        const sd = Math.sqrt(variance);
+        consistency = Math.max(0, Math.min(100, Math.round((1 - sd / mean) * 100)));
+      }
+    }
+
+    onFinish(completedRef.current, elapsed, { ...globalCiaRef.current }, {
+      rawWpm,
+      consistency,
+      timeline: [...timelineRef.current],
+    });
+  }, [onFinish, config, duration, calcNetWpmAt]);
 
   // Timer starts on first keystroke.
   useEffect(() => {
@@ -195,6 +261,26 @@ export default function GameScreen({ config, onFinish, onQuit, onProgress, hideH
       const timeElapsed = isWordsMode ? newT : duration - newT;
       const correctWords = completedRef.current.filter(w => w.correct).length;
       const currentWpm = timeElapsed > 0 ? (correctWords / timeElapsed) * 60 : 0;
+
+      // Record per-second timeline point(s)
+      const currentSec = Math.floor(timeElapsed);
+      if (currentSec > lastRecordedSecRef.current) {
+        for (let sec = lastRecordedSecRef.current + 1; sec <= currentSec; sec++) {
+          const isLatest = sec === currentSec;
+          const deltaRaw = isLatest ? Math.max(0, rawKeystrokesRef.current - prevRawAtSecRef.current) : 0;
+          const instantRaw = Math.min(450, Math.round((deltaRaw / 5) * 60));
+          const errors = isLatest ? errorsInSecRef.current : 0;
+          timelineRef.current.push({
+            sec,
+            wpm: calcNetWpmAt(sec),
+            raw: instantRaw,
+            errors,
+          });
+        }
+        prevRawAtSecRef.current = rawKeystrokesRef.current;
+        errorsInSecRef.current = 0;
+        lastRecordedSecRef.current = currentSec;
+      }
       
       if (onProgress) {
         const lastProg = (startTimeRef as any).lastProgressTime || 0;
@@ -217,7 +303,7 @@ export default function GameScreen({ config, onFinish, onQuit, onProgress, hideH
     
     animFrameId = requestAnimationFrame(update);
     return () => cancelAnimationFrame(animFrameId);
-  }, [started, finish, duration, onProgress, config]);
+  }, [started, finish, duration, onProgress, config, calcNetWpmAt]);
 
   // Focus input on mount.
   useEffect(() => {
@@ -262,13 +348,25 @@ export default function GameScreen({ config, onFinish, onQuit, onProgress, hideH
 
       nextWord();
       setTyped('');
+      prevTypedLenRef.current = 0;
     },
-    [currentWord, nextWord]
+    [currentWord, nextWord, finish, config]
   );
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     if (!started && value.length > 0) setStarted(true);
+
+    if (value.length > prevTypedLenRef.current) {
+      rawKeystrokesRef.current += value.length - prevTypedLenRef.current;
+      for (let i = prevTypedLenRef.current; i < value.length; i++) {
+        if (value[i] !== currentWord[i]) {
+          errorsInSecRef.current += 1;
+        }
+      }
+    }
+    prevTypedLenRef.current = value.length;
+
     setTyped(value);
     
     // Update letter states for c/i/a tracking
@@ -320,7 +418,7 @@ export default function GameScreen({ config, onFinish, onQuit, onProgress, hideH
 
   return (
     <div
-      className="h-full min-h-0 w-full bg-background text-slate-100 flex flex-col overflow-hidden"
+      className="h-full min-h-0 w-full bg-transparent text-slate-100 flex flex-col overflow-hidden"
       onMouseDown={(e) => {
         const t = e.target as HTMLElement;
         // Don't steal focus if clicking a real interactive element

@@ -1,7 +1,8 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useSocket } from '@/contexts/SocketContext';
 import { useAuth } from '@/contexts/AuthContext';
-import GameScreen from './GameScreen';
+import { api } from '@/lib/api';
+import GameScreen, { type TypedWord, type GameTelemetry } from './GameScreen';
 import { type GameConfig } from '@/components/SetupScreen';
 
 interface Props {
@@ -15,6 +16,7 @@ export default function MultiplayerGame({ lobbyCode, config, onLeave }: Props) {
   const { socket, isConnected } = useSocket();
   const [players, setPlayers] = useState<any[]>([]);
   const [results, setResults] = useState<any[] | null>(null);
+  const savedResultRef = useRef(false);
 
   useEffect(() => {
     if (!socket || !isConnected) return;
@@ -116,11 +118,37 @@ export default function MultiplayerGame({ lobbyCode, config, onLeave }: Props) {
   }
 
   return (
-    <div className="h-[100dvh] w-full max-w-7xl mx-auto flex flex-col lg:flex-row gap-4 p-4 lg:p-8 overflow-hidden bg-background">
+    <div className="h-[100dvh] w-full max-w-7xl mx-auto flex flex-col lg:flex-row gap-4 p-4 lg:p-8 overflow-hidden bg-transparent">
       <div className="flex-1 border border-slate-700/50 rounded-lg overflow-hidden relative min-h-0">
         <GameScreen 
           config={config} 
-          onFinish={() => handleUpdate(100, players.find(p => p.id === socket?.id)?.wpm || 0, true, players.find(p => p.id === socket?.id)?.cia)} 
+          onFinish={(typedWords: TypedWord[], elapsed?: number, cia?: {c: number, i: number, a: number}, telemetry?: GameTelemetry) => {
+            const myPlayer = players.find(p => p.id === socket?.id);
+            handleUpdate(100, myPlayer?.wpm || 0, true, cia || myPlayer?.cia);
+            if (user && !savedResultRef.current && typedWords.length > 0) {
+              savedResultRef.current = true;
+              const safeDuration = Math.max(1, Math.round(elapsed || config.duration));
+              const correctCount = typedWords.filter(t => t.correct).length;
+              const correctChars = typedWords.filter(t => t.correct).reduce((sum, t) => sum + t.word.length, 0);
+              const wpm = Math.round(correctChars / 5 / (safeDuration / 60));
+              const accuracy = Math.round((correctCount / typedWords.length) * 100);
+              api.saveResult({
+                mode: 'multiplayer',
+                wpm,
+                rawWpm: telemetry?.rawWpm,
+                accuracy,
+                consistency: telemetry?.consistency,
+                correctCount,
+                totalWords: typedWords.length,
+                correctChars,
+                duration: safeDuration,
+                rows: config.rows,
+                cia,
+                typed: typedWords.map(t => ({ word: t.word, correct: t.correct })),
+                timeline: telemetry?.timeline,
+              }).catch(() => {});
+            }
+          }} 
           onQuit={onLeave}
           onProgress={(progress, wpm, cia) => handleUpdate(progress, wpm, false, cia)}
           hideHeader={true}
