@@ -206,8 +206,17 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
   // Guest with no local games yet
   if (!user && history.length === 0 && !loading) {
     return (
-      <div className="rounded-2xl border border-[var(--border)] bg-slate-900/85 p-8 sm:p-10 text-center space-y-5">
-        <div className="w-14 h-14 mx-auto rounded-2xl border border-[var(--hot)]/40 bg-[var(--hot)]/10 flex items-center justify-center text-[var(--hot)]">
+      <div className="chess-panel">
+        <div className="chess-panel-header">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] font-bold text-slate-200">
+            Statistics &amp; Game Archive
+          </span>
+          <span className="px-2 py-0.5 chess-keycap font-mono text-[10px] uppercase tracking-widest bg-slate-950/50 text-[var(--hot)]">
+            Sign In
+          </span>
+        </div>
+        <div className="p-8 sm:p-10 text-center space-y-5">
+        <div className="w-14 h-14 mx-auto rounded-lg border border-[var(--hot)]/40 bg-[var(--hot)]/10 flex items-center justify-center text-[var(--hot)]">
           <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7" />
           </svg>
@@ -222,7 +231,7 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
         </div>
 
         {highestLocalWpm !== null && highestLocalWpm > 0 && (
-          <div className="inline-flex items-baseline gap-2 px-5 py-2.5 rounded-xl border border-[var(--border)] bg-slate-950/40 font-mono">
+          <div className="inline-flex items-baseline gap-2 px-5 py-2.5 chess-tile font-mono">
             <span className="text-[10px] uppercase tracking-widest text-slate-400">Local Best</span>
             <span className="text-2xl font-display text-[var(--hot)]">{highestLocalWpm}</span>
             <span className="text-[10px] uppercase tracking-widest text-slate-400">WPM</span>
@@ -233,15 +242,11 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
           <button
             type="button"
             onClick={onOpenAuth}
-            className="px-8 py-3.5 rounded-xl font-mono text-xs uppercase tracking-widest font-bold transition-all hover:opacity-90 cursor-pointer exclude-theme"
-            style={{
-              backgroundColor: 'var(--hot)',
-              color: 'var(--key-text)',
-              boxShadow: '0 0 24px var(--hot-soft)',
-            }}
+            className="chess-btn-primary px-8 py-3.5 font-mono text-xs uppercase tracking-widest font-bold exclude-theme"
           >
             Sign In to Sync Statistics
           </button>
+        </div>
         </div>
       </div>
     );
@@ -325,25 +330,25 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
 
       {/* KPI Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-2xl border border-[var(--border)] bg-slate-900/85 p-5 flex flex-col gap-1.5">
+        <div className="chess-panel p-5 border-l-4 border-l-[var(--hot)] flex flex-col gap-1.5">
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">Best WPM</span>
           <span className="font-display text-3xl sm:text-4xl tracking-wider text-[var(--hot)] tabular-nums">
             {computedStats.bestWpm}
           </span>
         </div>
-        <div className="rounded-2xl border border-[var(--border)] bg-slate-900/85 p-5 flex flex-col gap-1.5">
+        <div className="chess-panel p-5 flex flex-col gap-1.5">
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">Avg WPM</span>
           <span className="font-display text-3xl sm:text-4xl tracking-wider text-slate-100 tabular-nums">
             {computedStats.avgWpm}
           </span>
         </div>
-        <div className="rounded-2xl border border-[var(--border)] bg-slate-900/85 p-5 flex flex-col gap-1.5">
+        <div className="chess-panel p-5 flex flex-col gap-1.5">
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">Avg Accuracy</span>
           <span className="font-display text-3xl sm:text-4xl tracking-wider text-slate-100 tabular-nums">
             {computedStats.avgAccuracy}%
           </span>
         </div>
-        <div className="rounded-2xl border border-[var(--border)] bg-slate-900/85 p-5 flex flex-col gap-1">
+        <div className="chess-panel p-5 flex flex-col gap-1">
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">Games Played</span>
           <span className="font-display text-3xl sm:text-4xl tracking-wider text-slate-100 tabular-nums">
             {computedStats.totalGames}
@@ -355,8 +360,8 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
       </div>
 
       {/* Interactive Speed Trend Chart */}
-      <div className="rounded-2xl border border-[var(--border)] bg-slate-900/85 p-6 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="chess-panel">
+        <div className="chess-panel-header">
           <div>
             <h3 className="font-display text-xl uppercase tracking-widest text-slate-100">
               Speed Progression
@@ -365,10 +370,11 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
               Click any point on the chart or any game below to view its Monkeytype graph.
             </p>
           </div>
-          <span className="px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-widest border border-[var(--border)] text-[var(--hot)]">
+          <span className="px-3 py-1 chess-keycap font-mono text-[10px] uppercase tracking-widest bg-slate-950/50 text-[var(--hot)]">
             Last {trendGames.length} {modeFilter === 'all' ? 'Games' : MODE_LABELS[modeFilter] || modeFilter}
           </span>
         </div>
+        <div className="p-5 sm:p-6">
 
         {loading ? (
           <div className="h-[210px] flex items-center justify-center font-mono text-xs text-slate-400 uppercase tracking-widest">
@@ -460,15 +466,16 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
           </div>
         )}
       </div>
+      </div>
 
-      {/* Full Clickable Game History */}
-      <div className="rounded-2xl border border-[var(--border)] bg-slate-900/85 p-5 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      {/* Full Clickable Game History (Chess.com Game Archive style) */}
+      <div className="chess-panel">
+        <div className="chess-panel-header">
           <div className="flex items-center gap-2.5">
             <h3 className="font-display text-xl uppercase tracking-widest text-slate-100">
               All Games Played
             </h3>
-            <span className="px-2.5 py-0.5 rounded-full font-mono text-[10px] border border-[var(--border)] text-slate-400 tabular-nums">
+            <span className="px-2 py-0.5 chess-keycap font-mono text-[10px] bg-slate-950/50 text-slate-300 tabular-nums">
               {filteredAndSorted.length}
             </span>
           </div>
@@ -478,7 +485,7 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-slate-950/60 font-mono text-[11px] text-slate-200 focus:outline-none focus:border-[var(--hot)] cursor-pointer"
+              className="px-3 py-1.5 chess-input font-mono text-[11px] text-slate-200 cursor-pointer"
             >
               <option value="newest">Newest</option>
               <option value="oldest">Oldest</option>
@@ -489,29 +496,42 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
           </div>
         </div>
 
-        {/* Mode Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2">
-          {MODE_OPTIONS.map((opt) => {
-            const count = modeCounts[opt.id] || 0;
-            const active = modeFilter === opt.id;
-            return (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => setModeFilter(opt.id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border font-mono text-[10px] uppercase tracking-widest transition-all cursor-pointer ${
-                  active
-                    ? 'border-[var(--hot)] bg-[var(--hot)] font-bold exclude-theme'
-                    : 'border-[var(--border)] bg-slate-950/35 text-slate-400 hover:text-slate-100 hover:border-[var(--hot)]/50'
-                }`}
-                style={active ? { color: 'var(--key-text)' } : undefined}
-              >
-                <span>{opt.label}</span>
-                <span className={active ? 'opacity-80' : 'text-slate-500'}>{count}</span>
-              </button>
-            );
-          })}
+        {/* Flush Mode Filter Tab Bar */}
+        <div className="px-5 pt-4 pb-3 border-b border-[var(--border)] overflow-x-auto">
+          <div className="chess-tabbar">
+            {MODE_OPTIONS.map((opt) => {
+              const count = modeCounts[opt.id] || 0;
+              const active = modeFilter === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setModeFilter(opt.id)}
+                  className={`chess-tab inline-flex items-center gap-1.5 ${active ? 'chess-tab-active' : ''}`}
+                >
+                  <span>{opt.label}</span>
+                  <span className={active ? 'opacity-90' : 'text-slate-500'}>{count}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
+
+        {/* Archive Column Header Strip */}
+        {!loading && pageItems.length > 0 && (
+          <div className="hidden sm:flex items-center justify-between px-5 py-2 border-b border-[var(--border)] bg-slate-950/35 font-mono text-[9px] uppercase tracking-[0.2em] text-slate-400">
+            <div className="flex-1">Mode / Date</div>
+            <div className="w-24 text-center px-2">Graph</div>
+            <div className="flex items-center gap-4 shrink-0">
+              <div className="hidden lg:block w-14 text-right">Raw</div>
+              <div className="w-14 text-right">Cons</div>
+              <div className="w-12 text-right">Acc</div>
+              <div className="w-20 text-right">WPM</div>
+              <div className="hidden xl:block w-24 text-right">Inspect</div>
+              <div className="w-7" />
+            </div>
+          </div>
+        )}
 
         {/* History Rows */}
         {loading ? (
@@ -523,7 +543,7 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
             No games match this filter.
           </div>
         ) : (
-          <div className="space-y-2">
+          <div className="divide-y divide-[var(--border)]">
             {pageItems.map((item) => {
               const modeKey = item.mode || 'words';
               const dateStr = new Date(item.createdAt).toLocaleString(undefined, {
@@ -545,11 +565,11 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
                       setSelectedGameId(item._id);
                     }
                   }}
-                  className="group flex flex-wrap md:flex-nowrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-slate-950/35 border border-[var(--border)] hover:border-[var(--hot)] hover:bg-slate-900/70 transition-all cursor-pointer font-mono text-xs"
+                  className="chess-row-alt group flex flex-wrap md:flex-nowrap items-center justify-between gap-3 px-5 py-3 hover:bg-[var(--hot)]/10 transition-colors cursor-pointer font-mono text-xs"
                 >
                   {/* Left: mode badge + date + duration */}
                   <div className="flex items-center gap-3 min-w-0 flex-1">
-                    <span className="px-2 py-0.5 rounded-md bg-[var(--hot)]/15 text-[var(--hot)] text-[10px] uppercase tracking-wider shrink-0 font-bold">
+                    <span className="px-2 py-0.5 chess-keycap bg-[var(--hot)]/15 text-[var(--hot)] text-[10px] uppercase tracking-wider shrink-0 font-bold">
                       {MODE_LABELS[modeKey] || modeKey}
                     </span>
                     <div className="min-w-0">
@@ -575,28 +595,24 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
                   </div>
 
                   {/* Middle: mini sparkline */}
-                  <div className="hidden sm:flex items-center px-2">
+                  <div className="hidden sm:flex items-center justify-center w-24 px-2">
                     <MiniSparkline timeline={item.timeline} />
                   </div>
 
                   {/* Right: stats + view graph + delete */}
                   <div className="flex items-center gap-4 shrink-0 ml-auto">
                     <div className="text-right hidden lg:block w-14">
-                      <div className="text-[9px] uppercase text-slate-500">raw</div>
                       <div className="text-slate-300 tabular-nums">{item.rawWpm ?? '—'}</div>
                     </div>
                     <div className="text-right hidden sm:block w-14">
-                      <div className="text-[9px] uppercase text-slate-500">cons</div>
                       <div className="text-slate-300 tabular-nums">
                         {item.consistency != null ? `${item.consistency}%` : '—'}
                       </div>
                     </div>
                     <div className="text-right w-12">
-                      <div className="text-[9px] uppercase text-slate-500">acc</div>
                       <div className="text-slate-200 tabular-nums">{item.accuracy}%</div>
                     </div>
                     <div className="text-right w-20">
-                      <div className="text-[9px] uppercase text-slate-500">wpm</div>
                       <div className="font-display text-xl leading-none text-[var(--hot)] tabular-nums">
                         {item.wpm}
                       </div>
@@ -612,7 +628,7 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
                         e.stopPropagation();
                         handleDeleteGame(item._id);
                       }}
-                      className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                      className="p-1.5 rounded-md text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
                       title="Delete game"
                     >
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
@@ -628,7 +644,7 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
 
         {/* Pagination Controls */}
         {totalPages > 1 && (
-          <div className="flex items-center justify-between pt-3 border-t border-[var(--border)] font-mono text-xs">
+          <div className="flex items-center justify-between px-5 py-3 border-t border-[var(--border)] bg-slate-950/30 font-mono text-xs">
             <span className="text-slate-400">
               Showing {(currentPage - 1) * PAGE_SIZE + 1}–
               {Math.min(currentPage * PAGE_SIZE, filteredAndSorted.length)} of {filteredAndSorted.length} games
@@ -638,7 +654,7 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
                 type="button"
                 disabled={currentPage <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="px-3 py-1.5 rounded-lg border border-[var(--border)] text-slate-300 hover:text-[var(--hot)] hover:border-[var(--hot)] disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="px-3 py-1.5 chess-btn-secondary text-slate-300 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
               >
                 &larr; Prev
               </button>
@@ -649,7 +665,7 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
                 type="button"
                 disabled={currentPage >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="px-3 py-1.5 rounded-lg border border-[var(--border)] text-slate-300 hover:text-[var(--hot)] hover:border-[var(--hot)] disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="px-3 py-1.5 chess-btn-secondary text-slate-300 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
               >
                 Next &rarr;
               </button>

@@ -218,7 +218,7 @@ export default function MonkeytypeResultView({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[var(--border)] bg-slate-900/85 font-mono text-xs uppercase tracking-widest text-slate-300 hover:text-[var(--hot)] hover:border-[var(--hot)] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 chess-btn-secondary font-mono text-xs uppercase tracking-widest text-slate-300 cursor-pointer"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -226,31 +226,31 @@ export default function MonkeytypeResultView({
             All Games
           </button>
 
-          <span className="px-2.5 py-1 rounded-lg bg-[var(--hot)]/15 border border-[var(--hot)]/30 text-[var(--hot)] font-mono text-[10px] uppercase tracking-widest font-bold">
+          <span className="px-2.5 py-1 chess-keycap bg-[var(--hot)]/15 text-[var(--hot)] font-mono text-[10px] uppercase tracking-widest font-bold">
             {modeLabel}
           </span>
           <span className="font-mono text-xs text-slate-400">{formattedDate}</span>
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="inline-flex items-center rounded-xl border border-[var(--border)] bg-slate-900/85 overflow-hidden font-mono text-[10px] uppercase tracking-widest">
+          <div className="chess-tabbar">
             <button
               type="button"
               disabled={!onPrev}
               onClick={onPrev}
-              className="px-3 py-2 text-slate-300 hover:text-[var(--hot)] hover:bg-slate-800/50 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="chess-tab disabled:opacity-35 disabled:cursor-not-allowed"
               title="Previous game"
             >
               &larr; Prev
             </button>
-            <span className="px-2.5 py-2 border-x border-[var(--border)] text-slate-400 tabular-nums">
+            <span className="px-2.5 py-2 border-r border-[var(--border)] font-mono text-[10px] text-slate-400 tabular-nums flex items-center">
               {index + 1} / {total}
             </span>
             <button
               type="button"
               disabled={!onNext}
               onClick={onNext}
-              className="px-3 py-2 text-slate-300 hover:text-[var(--hot)] hover:bg-slate-800/50 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="chess-tab disabled:opacity-35 disabled:cursor-not-allowed"
               title="Next game"
             >
               Next &rarr;
@@ -261,7 +261,7 @@ export default function MonkeytypeResultView({
             <button
               type="button"
               onClick={() => onDelete(game._id)}
-              className="p-2 rounded-xl border border-[var(--border)] bg-slate-900/55 text-slate-400 hover:text-rose-400 hover:border-rose-500/40 transition-colors cursor-pointer"
+              className="p-2 chess-btn-secondary text-slate-400 hover:text-rose-400 hover:border-rose-500/50 cursor-pointer"
               title="Delete this game from history"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
@@ -273,7 +273,16 @@ export default function MonkeytypeResultView({
       </div>
 
       {/* Primary Monkeytype Results Panel */}
-      <div className="rounded-2xl border border-[var(--border)] bg-slate-900/85 p-5 sm:p-7 space-y-6">
+      <div className="chess-panel">
+        <div className="chess-panel-header">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] font-bold text-slate-200">
+            Game Review &amp; Graph
+          </span>
+          <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--hot)] font-bold">
+            {modeLabel} · {game.duration}s
+          </span>
+        </div>
+        <div className="p-5 sm:p-7 space-y-6">
         <div className="grid grid-cols-1 lg:grid-cols-[190px_1fr] gap-6 items-center">
           {/* Left Hero Stats (Monkeytype WPM & ACC column) */}
           <div className="flex flex-row lg:flex-col justify-around lg:justify-center gap-5 lg:gap-6 lg:pr-4 lg:border-r lg:border-[var(--border)]">
@@ -321,10 +330,10 @@ export default function MonkeytypeResultView({
                   <button
                     type="button"
                     onClick={() => setShowWpm((v) => !v)}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-mono text-[10px] uppercase tracking-wider transition-all cursor-pointer ${
+                    className={`chess-tile inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider cursor-pointer ${
                       showWpm
-                        ? 'border-[var(--hot)]/50 bg-[var(--hot)]/15 text-[var(--hot)]'
-                        : 'border-[var(--border)] text-slate-500 opacity-60'
+                        ? 'chess-tile-active text-[var(--hot)] font-bold'
+                        : 'text-slate-500 opacity-60'
                     }`}
                   >
                     <span className="w-2.5 h-0.5 rounded-full bg-[var(--hot)]" />
@@ -333,10 +342,10 @@ export default function MonkeytypeResultView({
                   <button
                     type="button"
                     onClick={() => setShowRaw((v) => !v)}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-mono text-[10px] uppercase tracking-wider transition-all cursor-pointer ${
+                    className={`chess-tile inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider cursor-pointer ${
                       showRaw
-                        ? 'border-[var(--theme-sub)]/60 bg-slate-800/60 text-slate-200'
-                        : 'border-[var(--border)] text-slate-500 opacity-60'
+                        ? 'text-slate-200 border-[var(--theme-sub)] font-bold'
+                        : 'text-slate-500 opacity-60'
                     }`}
                   >
                     <span className="w-2.5 h-0.5 border-t border-dashed border-[var(--theme-sub)]" />
@@ -345,10 +354,10 @@ export default function MonkeytypeResultView({
                   <button
                     type="button"
                     onClick={() => setShowErrors((v) => !v)}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-mono text-[10px] uppercase tracking-wider transition-all cursor-pointer ${
+                    className={`chess-tile inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider cursor-pointer ${
                       showErrors
-                        ? 'border-rose-500/50 bg-rose-500/15 text-rose-400'
-                        : 'border-[var(--border)] text-slate-500 opacity-60'
+                        ? 'border-rose-500/60 bg-rose-500/15 text-rose-400 font-bold'
+                        : 'text-slate-500 opacity-60'
                     }`}
                   >
                     <span className="font-bold leading-none" style={{ color: 'var(--theme-error, #ef4444)' }}>
@@ -741,13 +750,14 @@ export default function MonkeytypeResultView({
             </span>
           </div>
         </div>
+        </div>
       </div>
 
       {/* Secondary Insights Row */}
       {(insights || (cia && ciaTotal > 0)) && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {insights && (
-            <div className="rounded-2xl border border-[var(--border)] bg-slate-900/85 p-5 grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="chess-panel p-5 grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-widest text-slate-400 block">Peak WPM</span>
                 <span className="font-display text-2xl text-[var(--hot)] tabular-nums">{insights.peakWpm}</span>
@@ -773,7 +783,7 @@ export default function MonkeytypeResultView({
           )}
 
           {cia && ciaTotal > 0 && (
-            <div className="rounded-2xl border border-[var(--border)] bg-slate-900/85 p-5 flex flex-col justify-center gap-3">
+            <div className="chess-panel p-5 flex flex-col justify-center gap-3">
               <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-slate-400">
                 <span>Keystroke Distribution</span>
                 <span className="tabular-nums">{ciaTotal} total</span>
@@ -816,37 +826,29 @@ export default function MonkeytypeResultView({
 
       {/* Typed Words Breakdown */}
       {typedWords.length > 0 && (
-        <div className="rounded-2xl border border-[var(--border)] bg-slate-900/85 p-5 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h4 className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-400">
+        <div className="chess-panel">
+          <div className="chess-panel-header">
+            <h4 className="font-mono text-xs uppercase tracking-[0.2em] font-bold text-slate-200">
               Typed Words Breakdown
             </h4>
-            <div className="inline-flex rounded-lg border border-[var(--border)] bg-slate-950/40 p-0.5 font-mono text-[10px] uppercase tracking-wider">
+            <div className="chess-tabbar">
               <button
                 type="button"
                 onClick={() => setWordFilter('all')}
-                className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
-                  wordFilter === 'all'
-                    ? 'bg-[var(--hot)] font-bold exclude-theme'
-                    : 'text-slate-400 hover:text-slate-200'
-                }`}
-                style={wordFilter === 'all' ? { color: 'var(--key-text)' } : undefined}
+                className={`chess-tab ${wordFilter === 'all' ? 'chess-tab-active' : ''}`}
               >
                 All ({typedWords.length})
               </button>
               <button
                 type="button"
                 onClick={() => setWordFilter('mistakes')}
-                className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
-                  wordFilter === 'mistakes'
-                    ? 'bg-rose-500/25 text-rose-300 font-bold'
-                    : 'text-slate-400 hover:text-rose-300'
-                }`}
+                className={`chess-tab ${wordFilter === 'mistakes' ? 'chess-tab-active text-rose-400' : ''}`}
               >
                 Mistakes ({mistakeCount})
               </button>
             </div>
           </div>
+          <div className="p-5">
 
           {visibleWords.length === 0 ? (
             <p className="font-mono text-xs text-emerald-400 py-3">
@@ -868,6 +870,7 @@ export default function MonkeytypeResultView({
               ))}
             </div>
           )}
+          </div>
         </div>
       )}
     </div>

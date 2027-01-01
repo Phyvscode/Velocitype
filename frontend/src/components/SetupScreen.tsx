@@ -210,14 +210,14 @@ export default function SetupScreen({
       onDec: () => void,
       sub: string
     ) => (
-      <div className="flex-1 min-w-[160px] rounded-xl border border-[var(--border)] bg-slate-950/35 px-4 py-3 flex items-center justify-between gap-3">
+      <div className="flex-1 min-w-[160px] chess-tile px-4 py-3 flex items-center justify-between gap-3">
         <div>
           <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">
             {label}
           </span>
           <span className="block font-mono text-[10px] text-slate-500 mt-0.5">{sub}</span>
         </div>
-        <div className="flex items-center gap-1 rounded-lg border border-[var(--border)] bg-slate-900/60 overflow-hidden">
+        <div className="flex items-center gap-0.5 chess-input overflow-hidden">
           <button
             type="button"
             onMouseDown={() => startSpin(onDec)}
@@ -229,7 +229,7 @@ export default function SetupScreen({
             }}
             onTouchEnd={stopSpin}
             aria-label={`Decrease ${label}`}
-            className="w-8 h-9 flex items-center justify-center text-slate-300 hover:text-[var(--hot)] hover:bg-[var(--hot)]/10 transition-colors cursor-pointer font-mono font-bold select-none"
+            className="w-8 h-9 flex items-center justify-center text-slate-300 hover:text-[var(--hot)] hover:bg-[var(--hot)]/10 transition-colors cursor-pointer font-mono font-bold select-none border-r border-[var(--border)]"
           >
             −
           </button>
@@ -247,7 +247,7 @@ export default function SetupScreen({
             }}
             onTouchEnd={stopSpin}
             aria-label={`Increase ${label}`}
-            className="w-8 h-9 flex items-center justify-center text-slate-300 hover:text-[var(--hot)] hover:bg-[var(--hot)]/10 transition-colors cursor-pointer font-mono font-bold select-none"
+            className="w-8 h-9 flex items-center justify-center text-slate-300 hover:text-[var(--hot)] hover:bg-[var(--hot)]/10 transition-colors cursor-pointer font-mono font-bold select-none border-l border-[var(--border)]"
           >
             +
           </button>
@@ -342,8 +342,8 @@ export default function SetupScreen({
   const renderKeyRowsAndFilters = () => (
     <>
       {/* 1. Key Rows Card Grid */}
-      <div className="rounded-2xl border border-[var(--border)] bg-slate-900/80 p-5 sm:p-6 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="chess-panel">
+        <div className="chess-panel-header">
           <div>
             <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
               1. Key Rows
@@ -354,12 +354,12 @@ export default function SetupScreen({
                 : 'Choose which keyboard rows your words are drawn from.'}
             </p>
           </div>
-          <span className="px-2.5 py-0.5 rounded-full font-mono text-[10px] uppercase tracking-widest border border-[var(--border)] text-[var(--hot)]">
+          <span className="px-2.5 py-0.5 rounded chess-keycap font-mono text-[10px] uppercase tracking-widest text-[var(--hot)] bg-slate-950/50">
             {enableCustom ? 'Custom Active' : `${rows.length}/3 Selected`}
           </span>
         </div>
 
-        <div className="grid sm:grid-cols-3 gap-3.5">
+        <div className="p-5 grid sm:grid-cols-3 gap-3.5">
           {ROW_LABELS.map((r) => {
             const active = rows.includes(r.key) && !enableCustom;
             return (
@@ -374,12 +374,12 @@ export default function SetupScreen({
                     toggleRow(r.key);
                   }
                 }}
-                className={`rounded-xl p-4 border transition-all duration-200 flex flex-col gap-3.5 select-none ${
+                className={`chess-tile p-4 flex flex-col gap-3.5 select-none ${
                   enableCustom
-                    ? 'opacity-40 cursor-not-allowed border-[var(--border)] bg-slate-950/30'
+                    ? 'opacity-40 cursor-not-allowed'
                     : active
-                      ? 'cursor-pointer border-[var(--hot)] bg-[var(--hot)]/10 shadow-[0_0_22px_-6px_var(--hot-soft)]'
-                      : 'cursor-pointer border-[var(--border)] bg-slate-950/35 hover:border-[var(--hot)]/50'
+                      ? 'cursor-pointer chess-tile-active'
+                      : 'cursor-pointer'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -391,8 +391,8 @@ export default function SetupScreen({
                     {r.label}
                   </span>
                   <span
-                    className={`w-2.5 h-2.5 rounded-full transition-all ${
-                      active ? 'bg-[var(--hot)] shadow-[0_0_10px_var(--hot)]' : 'bg-slate-600/60'
+                    className={`w-2.5 h-2.5 rounded-sm transition-all ${
+                      active ? 'bg-[var(--hot)]' : 'bg-slate-600/60'
                     }`}
                   />
                 </div>
@@ -400,10 +400,10 @@ export default function SetupScreen({
                   {r.keys.split(' ').map((k) => (
                     <span
                       key={k}
-                      className={`w-6 h-6 rounded-md font-mono text-[10px] font-bold flex items-center justify-center border transition-colors ${
+                      className={`w-6 h-6 chess-keycap font-mono text-[10px] font-bold flex items-center justify-center transition-colors ${
                         active
                           ? 'bg-[var(--hot)]/20 border-[var(--hot)]/60 text-slate-100'
-                          : 'bg-slate-900/60 border-[var(--border)] text-slate-400'
+                          : 'bg-slate-900/70 text-slate-400'
                       }`}
                     >
                       {k}
@@ -417,8 +417,16 @@ export default function SetupScreen({
       </div>
 
       {/* 2. Custom Letters & Extra Affixes */}
-      <div className="rounded-2xl border border-[var(--border)] bg-slate-900/80 p-5 sm:p-6">
-        <div className="grid md:grid-cols-2 gap-6">
+      <div className="chess-panel">
+        <div className="chess-panel-header">
+          <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
+            2. Letter Filters &amp; Affixes
+          </h2>
+          <span className="font-mono text-[10px] uppercase tracking-widest text-slate-400">
+            Optional
+          </span>
+        </div>
+        <div className="p-5 grid md:grid-cols-2 gap-6">
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-3">
               <div>
@@ -442,7 +450,7 @@ export default function SetupScreen({
                 value={customLetters}
                 onChange={(e) => handleCustomLettersChange(e.target.value)}
                 disabled={!enableCustom}
-                className="w-full bg-slate-950/50 border border-[var(--border)] px-3.5 py-2.5 rounded-xl text-slate-100 font-mono text-sm focus:outline-none focus:border-[var(--hot)] transition-colors"
+                className="w-full chess-input px-3.5 py-2.5 text-slate-100 font-mono text-sm"
               />
               <p className="text-[10px] text-slate-500 font-mono mt-1.5">
                 Type unique letters separated by spaces.
@@ -477,7 +485,7 @@ export default function SetupScreen({
                   value={extraInitial}
                   onChange={(e) => setExtraInitial(e.target.value)}
                   disabled={!enableExtra}
-                  className="w-full bg-slate-950/50 border border-[var(--border)] px-3 py-2 rounded-xl text-slate-100 font-mono text-sm focus:outline-none focus:border-[var(--hot)] transition-colors"
+                  className="w-full chess-input px-3 py-2 text-slate-100 font-mono text-sm"
                 />
               </div>
               <div>
@@ -490,7 +498,7 @@ export default function SetupScreen({
                   value={extraMiddle}
                   onChange={(e) => setExtraMiddle(e.target.value)}
                   disabled={!enableExtra}
-                  className="w-full bg-slate-950/50 border border-[var(--border)] px-3 py-2 rounded-xl text-slate-100 font-mono text-sm focus:outline-none focus:border-[var(--hot)] transition-colors"
+                  className="w-full chess-input px-3 py-2 text-slate-100 font-mono text-sm"
                 />
               </div>
               <div>
@@ -503,7 +511,7 @@ export default function SetupScreen({
                   value={extraFinal}
                   onChange={(e) => setExtraFinal(e.target.value)}
                   disabled={!enableExtra}
-                  className="w-full bg-slate-950/50 border border-[var(--border)] px-3 py-2 rounded-xl text-slate-100 font-mono text-sm focus:outline-none focus:border-[var(--hot)] transition-colors"
+                  className="w-full chess-input px-3 py-2 text-slate-100 font-mono text-sm"
                 />
               </div>
             </div>
@@ -961,7 +969,7 @@ export default function SetupScreen({
         mode={limitMode || 'time'}
         limitToggle={
           setLimitMode ? (
-            <div className="grid grid-cols-2 p-1 rounded-xl border border-[var(--border)] bg-slate-950/50 gap-1">
+            <div className="chess-tabbar w-full">
               {(['time', 'words'] as const).map((m) => {
                 const active = (limitMode || 'time') === m;
                 return (
@@ -969,16 +977,7 @@ export default function SetupScreen({
                     key={m}
                     type="button"
                     onClick={() => setLimitMode(m)}
-                    className={`py-2 rounded-lg font-mono text-[11px] uppercase tracking-widest transition-all cursor-pointer ${
-                      active
-                        ? 'bg-[var(--hot)] font-bold exclude-theme'
-                        : 'text-slate-400 hover:text-slate-100'
-                    }`}
-                    style={
-                      active
-                        ? { color: 'var(--key-text)', boxShadow: '0 0 14px var(--hot-soft)' }
-                        : undefined
-                    }
+                    className={`chess-tab flex-1 text-center py-2.5 ${active ? 'chess-tab-active' : ''}`}
                   >
                     {m === 'time' ? 'Time' : 'Words'}
                   </button>
@@ -1373,23 +1372,23 @@ export default function SetupScreen({
 
         return (
           <section className="w-full max-w-6xl mx-auto px-5 sm:px-8 pt-2 pb-16 flex-1 animate-in fade-in slide-in-from-top-3 duration-300">
-            {/* Unified Mode Sub-Header */}
+            {/* Unified Mode Sub-Header (Chess.com beveled bar + flush segmented tabs) */}
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
               <button
                 type="button"
                 onClick={() => navigateMode(null)}
-                className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-[var(--border)] bg-slate-900/85 font-mono text-xs uppercase tracking-widest text-slate-300 hover:text-[var(--hot)] hover:border-[var(--hot)] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-4 py-2 chess-btn-secondary font-mono text-xs uppercase tracking-widest text-slate-300 cursor-pointer"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
                 </svg>
                 Back
-                <span className="px-1.5 py-0.5 rounded bg-slate-800/80 text-[9px] text-slate-400">
+                <span className="px-1.5 py-0.5 chess-keycap bg-slate-800/80 text-[9px] text-slate-400">
                   ESC
                 </span>
               </button>
 
-              <div className="flex items-center gap-1 p-1 rounded-xl border border-[var(--border)] bg-slate-900/85 overflow-x-auto max-w-full">
+              <div className="chess-tabbar overflow-x-auto max-w-full">
                 {navTabs.map((tab) => {
                   const isActive = activeMode === tab.id || (tab.id === 'statistics' && activeMode === 'graph');
                   return (
@@ -1397,16 +1396,7 @@ export default function SetupScreen({
                       key={tab.id}
                       type="button"
                       onClick={() => navigateMode(tab.id)}
-                      className={`px-3 py-1.5 rounded-lg font-mono text-[10px] uppercase tracking-widest transition-all shrink-0 cursor-pointer ${
-                        isActive
-                          ? 'bg-[var(--hot)] font-bold exclude-theme'
-                          : 'text-slate-400 hover:text-slate-100'
-                      }`}
-                      style={
-                        isActive
-                          ? { color: 'var(--key-text)', boxShadow: '0 0 12px var(--hot-soft)' }
-                          : undefined
-                      }
+                      className={`chess-tab ${isActive ? 'chess-tab-active' : ''}`}
                     >
                       {tab.label}
                     </button>
@@ -1415,13 +1405,12 @@ export default function SetupScreen({
               </div>
             </div>
 
-            {/* Mode Title Banner */}
-            <div className="mb-7 space-y-1.5">
-              <span className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full font-mono text-[9px] uppercase tracking-[0.22em] border border-[var(--hot)]/40 bg-[var(--hot)]/10 text-[var(--hot)]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[var(--hot)]" />
+            {/* Mode Title Banner (crisp left-accent strip) */}
+            <div className="mb-6 pl-4 border-l-4 border-[var(--hot)] space-y-1">
+              <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--hot)] font-bold">
                 {meta.badge}
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl uppercase tracking-widest text-slate-100">
+              <h2 className="font-display text-3xl sm:text-4xl uppercase tracking-widest text-slate-100 leading-tight">
                 {meta.title}
               </h2>
               <p className="font-mono text-xs text-slate-400 max-w-2xl leading-relaxed">
@@ -1491,26 +1480,28 @@ export default function SetupScreen({
                         key={card.title}
                         type="button"
                         onClick={card.onClick}
-                        className="group rounded-2xl border border-[var(--border)] bg-slate-900/85 p-6 text-left hover:border-[var(--hot)] hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col justify-between gap-5"
+                        className="group chess-panel p-0 text-left hover:border-[var(--hot)] transition-colors cursor-pointer flex flex-col justify-between"
                       >
-                        <div className="flex items-start justify-between gap-4">
-                          <div className="w-12 h-12 rounded-xl border border-[var(--hot)]/40 bg-[var(--hot)]/10 flex items-center justify-center text-[var(--hot)] group-hover:scale-105 transition-transform">
-                            {card.icon}
-                          </div>
-                          <span className="px-2.5 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider border border-[var(--border)] bg-slate-950/40 text-slate-300 truncate max-w-[160px]">
+                        <div className="chess-panel-header w-full">
+                          <span className="font-display text-xl uppercase tracking-wider text-slate-100 group-hover:text-[var(--hot)] transition-colors">
+                            {card.title}
+                          </span>
+                          <span className="px-2 py-0.5 chess-keycap font-mono text-[10px] uppercase tracking-wider bg-slate-950/50 text-slate-300 truncate max-w-[150px]">
                             {card.value}
                           </span>
                         </div>
-                        <div>
-                          <h3 className="font-display text-2xl uppercase tracking-wider text-slate-100 group-hover:text-[var(--hot)] transition-colors">
-                            {card.title}
-                          </h3>
-                          <p className="font-mono text-xs text-slate-400 leading-relaxed mt-1.5">
-                            {card.desc}
-                          </p>
-                        </div>
-                        <div className="font-mono text-[10px] uppercase tracking-widest text-[var(--hot)] flex items-center gap-1.5">
-                          Open Studio <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
+                        <div className="p-5 flex flex-col gap-4 flex-1 justify-between">
+                          <div className="flex items-start gap-4">
+                            <div className="w-11 h-11 rounded-lg border border-[var(--hot)]/40 bg-[var(--hot)]/10 flex items-center justify-center text-[var(--hot)] shrink-0">
+                              {card.icon}
+                            </div>
+                            <p className="font-mono text-xs text-slate-400 leading-relaxed">
+                              {card.desc}
+                            </p>
+                          </div>
+                          <div className="font-mono text-[10px] uppercase tracking-widest text-[var(--hot)] flex items-center gap-1.5 font-bold">
+                            Open Studio <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
+                          </div>
                         </div>
                       </button>
                     ))}
@@ -1527,16 +1518,18 @@ export default function SetupScreen({
                   <div className="space-y-5">
                     {renderKeyRowsAndFilters()}
 
-                    <div className="rounded-2xl border border-[var(--border)] bg-slate-900/80 p-5 sm:p-6 space-y-4">
-                      <div>
-                        <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
-                          3. Word Length Range
-                        </h2>
-                        <p className="font-mono text-[10px] text-slate-400 mt-0.5">
-                          Control how short or long generated words can be.
-                        </p>
+                    <div className="chess-panel">
+                      <div className="chess-panel-header">
+                        <div>
+                          <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
+                            3. Word Length Range
+                          </h2>
+                          <p className="font-mono text-[10px] text-slate-400 mt-0.5">
+                            Control how short or long generated words can be.
+                          </p>
+                        </div>
                       </div>
-                      {renderRangeControls()}
+                      <div className="p-5">{renderRangeControls()}</div>
                     </div>
                   </div>
                 )}
@@ -1545,8 +1538,8 @@ export default function SetupScreen({
                 {activeMode === 'file' && (
                   <div className="space-y-5">
                     {/* 1. Drag & Drop Upload Card */}
-                    <div className="rounded-2xl border border-[var(--border)] bg-slate-900/80 p-5 sm:p-6 space-y-4">
-                      <div className="flex items-center justify-between gap-2">
+                    <div className="chess-panel">
+                      <div className="chess-panel-header">
                         <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
                           1. Upload Document
                         </h2>
@@ -1554,7 +1547,7 @@ export default function SetupScreen({
                           TXT · PDF · DOCX · PPTX
                         </span>
                       </div>
-
+                      <div className="p-5">
                       <label
                         onDragOver={(e) => {
                           e.preventDefault();
@@ -1567,9 +1560,9 @@ export default function SetupScreen({
                           const dropped = e.dataTransfer.files?.[0];
                           if (dropped) processUploadedFile(dropped);
                         }}
-                        className={`block rounded-xl border-2 border-dashed p-7 text-center cursor-pointer transition-all ${
+                        className={`block rounded-lg border-2 border-dashed p-7 text-center cursor-pointer transition-all ${
                           isDraggingFile
-                            ? 'border-[var(--hot)] bg-[var(--hot)]/10 scale-[1.01]'
+                            ? 'border-[var(--hot)] bg-[var(--hot)]/10'
                             : parsedDoc
                               ? 'border-emerald-500/50 bg-emerald-500/5'
                               : 'border-[var(--border)] bg-slate-950/35 hover:border-[var(--hot)]/60'
@@ -1581,7 +1574,7 @@ export default function SetupScreen({
                           onChange={handleFileUpload}
                           className="hidden"
                         />
-                        <div className="w-12 h-12 mx-auto mb-3 rounded-xl border border-[var(--hot)]/40 bg-[var(--hot)]/10 flex items-center justify-center text-[var(--hot)]">
+                        <div className="w-12 h-12 mx-auto mb-3 rounded-lg border border-[var(--hot)]/40 bg-[var(--hot)]/10 flex items-center justify-center text-[var(--hot)]">
                           <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12l-4 4m4-4l4 4" />
                           </svg>
@@ -1597,14 +1590,17 @@ export default function SetupScreen({
                             : 'Extracts sentences directly in your browser — nothing is uploaded externally.'}
                         </p>
                       </label>
+                      </div>
                     </div>
 
                     {/* 2. Sentence Order Segmented Cards */}
-                    <div className="rounded-2xl border border-[var(--border)] bg-slate-900/80 p-5 sm:p-6 space-y-4">
-                      <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
-                        2. Sentence Order
-                      </h2>
-                      <div className="grid sm:grid-cols-2 gap-3.5">
+                    <div className="chess-panel">
+                      <div className="chess-panel-header">
+                        <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
+                          2. Sentence Order
+                        </h2>
+                      </div>
+                      <div className="p-5 grid sm:grid-cols-2 gap-3.5">
                         {[
                           {
                             seq: false,
@@ -1623,10 +1619,8 @@ export default function SetupScreen({
                               key={opt.title}
                               type="button"
                               onClick={() => setFileSequential(opt.seq)}
-                              className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
-                                active
-                                  ? 'border-[var(--hot)] bg-[var(--hot)]/10 shadow-[0_0_20px_-6px_var(--hot-soft)]'
-                                  : 'border-[var(--border)] bg-slate-950/35 hover:border-[var(--hot)]/50'
+                              className={`chess-tile p-4 text-left cursor-pointer ${
+                                active ? 'chess-tile-active' : ''
                               }`}
                             >
                               <div className="flex items-center justify-between mb-1">
@@ -1638,8 +1632,8 @@ export default function SetupScreen({
                                   {opt.title}
                                 </span>
                                 <span
-                                  className={`w-2.5 h-2.5 rounded-full ${
-                                    active ? 'bg-[var(--hot)] shadow-[0_0_8px_var(--hot)]' : 'bg-slate-600/60'
+                                  className={`w-2.5 h-2.5 rounded-sm ${
+                                    active ? 'bg-[var(--hot)]' : 'bg-slate-600/60'
                                   }`}
                                 />
                               </div>
@@ -1654,11 +1648,11 @@ export default function SetupScreen({
 
                     {/* 3. Page Range */}
                     <div
-                      className={`rounded-2xl border border-[var(--border)] bg-slate-900/80 p-5 sm:p-6 space-y-4 transition-opacity ${
+                      className={`chess-panel transition-opacity ${
                         !parsedDoc || parsedDoc.isTextFile ? 'opacity-50 pointer-events-none' : ''
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="chess-panel-header">
                         <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
                           3. Page Range
                         </h2>
@@ -1675,7 +1669,7 @@ export default function SetupScreen({
                           </button>
                         )}
                       </div>
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="p-5 grid grid-cols-2 gap-4">
                         <div>
                           <label className="block font-mono text-[10px] text-slate-400 mb-1.5 uppercase tracking-widest">
                             Start Page
@@ -1705,7 +1699,7 @@ export default function SetupScreen({
                               setStartPage(v);
                             }}
                             disabled={!parsedDoc || parsedDoc.isTextFile}
-                            className="w-full px-4 py-2.5 bg-slate-950/50 border border-[var(--border)] rounded-xl focus:border-[var(--hot)] focus:outline-none text-lg font-mono text-slate-100 disabled:opacity-50"
+                            className="w-full px-4 py-2.5 chess-input text-lg font-mono text-slate-100 disabled:opacity-50"
                           />
                         </div>
                         <div>
@@ -1737,7 +1731,7 @@ export default function SetupScreen({
                               setEndPage(v);
                             }}
                             disabled={!parsedDoc || parsedDoc.isTextFile}
-                            className="w-full px-4 py-2.5 bg-slate-950/50 border border-[var(--border)] rounded-xl focus:border-[var(--hot)] focus:outline-none text-lg font-mono text-slate-100 disabled:opacity-50"
+                            className="w-full px-4 py-2.5 chess-input text-lg font-mono text-slate-100 disabled:opacity-50"
                           />
                         </div>
                       </div>
@@ -1751,16 +1745,21 @@ export default function SetupScreen({
                     {renderKeyRowsAndFilters()}
 
                     {/* AI Sentence Theme Card */}
-                    <div className="rounded-2xl border border-[var(--border)] bg-slate-900/80 p-5 sm:p-6 space-y-4">
-                      <div>
-                        <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
-                          3. AI Topic Generation (Optional)
-                        </h2>
-                        <p className="font-mono text-[10px] text-slate-400 mt-0.5">
-                          Provide your Gemini API key to generate custom themed sentences.
-                        </p>
+                    <div className="chess-panel">
+                      <div className="chess-panel-header">
+                        <div>
+                          <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
+                            3. AI Topic Generation
+                          </h2>
+                          <p className="font-mono text-[10px] text-slate-400 mt-0.5">
+                            Provide your Gemini API key to generate custom themed sentences.
+                          </p>
+                        </div>
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-slate-400">
+                          Optional
+                        </span>
                       </div>
-                      <div className="grid sm:grid-cols-2 gap-4">
+                      <div className="p-5 grid sm:grid-cols-2 gap-4">
                         <div>
                           <label className="font-mono text-[10px] text-slate-400 uppercase tracking-widest mb-1.5 block">
                             Gemini API Key
@@ -1771,7 +1770,7 @@ export default function SetupScreen({
                               value={apiKey}
                               onChange={(e) => handleApiKeyChange(e.target.value)}
                               placeholder="AIzaSy..."
-                              className="w-full pl-3.5 pr-14 py-2.5 bg-slate-950/50 border border-[var(--border)] rounded-xl focus:outline-none focus:border-[var(--hot)] text-sm font-mono text-slate-100 transition-colors"
+                              className="w-full pl-3.5 pr-14 py-2.5 chess-input text-sm font-mono text-slate-100"
                             />
                             <button
                               type="button"
@@ -1792,22 +1791,24 @@ export default function SetupScreen({
                             onChange={(e) => setSentenceTheme(e.target.value)}
                             disabled={!apiKey}
                             placeholder={apiKey ? 'e.g. space exploration, cyberpunk' : 'Enter API key first'}
-                            className="w-full px-3.5 py-2.5 bg-slate-950/50 border border-[var(--border)] rounded-xl focus:outline-none focus:border-[var(--hot)] text-sm font-mono text-slate-100 disabled:opacity-45 disabled:cursor-not-allowed transition-colors"
+                            className="w-full px-3.5 py-2.5 chess-input text-sm font-mono text-slate-100 disabled:opacity-45 disabled:cursor-not-allowed"
                           />
                         </div>
                       </div>
                     </div>
 
-                    <div className="rounded-2xl border border-[var(--border)] bg-slate-900/80 p-5 sm:p-6 space-y-4">
-                      <div>
-                        <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
-                          4. Sentence Word Count
-                        </h2>
-                        <p className="font-mono text-[10px] text-slate-400 mt-0.5">
-                          Keep each sentence within your preferred length range.
-                        </p>
+                    <div className="chess-panel">
+                      <div className="chess-panel-header">
+                        <div>
+                          <h2 className="font-mono text-xs text-slate-200 uppercase tracking-[0.2em] font-bold">
+                            4. Sentence Word Count
+                          </h2>
+                          <p className="font-mono text-[10px] text-slate-400 mt-0.5">
+                            Keep each sentence within your preferred length range.
+                          </p>
+                        </div>
                       </div>
-                      {renderRangeControls()}
+                      <div className="p-5">{renderRangeControls()}</div>
                     </div>
                   </div>
                 )}
@@ -1818,23 +1819,23 @@ export default function SetupScreen({
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl">
                       <button
                         onClick={onOpenCasual}
-                        className="group relative p-7 border border-[var(--border)] rounded-2xl bg-slate-900/80 hover:border-[var(--hot)] hover:-translate-y-1 transition-all duration-300 text-left overflow-hidden flex flex-col justify-between cursor-pointer"
+                        className="group relative chess-panel text-left hover:border-[var(--hot)] transition-colors flex flex-col justify-between cursor-pointer"
                       >
-                        <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 group-hover:scale-110 transition-all duration-500">
-                          <svg viewBox="0 0 24 24" className="w-24 h-24 text-[var(--hot)]" fill="currentColor">
-                            <path d="M12 2L2 22h20L12 2zm0 6l5.5 11h-11L12 8z" />
-                          </svg>
-                        </div>
-                        <div className="relative z-10">
-                          <span className="inline-block mb-3 px-2.5 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-widest border border-[var(--border)] text-slate-300">
+                        <div className="chess-panel-header w-full">
+                          <span className="font-display text-xl tracking-widest text-[var(--hot)] uppercase">
+                            Casual
+                          </span>
+                          <span className="px-2 py-0.5 chess-keycap text-[9px] font-mono uppercase tracking-widest text-slate-300 bg-slate-950/50">
                             Lobbies
                           </span>
-                          <h3 className="font-display text-2xl tracking-widest text-[var(--hot)] uppercase mb-2">
-                            Casual
-                          </h3>
+                        </div>
+                        <div className="p-6 relative z-10 flex-1 flex flex-col justify-between gap-5">
                           <p className="font-mono text-xs text-slate-400 leading-relaxed">
                             Create public or private lobbies to race friends and strangers in a relaxed environment.
                           </p>
+                          <div className="font-mono text-[11px] uppercase tracking-widest text-[var(--hot)] font-bold">
+                            Browse Lobbies &rarr;
+                          </div>
                         </div>
                       </button>
 
@@ -1846,11 +1847,11 @@ export default function SetupScreen({
                             onOpenRanked();
                           }
                         }}
-                        className="ranked-entry-card group relative p-7 rounded-2xl text-left overflow-hidden flex flex-col justify-between cursor-pointer"
+                        className="ranked-entry-card group relative rounded-[10px] border-b-[4px] border-b-[#9a7215] p-6 text-left overflow-hidden flex flex-col justify-between cursor-pointer"
                       >
                         <div
                           aria-hidden="true"
-                          className="absolute top-0 left-0 right-0 h-[2px] exclude-theme"
+                          className="absolute top-0 left-0 right-0 h-[3px] exclude-theme"
                           style={{
                             background: 'linear-gradient(90deg, #22d3ee, #f5c451, #ff3b5c)',
                           }}
@@ -1862,7 +1863,7 @@ export default function SetupScreen({
                         </div>
                         <div className="relative z-10">
                           <span
-                            className="inline-flex items-center gap-1.5 mb-3 px-2.5 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-widest font-bold exclude-theme"
+                            className="inline-flex items-center gap-1.5 mb-3 px-2.5 py-0.5 rounded text-[9px] font-mono uppercase tracking-widest font-bold exclude-theme"
                             style={{
                               background: 'rgba(245, 196, 81, 0.16)',
                               border: '1px solid rgba(245, 196, 81, 0.5)',
@@ -1870,7 +1871,7 @@ export default function SetupScreen({
                               textShadow: 'none',
                             }}
                           >
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#f5c451] animate-pulse" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#f5c451]" />
                             Competitive · ELO
                           </span>
                           <h3
@@ -1896,23 +1897,23 @@ export default function SetupScreen({
 
                       <button
                         onClick={onOpenRankedTest}
-                        className="group relative p-7 border border-[var(--border)] rounded-2xl bg-slate-900/80 hover:border-cyan-400/70 hover:-translate-y-1 transition-all duration-300 text-left overflow-hidden flex flex-col justify-between cursor-pointer"
+                        className="group relative chess-panel text-left hover:border-cyan-400/70 transition-colors flex flex-col justify-between cursor-pointer"
                       >
-                        <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 group-hover:scale-110 transition-all duration-500">
-                          <svg viewBox="0 0 24 24" className="w-24 h-24 text-cyan-400" fill="currentColor">
-                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09c-.658.003-1.25.396-1.51 1z" />
-                          </svg>
-                        </div>
-                        <div className="relative z-10">
-                          <span className="inline-block mb-3 px-2.5 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-widest border border-cyan-500/40 text-cyan-300 bg-cyan-500/10">
-                            Practice · Lab
-                          </span>
-                          <h3 className="font-display text-2xl tracking-widest text-cyan-300 uppercase mb-2">
+                        <div className="chess-panel-header w-full">
+                          <span className="font-display text-xl tracking-widest text-cyan-300 uppercase">
                             Ranked Sandbox
-                          </h3>
+                          </span>
+                          <span className="px-2 py-0.5 chess-keycap text-[9px] font-mono uppercase tracking-widest border-cyan-500/40 text-cyan-300 bg-cyan-500/10">
+                            Lab
+                          </span>
+                        </div>
+                        <div className="p-6 relative z-10 flex-1 flex flex-col justify-between gap-5">
                           <p className="font-mono text-xs text-slate-400 leading-relaxed">
                             Test every champion, trigger abilities on demand, control AI speeds, and preview both POVs.
                           </p>
+                          <div className="font-mono text-[11px] uppercase tracking-widest text-cyan-300 font-bold">
+                            Open Sandbox &rarr;
+                          </div>
                         </div>
                       </button>
                     </div>
@@ -1920,9 +1921,19 @@ export default function SetupScreen({
                 )}
               </div>
 
-              {/* Sticky Right Launch Console */}
+              {/* Sticky Right Play Drawer (Chess.com style sidebar console) */}
               {showLaunchConsole && (
-                <aside className="lg:sticky lg:top-6 rounded-2xl border border-[var(--border)] bg-slate-900/85 p-6 flex flex-col items-center gap-6">
+                <aside className="lg:sticky lg:top-6 chess-panel flex flex-col">
+                  <div className="chess-panel-header">
+                    <span className="font-mono text-xs uppercase tracking-[0.2em] font-bold text-slate-100">
+                      Match Setup
+                    </span>
+                    <span className="px-2 py-0.5 chess-keycap bg-slate-950/50 font-mono text-[10px] uppercase tracking-wider text-[var(--hot)] font-bold">
+                      {drillSummaryValue}
+                    </span>
+                  </div>
+
+                  <div className="p-5 flex flex-col items-center gap-5">
                   {activeMode === 'words' &&
                     renderDurationSelector(
                       2,
@@ -1960,108 +1971,48 @@ export default function SetupScreen({
                     )}
 
                   {/* Compact Live Summary Strip */}
-                  <div className="w-full rounded-xl border border-[var(--border)] bg-slate-950/40 px-3.5 py-2.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest">
+                  <div className="w-full chess-tile px-3.5 py-2.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest">
                     <span className="text-slate-400">Session</span>
                     <span className="text-[var(--hot)] font-bold">
                       {meta.title} · {drillSummaryValue}
                     </span>
                   </div>
 
-                  {/* Start Portal Button (preserves PortalBorderOverlay & borderStyle) */}
-                  <div
-                    className={`flex flex-col items-center gap-3 relative group pb-4 ${
+                  {/* Chunky Chess.com-style 3D Beveled Play Button */}
+                  <button
+                    type="button"
+                    disabled={
                       (activeMode === 'file' && (!parsedDoc || isParsing)) ||
                       (activeMode === 'random-sentences' && isLoadingQuotes)
-                        ? 'opacity-50 pointer-events-none'
-                        : ''
-                    }`}
-                    style={{ perspective: '1500px' }}
+                    }
+                    onClick={
+                      activeMode === 'words'
+                        ? handleStart
+                        : activeMode === 'file'
+                          ? handleStartFile
+                          : handleStartRandomSentences
+                    }
+                    className="chess-btn-primary w-full py-4 px-6 font-display text-2xl uppercase tracking-[0.16em] exclude-theme"
                   >
-                    <button
-                      onClick={
-                        activeMode === 'words'
-                          ? handleStart
-                          : activeMode === 'file'
-                            ? handleStartFile
-                            : handleStartRandomSentences
-                      }
-                      onMouseMove={(e) => {
-                        const stage = e.currentTarget;
-                        const rect = stage.getBoundingClientRect();
-                        const cx = rect.left + rect.width / 2;
-                        const cy = rect.top + rect.height / 2;
-                        const dx = e.clientX - cx;
-                        const dy = e.clientY - cy;
-                        const mx = Math.max(-1, Math.min(1, dx / (rect.width / 2)));
-                        const my = Math.max(-1, Math.min(1, dy / (rect.height / 2)));
-                        const dist = Math.min(1, Math.hypot(dx, dy) / (rect.width / 2));
-                        const angle = ((Math.atan2(dy, dx) * 180) / Math.PI + 90 + 360) % 360;
-                        stage.style.setProperty('--mx', mx.toFixed(3));
-                        stage.style.setProperty('--my', my.toFixed(3));
-                        stage.style.setProperty('--dist', dist.toFixed(3));
-                        stage.style.setProperty('--angle', angle.toFixed(1));
-                        const radar = stage.querySelector('#radar');
-                        if (radar) {
-                          radar.querySelectorAll('i').forEach((t) => {
-                            const tAngle = parseFloat(t.getAttribute('data-angle') || '0');
-                            let diff = Math.abs(angle - tAngle) % 360;
-                            diff = diff > 180 ? 360 - diff : diff;
-                            t.classList.toggle('lit', diff < 10);
-                            t.classList.toggle('near', diff >= 10 && diff < 28);
-                          });
-                        }
-                      }}
-                      onMouseLeave={(e) => {
-                        const stage = e.currentTarget;
-                        stage.classList.add('leaving');
-                        stage.style.setProperty('--mx', '0');
-                        stage.style.setProperty('--my', '0');
-                        stage.style.setProperty('--dist', '0');
-                        const radar = stage.querySelector('#radar');
-                        if (radar)
-                          radar
-                            .querySelectorAll('i')
-                            .forEach((t) => {
-                              t.classList.remove('lit');
-                              t.classList.remove('near');
-                            });
-                        setTimeout(() => stage.classList.remove('leaving'), 650);
-                      }}
-                      style={{ transformStyle: 'preserve-3d' }}
-                      className={
-                        borderStyle === 'b16'
-                          ? `portal-stage relative inline-flex flex-col w-32 h-32 items-center justify-center rounded-2xl border-2 border-[var(--hot)] bg-[var(--key-cap)] font-semibold tracking-wide text-[var(--key-text)] key-gradient transform-gpu transition-all duration-150 ease-out z-10 key-3d hover:translate-y-2 hover:key-3d-pressed active:translate-y-3 active:scale-[0.98] cursor-pointer`
-                          : `portal-stage w-32 h-32 rounded-full flex items-center justify-center transition-all duration-700 ease-in-out ${
-                              borderStyle === 'b0'
-                                ? 'group-hover:-translate-y-[10%] group-hover:[transform:rotateX(75deg)] border'
-                                : ''
-                            } group-hover:border-transparent group-hover:bg-transparent group-hover:shadow-none relative z-10 ${
-                              borderStyle === 'b0' ? 'border-[var(--hot)] ' : ''
-                            }bg-[var(--hot)]/10 shadow-[0_0_40px_var(--color-hot-soft)] text-[var(--hot)] cursor-pointer`
-                      }
-                    >
-                      <div className="flex flex-col items-center justify-center leading-none">
-                        <svg viewBox="0 0 24 24" className="w-14" fill="currentColor">
-                          <polygon points="5,3 19,12 5,21" />
-                        </svg>
-                      </div>
-                      <PortalBorderOverlay borderStyle={borderStyle} />
-                    </button>
-                    <span className="font-mono text-xs uppercase tracking-[0.26em] text-[var(--hot)] font-bold">
+                    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0" fill="currentColor">
+                      <polygon points="5,3 19,12 5,21" />
+                    </svg>
+                    <span>
                       {activeMode === 'random-sentences' && isLoadingQuotes
                         ? 'Generating...'
-                        : 'Start Typing'}
+                        : 'Play'}
                     </span>
-                  </div>
+                  </button>
 
                   {/* Error Message */}
                   {((activeMode === 'words' && error) ||
                     (activeMode === 'file' && fileError) ||
                     (activeMode === 'random-sentences' && quoteError)) && (
-                    <div className="w-full rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-rose-400 text-xs font-mono text-center animate-in fade-in duration-200">
+                    <div className="w-full rounded-lg border border-rose-500/40 border-b-[3px] bg-rose-500/10 px-3.5 py-2 text-rose-400 text-xs font-mono text-center animate-in fade-in duration-200">
                       {activeMode === 'words' ? error : activeMode === 'file' ? fileError : quoteError}
                     </div>
                   )}
+                  </div>
                 </aside>
               )}
             </div>

@@ -138,14 +138,15 @@ export default function ClockTimeSelector({
           border-radius: 50%;
           background: radial-gradient(
             circle at 35% 28%,
-            color-mix(in srgb, var(--panel) 88%, var(--foreground) 12%) 0%,
-            color-mix(in srgb, var(--secondary) 94%, var(--background) 6%) 100%
+            color-mix(in srgb, var(--panel) 92%, var(--foreground) 8%) 0%,
+            color-mix(in srgb, var(--secondary) 96%, var(--background) 4%) 100%
           );
-          border: 3px solid var(--hot);
+          border: 4px solid var(--hot);
           box-shadow:
-            0 0 36px -6px color-mix(in srgb, var(--hot) 55%, transparent),
-            inset 0 0 22px color-mix(in srgb, var(--background) 60%, transparent),
-            0 10px 26px rgba(0, 0, 0, 0.35);
+            0 0 0 2px color-mix(in srgb, var(--border) 100%, #000 35%),
+            0 6px 0 color-mix(in srgb, var(--key-side) 85%, #000 15%),
+            0 12px 22px rgba(0, 0, 0, 0.35),
+            inset 0 0 18px rgba(0, 0, 0, 0.28);
         }
 
         .hg-inner-ring {
@@ -257,7 +258,7 @@ export default function ClockTimeSelector({
           {mode === 'words' ? 'Target Word Count' : 'Duration (Seconds)'}
         </label>
 
-        <div className="flex items-center w-full rounded-xl border border-[var(--border)] bg-slate-950/40 overflow-hidden focus-within:border-[var(--hot)] transition-colors">
+        <div className="flex items-center w-full chess-input overflow-hidden focus-within:border-[var(--hot)]">
           <button
             type="button"
             onMouseDown={() => startSpin(handleDec)}
@@ -269,7 +270,7 @@ export default function ClockTimeSelector({
             }}
             onTouchEnd={stopSpin}
             aria-label={mode === 'words' ? 'Decrease words' : 'Decrease seconds'}
-            className="w-11 h-12 flex items-center justify-center text-slate-300 hover:text-[var(--hot)] hover:bg-[var(--hot)]/10 transition-colors cursor-pointer select-none font-mono text-lg font-bold shrink-0"
+            className="w-11 h-12 flex items-center justify-center text-slate-300 hover:text-[var(--hot)] hover:bg-[var(--hot)]/10 transition-colors cursor-pointer select-none font-mono text-lg font-bold shrink-0 border-r border-[var(--border)]"
           >
             −
           </button>
@@ -316,14 +317,14 @@ export default function ClockTimeSelector({
             }}
             onTouchEnd={stopSpin}
             aria-label={mode === 'words' ? 'Increase words' : 'Increase seconds'}
-            className="w-11 h-12 flex items-center justify-center text-slate-300 hover:text-[var(--hot)] hover:bg-[var(--hot)]/10 transition-colors cursor-pointer select-none font-mono text-lg font-bold shrink-0"
+            className="w-11 h-12 flex items-center justify-center text-slate-300 hover:text-[var(--hot)] hover:bg-[var(--hot)]/10 transition-colors cursor-pointer select-none font-mono text-lg font-bold shrink-0 border-l border-[var(--border)]"
           >
             +
           </button>
         </div>
 
-        {/* Quick Preset Chips */}
-        <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1 w-full">
+        {/* Chess.com-style tactile 3-column time-control tile grid */}
+        <div className="grid grid-cols-3 gap-2 pt-1 w-full">
           {presets.map((p) => {
             const isActive = durationVal === p.val;
             return (
@@ -331,16 +332,11 @@ export default function ClockTimeSelector({
                 key={p.val}
                 type="button"
                 onClick={() => setDurationInput(String(p.val))}
-                className={`px-2.5 py-1 rounded-lg font-mono text-[11px] uppercase tracking-wider border transition-all cursor-pointer ${
+                className={`chess-tile py-2 px-2 font-mono text-xs uppercase tracking-wider cursor-pointer text-center font-bold ${
                   isActive
-                    ? 'bg-[var(--hot)] border-[var(--hot)] font-bold exclude-theme'
-                    : 'border-[var(--border)] text-slate-400 hover:text-slate-100 hover:border-[var(--hot)]/50'
+                    ? 'chess-tile-active text-[var(--hot)]'
+                    : 'text-slate-300 hover:text-slate-100'
                 }`}
-                style={
-                  isActive
-                    ? { color: 'var(--key-text)', boxShadow: '0 0 14px var(--hot-soft)' }
-                    : undefined
-                }
               >
                 {p.label}
               </button>

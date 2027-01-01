@@ -402,3 +402,170 @@ span.gold-raised-char,
   opacity: 1;
 }
 
+/* ==========================================================================
+   Chess.com-inspired tactile UI utilities (in-mode views only)
+   Theme-variable driven (dark & light safe), zero backdrop-blur cost.
+   ========================================================================== */
+.chess-panel {
+  border-radius: 10px;
+  background-color: color-mix(in srgb, var(--panel) 94%, transparent);
+  border: 1px solid var(--border);
+  border-bottom: 3px solid color-mix(in srgb, var(--border) 100%, #000 45%);
+  box-shadow:
+    0 8px 22px -12px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.chess-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 1.25rem;
+  background-color: color-mix(in srgb, var(--secondary) 94%, var(--background) 6%);
+  border-bottom: 1px solid var(--border);
+}
+
+.chess-tile {
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-bottom-width: 3px;
+  background-color: color-mix(in srgb, var(--secondary) 86%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 140ms ease, background-color 140ms ease, transform 90ms ease;
+}
+
+.chess-tile:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--hot) 60%, var(--border));
+}
+
+.chess-tile:active:not(:disabled) {
+  transform: translateY(1px);
+  border-bottom-width: 2px;
+}
+
+.chess-tile-active {
+  border-color: var(--hot) !important;
+  border-bottom-color: var(--key-side) !important;
+  background-color: color-mix(in srgb, var(--hot) 13%, var(--secondary)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 10px -4px var(--hot-soft);
+}
+
+.chess-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border-radius: 10px;
+  background-image: linear-gradient(180deg, var(--key-cap-top) 0%, var(--key-cap) 100%);
+  color: var(--key-text);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 5px solid var(--key-side);
+  box-shadow:
+    0 6px 18px -6px var(--hot-soft),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: filter 120ms ease, transform 80ms ease, border-bottom-width 80ms ease;
+  cursor: pointer;
+}
+
+.chess-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.chess-btn-primary:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+.chess-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.chess-btn-secondary {
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-bottom-width: 3px;
+  background-color: color-mix(in srgb, var(--panel) 92%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease, transform 80ms ease;
+}
+
+.chess-btn-secondary:hover:not(:disabled) {
+  border-color: var(--hot);
+  color: var(--hot);
+}
+
+.chess-btn-secondary:active:not(:disabled) {
+  transform: translateY(1px);
+  border-bottom-width: 2px;
+}
+
+.chess-tabbar {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  border-bottom-width: 3px;
+  background-color: color-mix(in srgb, var(--secondary) 94%, transparent);
+  overflow: hidden;
+}
+
+.chess-tab {
+  position: relative;
+  padding: 0.55rem 0.9rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--theme-sub);
+  border-right: 1px solid var(--border);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.chess-tab:last-child {
+  border-right: none;
+}
+
+.chess-tab:hover:not(.chess-tab-active) {
+  background-color: color-mix(in srgb, var(--panel) 65%, transparent);
+  color: var(--foreground);
+}
+
+.chess-tab-active {
+  background-color: color-mix(in srgb, var(--panel) 96%, transparent);
+  color: var(--hot);
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 var(--hot);
+}
+
+.chess-input {
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: color-mix(in srgb, var(--background) 70%, var(--secondary) 30%);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.24);
+  transition: border-color 140ms ease;
+}
+
+.chess-input:focus {
+  outline: none;
+  border-color: var(--hot);
+}
+
+.chess-keycap {
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+}
+
+.chess-row-alt:nth-child(even) {
+  background-color: color-mix(in srgb, var(--secondary) 48%, transparent);
+}
+
+
