@@ -287,17 +287,17 @@ export default function NebulaSkyBackdrop({ preview = false }: NebulaSkyBackdrop
       staticCanvas.height = Math.round(height * dpr);
       sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Really dark blue night sky zenith-to-horizon gradient
+      // True deep dark-blue night sky (clearly rich night blue, not black)
       const sky = sCtx.createLinearGradient(0, 0, 0, height);
-      sky.addColorStop(0.0, '#010309');
-      sky.addColorStop(0.32, '#020718');
-      sky.addColorStop(0.7, '#051230');
-      sky.addColorStop(1.0, '#03091a');
+      sky.addColorStop(0.0, '#040d29');
+      sky.addColorStop(0.34, '#071847');
+      sky.addColorStop(0.72, '#0b2463');
+      sky.addColorStop(1.0, '#081b4d');
       sCtx.globalCompositeOperation = 'source-over';
       sCtx.fillStyle = sky;
       sCtx.fillRect(0, 0, width, height);
 
-      // Whisper-soft deep cobalt horizon airglow
+      // Rich deep blue horizon airglow
       const airglow = sCtx.createRadialGradient(
         width * 0.5,
         height * 1.05,
@@ -306,8 +306,8 @@ export default function NebulaSkyBackdrop({ preview = false }: NebulaSkyBackdrop
         height * 1.05,
         width * 0.78
       );
-      airglow.addColorStop(0.0, 'rgba(18, 52, 128, 0.24)');
-      airglow.addColorStop(0.45, 'rgba(10, 30, 82, 0.1)');
+      airglow.addColorStop(0.0, 'rgba(29, 78, 198, 0.28)');
+      airglow.addColorStop(0.45, 'rgba(15, 45, 128, 0.12)');
       airglow.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
       sCtx.fillStyle = airglow;
       sCtx.fillRect(0, 0, width, height);
@@ -347,12 +347,12 @@ export default function NebulaSkyBackdrop({ preview = false }: NebulaSkyBackdrop
       sCtx.ellipse(-spanW * 0.04, 0, spanW * 0.28, bandH * 0.72, 0, 0, Math.PI * 2);
       sCtx.fill();
 
-      // Organic dark cosmic dust rift (Great Rift) bisecting the Milky Way cloud
+      // Organic deep navy dust rift (Great Rift) bisecting the Milky Way cloud
       const rift = sCtx.createLinearGradient(0, -bandH * 0.2, 0, bandH * 0.2);
-      rift.addColorStop(0.0, 'rgba(1, 3, 10, 0)');
-      rift.addColorStop(0.42, 'rgba(1, 3, 10, 0.42)');
-      rift.addColorStop(0.55, 'rgba(1, 3, 10, 0.5)');
-      rift.addColorStop(1.0, 'rgba(1, 3, 10, 0)');
+      rift.addColorStop(0.0, 'rgba(3, 10, 34, 0)');
+      rift.addColorStop(0.42, 'rgba(3, 10, 34, 0.3)');
+      rift.addColorStop(0.55, 'rgba(3, 10, 34, 0.36)');
+      rift.addColorStop(1.0, 'rgba(3, 10, 34, 0)');
       sCtx.fillStyle = rift;
       sCtx.beginPath();
       sCtx.ellipse(spanW * 0.02, bandH * 0.02, spanW * 0.36, bandH * 0.18, 0.04, 0, Math.PI * 2);
