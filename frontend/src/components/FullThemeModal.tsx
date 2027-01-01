@@ -115,7 +115,7 @@ export default function FullThemeModal({ isOpen, onClose }: Props) {
                 className={`px-3.5 py-1.5 rounded-full text-[11px] font-mono uppercase tracking-widest transition-all shrink-0 cursor-pointer border ${
                   active
                     ? 'bg-[var(--hot)] border-[var(--hot)] font-bold exclude-theme'
-                    : 'border-[var(--border)] text-slate-400 hover:text-slate-100 hover:border-[var(--hot)]/50'
+                    : 'border-[var(--border)] text-slate-400 hover:text-slate-100 hover:border-[var(--hot)]'
                 }`}
                 style={
                   active
@@ -174,8 +174,8 @@ export default function FullThemeModal({ isOpen, onClose }: Props) {
                           className="px-2 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-widest font-semibold"
                           style={{
                             color: t.mainColor,
-                            backgroundColor: `${t.mainColor}1f`,
-                            border: `1px solid ${t.mainColor}44`,
+                            backgroundColor: `color-mix(in srgb, ${t.mainColor} 18%, ${t.surfaceColor} 82%)`,
+                            border: `1px solid color-mix(in srgb, ${t.mainColor} 45%, ${t.surfaceColor} 55%)`,
                             textShadow: 'none',
                           }}
                         >
@@ -239,7 +239,7 @@ export default function FullThemeModal({ isOpen, onClose }: Props) {
                         className="underline"
                         style={{
                           color: t.errorColor,
-                          backgroundColor: `${t.errorColor}22`,
+                          backgroundColor: `color-mix(in srgb, ${t.errorColor} 22%, ${t.surfaceColor} 78%)`,
                           textShadow: 'none',
                         }}
                       >
@@ -278,9 +278,7 @@ export default function FullThemeModal({ isOpen, onClose }: Props) {
                           className="h-2.5 flex-1 rounded-full"
                           style={{
                             backgroundColor: swatch.color,
-                            border: t.isLight
-                              ? '1px solid rgba(20, 24, 36, 0.14)'
-                              : '1px solid rgba(255, 255, 255, 0.14)',
+                            border: `1px solid ${t.borderColor}`,
                           }}
                         />
                       ))}

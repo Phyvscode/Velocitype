@@ -475,7 +475,7 @@ export default function GameScreen({ config, onFinish, onQuit, onProgress, hideH
           className={`relative w-full transition-colors duration-150 select-none font-mono tracking-wide px-8 py-8 md:px-12 md:py-10 ${
             (config as any).mode === 'words' 
               ? 'translate-y-12 max-w-5xl text-center' 
-              : `${layoutConfig.textAlign === 'center' ? 'text-center' : layoutConfig.textAlign === 'right' ? 'text-right' : 'text-left'} ${layoutConfig.showBox ? 'bg-[#15171e]/50 border border-slate-800/80 rounded-2xl shadow-xl' : 'border border-transparent'}`
+              : `${layoutConfig.textAlign === 'center' ? 'text-center' : layoutConfig.textAlign === 'right' ? 'text-right' : 'text-left'} ${layoutConfig.showBox ? 'bg-[#15171e] border border-slate-800 rounded-2xl shadow-xl' : 'border border-transparent'}`
           } ${
             flash === 'correct'
               ? 'text-emerald-400'

@@ -1243,11 +1243,11 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
         <div className="w-full max-w-[1400px] mx-auto flex justify-between items-center px-6 md:px-10 py-5 z-40">
           <button 
             onClick={onBack}
-            className="ranked-glass px-4 py-2 rounded-lg text-slate-300 hover:text-[#ffe08a] hover:border-[#f5c451]/45 uppercase tracking-widest text-xs font-mono transition-all flex items-center gap-2 cursor-pointer"
+            className="ranked-glass px-4 py-2 rounded-lg text-slate-300 hover:text-[#ffe08a] hover:border-[#f5c451] uppercase tracking-widest text-xs font-mono transition-all flex items-center gap-2 cursor-pointer"
           >
             <span>&larr;</span> Back to Menu
           </button>
-          <span className="px-3 py-1 rounded-full font-mono text-[10px] text-[#67e8f9] uppercase tracking-[0.24em] border border-[#22d3ee]/40 bg-[#22d3ee]/10">
+          <span className="px-3 py-1 rounded-full font-mono text-[10px] text-[#67e8f9] uppercase tracking-[0.24em] border border-[#1c7c8d] bg-[#0c2630]">
             Arena Lab · Sandbox
           </span>
         </div>
@@ -1297,7 +1297,7 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
                         {selectionIndex + 1}
                       </span>
                     ) : (
-                      <span className="w-6 h-6 rounded-full border border-white/15 bg-white/[0.03]" />
+                      <span className="w-6 h-6 rounded-full border border-[#2b3145] bg-[#121625]" />
                     )}
                   </div>
                   <div className="h-32 flex items-center justify-center">
@@ -1316,7 +1316,7 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
                       {char.abilities.map((abName) => (
                         <span
                           key={abName}
-                          className="px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/10 font-mono text-[9px] uppercase tracking-wider text-slate-300"
+                          className="px-2 py-0.5 rounded-md bg-[#171c2e] border border-[#282e42] font-mono text-[9px] uppercase tracking-wider text-slate-300"
                         >
                           {abName}
                         </span>
@@ -1351,7 +1351,7 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
       <div className="ranked-scanline-accent flex-none z-50" />
       <FlyingResourceOverlay ref={flyingResourceRef} />
       {/* Top Broadcast Header */}
-      <div className="flex flex-wrap justify-between items-center gap-3 px-6 py-3.5 border-b border-white/10 bg-[#070a14]/75 backdrop-blur-xl z-50">
+      <div className="flex flex-wrap justify-between items-center gap-3 px-6 py-3.5 border-b border-[#23283a] bg-[#070a14] z-50">
         <div className="flex items-center gap-4">
           <button 
             onClick={onBack}
@@ -1361,7 +1361,7 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
           </button>
           <button 
             onClick={() => setIsSandboxReady(false)}
-            className="text-slate-300 hover:text-[#ffe08a] uppercase tracking-widest text-[11px] font-mono transition-colors border border-white/15 hover:border-[#f5c451]/50 px-3 py-1.5 rounded-lg cursor-pointer"
+            className="text-slate-300 hover:text-[#ffe08a] uppercase tracking-widest text-[11px] font-mono transition-colors border border-[#2b3145] hover:border-[#f5c451] px-3 py-1.5 rounded-lg cursor-pointer"
           >
             Change Champions
           </button>
@@ -1382,7 +1382,7 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
         {/* Right Controls: POV Toggle & Auto-Play Toggle */}
         <div className="flex items-center gap-4">
           {/* POV Switcher */}
-          <div className="flex items-center gap-1 bg-slate-900/90 border border-slate-800 rounded-full p-1 shadow-inner">
+          <div className="flex items-center gap-1 bg-[#101524] border border-slate-800 rounded-full p-1 shadow-inner">
             <button
               onClick={() => setActivePov('you')}
               className={`flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full transition-all cursor-pointer ${
@@ -1412,10 +1412,10 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
             onClick={() => setTargetWinner(w => w === 'you' ? 'opp' : w === 'opp' ? 'auto' : 'you')}
             className={`font-mono text-xs uppercase tracking-widest px-3 py-1.5 rounded border transition-all cursor-pointer font-bold flex items-center gap-1.5 ${
               targetWinner === 'you'
-                ? 'border-[var(--hot)] bg-[var(--hot)]/10 text-[var(--hot)] shadow-[0_0_15px_var(--color-hot-soft)]'
+                ? 'border-[var(--hot)] bg-[#2a210f] text-[var(--hot)] shadow-[0_0_15px_var(--color-hot-soft)]'
                 : targetWinner === 'opp'
-                  ? 'border-red-500 bg-red-500/10 text-red-400 shadow-[0_0_15px_rgba(239,68,68,0.3)]'
-                  : 'border-blue-500/80 bg-blue-500/10 text-blue-300'
+                  ? 'border-red-500 bg-[#2b1116] text-red-400 shadow-[0_0_15px_rgba(239,68,68,0.3)]'
+                  : 'border-blue-500 bg-[#101d36] text-blue-300'
             }`}
             title="Click to cycle who will win with higher WPM"
           >
@@ -1427,9 +1427,9 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
             onClick={toggleSpeed}
             className={`font-mono text-xs uppercase tracking-widest px-3 py-1.5 rounded border transition-all cursor-pointer font-bold flex items-center gap-1.5 ${
               speed === 4
-                ? 'border-purple-500/80 bg-purple-500/20 text-purple-300 shadow-[0_0_15px_rgba(168,85,247,0.3)]'
+                ? 'border-purple-500 bg-[#241338] text-purple-300 shadow-[0_0_15px_rgba(168,85,247,0.3)]'
                 : speed === 2
-                  ? 'border-cyan-500/80 bg-cyan-500/20 text-cyan-300 shadow-[0_0_15px_rgba(6,182,212,0.3)]'
+                  ? 'border-cyan-500 bg-[#0c2933] text-cyan-300 shadow-[0_0_15px_rgba(6,182,212,0.3)]'
                   : 'border-slate-700 bg-slate-800 text-slate-300 hover:border-slate-600'
             }`}
             title="Speed multiplier (1x -> 2x -> 4x loop)"
@@ -1442,7 +1442,7 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
             onClick={() => setAutoPlay(p => !p)}
             className={`font-mono text-xs uppercase tracking-widest px-3 py-1.5 rounded border transition-colors cursor-pointer ${
               autoPlay
-                ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-400'
+                ? 'border-emerald-500 bg-[#0d2b22] text-emerald-400'
                 : 'border-slate-700 bg-slate-800 text-slate-400'
             }`}
           >
@@ -1455,7 +1455,7 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
       <div className="flex-1 w-full flex h-full relative">
         {/* Opponent POV Floating Indicator */}
         {activePov === 'opp' && gameState === 'playing' && (
-          <div className="absolute top-28 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 bg-red-500/10 border border-red-500/30 rounded-full text-red-400 font-mono text-[11px] uppercase tracking-widest flex items-center gap-2 backdrop-blur-sm shadow-[0_0_15px_rgba(239,68,68,0.2)] pointer-events-none">
+          <div className="absolute top-28 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 bg-[#291015] border border-red-500 rounded-full text-red-400 font-mono text-[11px] uppercase tracking-widest flex items-center gap-2 shadow-[0_0_15px_rgba(239,68,68,0.2)] pointer-events-none">
             <span className="w-2 h-2 rounded-full bg-red-500 animate-ping inline-block" />
             Spectating Opponent POV (Press Tab to Switch)
           </div>
@@ -1571,14 +1571,14 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
                       onClick={() => setActivePov('you')}
                       className={`flex flex-col gap-2 pointer-events-auto p-4 rounded-xl transition-all cursor-pointer ${
                         activePov === 'you'
-                          ? 'bg-slate-900/80 border border-emerald-500/60 shadow-[0_0_20px_rgba(16,185,129,0.15)] ring-1 ring-emerald-500/30'
-                          : 'bg-slate-950/40 border border-slate-800/40 opacity-70 hover:opacity-100 hover:border-slate-700'
+                          ? 'bg-[#101626] border border-emerald-500 shadow-[0_0_20px_rgba(16,185,129,0.15)] ring-1 ring-emerald-500'
+                          : 'bg-[#090d17] border border-slate-800 hover:border-slate-700'
                       }`}
                     >
                       <div className="flex items-center gap-2">
                         <h3 className="font-display text-xl text-[var(--hot)] tracking-widest uppercase">You</h3>
                         {activePov === 'you' && (
-                          <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold tracking-wider">
+                          <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 font-bold tracking-wider">
                             Watching POV
                           </span>
                         )}
@@ -1626,7 +1626,7 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
                         </div>
                       )}
 
-                      <div className="flex flex-col gap-1 pt-2 border-t border-slate-800/80">
+                      <div className="flex flex-col gap-1 pt-2 border-t border-slate-800">
                         <div>
                           <div className="font-mono text-sm text-white tracking-widest">
                             {isBlindMasked ? '???' : myRawWpm} <span className="text-[10px] text-slate-400">RAW WPM</span>
@@ -1653,13 +1653,13 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
                       onClick={() => setActivePov('opp')}
                       className={`flex flex-col gap-2 text-right pointer-events-auto items-end p-4 rounded-xl transition-all cursor-pointer ${
                         activePov === 'opp'
-                          ? 'bg-slate-900/80 border border-red-500/60 shadow-[0_0_20px_rgba(239,68,68,0.2)] ring-1 ring-red-500/30'
-                          : 'bg-slate-950/40 border border-slate-800/40 opacity-70 hover:opacity-100 hover:border-slate-700'
+                          ? 'bg-[#101626] border border-red-500 shadow-[0_0_20px_rgba(239,68,68,0.2)] ring-1 ring-red-500'
+                          : 'bg-[#090d17] border border-slate-800 hover:border-slate-700'
                       }`}
                     >
                       <div className="flex items-center gap-2">
                         {activePov === 'opp' && (
-                          <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-red-500/20 text-red-400 font-bold tracking-wider">
+                          <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-red-950 text-red-400 font-bold tracking-wider">
                             Watching POV
                           </span>
                         )}
@@ -1708,7 +1708,7 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
                         </div>
                       )}
 
-                      <div className="flex flex-col gap-1 pt-2 border-t border-slate-800/80 items-end">
+                      <div className="flex flex-col gap-1 pt-2 border-t border-slate-800 items-end">
                         <div>
                           <div className="font-mono text-sm text-white tracking-widest">
                             {isBlindMasked ? '???' : oppRawWpm} <span className="text-[10px] text-slate-400">RAW WPM</span>
@@ -1755,7 +1755,7 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
                     className="w-[calc((100dvh-360px)/3)] h-[calc((100dvh-360px)/3)] shrink-0 rounded-full overflow-hidden flex items-center justify-center transition-all"
                     style={{
                       border: `2px solid ${accent}aa`,
-                      background: `radial-gradient(circle at 50% 45%, ${accent}2e, rgba(7,10,20,0.92))`,
+                      background: `radial-gradient(circle at 50% 45%, color-mix(in srgb, ${accent} 18%, #070a14 82%), #070a14)`,
                       boxShadow: `0 0 28px -4px ${accent}66, inset 0 0 18px ${accent}22`,
                     }}
                   >
@@ -1773,7 +1773,7 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
       </div>
 
       {gravityNotice && (
-        <div className="absolute top-28 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full border border-purple-400/70 bg-purple-950/90 text-purple-200 font-mono text-sm uppercase tracking-widest shadow-[0_0_30px_rgba(168,85,247,0.5)] pointer-events-none">
+        <div className="absolute top-28 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full border border-purple-400 bg-purple-950 text-purple-200 font-mono text-sm uppercase tracking-widest shadow-[0_0_30px_rgba(168,85,247,0.5)] pointer-events-none">
           🪐 {gravityNotice}
         </div>
       )}
@@ -1784,7 +1784,7 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
           <div className="bg-red-950 border border-red-500 p-8 rounded-xl shadow-[0_0_50px_rgba(239,68,68,0.5)] text-center animate-bounce">
             <h2 className="text-3xl text-red-500 font-display uppercase tracking-widest mb-4">Black Hole Sabotage!</h2>
             <p className="text-red-200 font-mono text-sm tracking-widest mb-4">You have been sucked into a gravity well!</p>
-            <p className="text-white font-mono font-bold tracking-widest bg-red-900/50 p-4 rounded">Press CTRL + X to escape</p>
+            <p className="text-white font-mono font-bold tracking-widest bg-red-900 p-4 rounded">Press CTRL + X to escape</p>
           </div>
         </div>
       )}
@@ -1840,7 +1840,7 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
             </div>
 
             {/* Choose Next Round Winner (Higher WPM) */}
-            <div className="bg-slate-950/80 border border-amber-500/30 rounded-xl p-5 flex flex-col gap-4 shadow-lg">
+            <div className="bg-[#0a0d17] border border-amber-500 rounded-xl p-5 flex flex-col gap-4 shadow-lg">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div className="flex items-center gap-2">
                   <span className="text-amber-400 text-lg">⚡</span>
@@ -1874,8 +1874,8 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
                   onClick={() => setTargetWinner('you')}
                   className={`p-3.5 rounded-lg border text-left flex flex-col justify-between transition-all cursor-pointer ${
                     targetWinner === 'you'
-                      ? 'border-emerald-500 bg-emerald-500/15 shadow-[0_0_20px_rgba(16,185,129,0.25)] ring-1 ring-emerald-500/60'
-                      : 'border-slate-800 bg-slate-900/40 text-slate-400 hover:border-slate-700'
+                      ? 'border-emerald-500 bg-[#0d2e23] shadow-[0_0_20px_rgba(16,185,129,0.25)] ring-1 ring-emerald-500'
+                      : 'border-slate-800 bg-[#101524] text-slate-400 hover:border-slate-700'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
@@ -1901,8 +1901,8 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
                   onClick={() => setTargetWinner('opp')}
                   className={`p-3.5 rounded-lg border text-left flex flex-col justify-between transition-all cursor-pointer ${
                     targetWinner === 'opp'
-                      ? 'border-red-500 bg-red-500/15 shadow-[0_0_20px_rgba(239,68,68,0.25)] ring-1 ring-red-500/60'
-                      : 'border-slate-800 bg-slate-900/40 text-slate-400 hover:border-slate-700'
+                      ? 'border-red-500 bg-[#2e1015] shadow-[0_0_20px_rgba(239,68,68,0.25)] ring-1 ring-red-500'
+                      : 'border-slate-800 bg-[#101524] text-slate-400 hover:border-slate-700'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
@@ -1928,8 +1928,8 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
                   onClick={() => setTargetWinner('auto')}
                   className={`p-3.5 rounded-lg border text-left flex flex-col justify-between transition-all cursor-pointer ${
                     targetWinner === 'auto'
-                      ? 'border-blue-500 bg-blue-500/15 shadow-[0_0_20px_rgba(59,130,246,0.25)] ring-1 ring-blue-500/60'
-                      : 'border-slate-800 bg-slate-900/40 text-slate-400 hover:border-slate-700'
+                      ? 'border-blue-500 bg-[#101e38] shadow-[0_0_20px_rgba(59,130,246,0.25)] ring-1 ring-blue-500'
+                      : 'border-slate-800 bg-[#101524] text-slate-400 hover:border-slate-700'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
@@ -1959,7 +1959,7 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
               return (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   {/* Left Column: Your Abilities */}
-                  <div className="bg-slate-950/60 border border-slate-800 p-5 rounded-lg flex flex-col gap-4">
+                  <div className="bg-[#0a0e19] border border-slate-800 p-5 rounded-lg flex flex-col gap-4">
                     <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                       <h4 className="font-display text-lg text-[var(--hot)] uppercase tracking-wider">Your Abilities</h4>
                       <span className="font-mono text-[10px] text-slate-500 uppercase">Affects Opponent</span>
@@ -1985,8 +1985,8 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
                               onClick={() => toggleMyAbility(ab.id)}
                               className={`p-3 rounded border text-left cursor-pointer transition-all flex items-center justify-between ${
                                 active
-                                  ? 'border-emerald-500/80 bg-emerald-500/10'
-                                  : 'border-slate-800 bg-slate-900/40 hover:border-slate-700'
+                                  ? 'border-emerald-500 bg-[#0d2e23]'
+                                  : 'border-slate-800 bg-[#101524] hover:border-slate-700'
                               }`}
                             >
                               <div>
@@ -1997,12 +1997,12 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
                                     <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-yellow-500 text-black font-bold">BUFFED 2x</span>
                                   )}
                                   {pickedObj && (
-                                    <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-[var(--hot)]/20 text-[var(--hot)] border border-[var(--hot)]/40 font-bold">
+                                    <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-[#2b210e] text-[var(--hot)] border border-[var(--hot)] font-bold">
                                       Picked: {pickedObj.name} ({pickedObj.char})
                                     </span>
                                   )}
                                   {removedObj && (
-                                    <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold">
+                                    <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-[#0c2933] text-cyan-300 border border-cyan-500 font-bold">
                                       Removed: {removedObj.name} ({removedObj.char})
                                     </span>
                                   )}
@@ -2046,7 +2046,7 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
                   </div>
 
                   {/* Right Column: Opponent Abilities */}
-                  <div className="bg-slate-950/60 border border-slate-800 p-5 rounded-lg flex flex-col gap-4">
+                  <div className="bg-[#0a0e19] border border-slate-800 p-5 rounded-lg flex flex-col gap-4">
                     <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                       <h4 className="font-display text-lg text-red-500 uppercase tracking-wider">Opponent's Abilities</h4>
                       <span className="font-mono text-[10px] text-slate-500 uppercase">Affects You</span>
@@ -2072,8 +2072,8 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
                               onClick={() => toggleOppAbility(ab.id)}
                               className={`p-3 rounded border text-left cursor-pointer transition-all flex items-center justify-between ${
                                 active
-                                  ? 'border-red-500/80 bg-red-500/10'
-                                  : 'border-slate-800 bg-slate-900/40 hover:border-slate-700'
+                                  ? 'border-red-500 bg-[#2e1015]'
+                                  : 'border-slate-800 bg-[#101524] hover:border-slate-700'
                               }`}
                             >
                               <div>
@@ -2084,12 +2084,12 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
                                     <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-yellow-500 text-black font-bold">BUFFED 2x</span>
                                   )}
                                   {pickedObj && (
-                                    <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-500/40 font-bold">
+                                    <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-[#2e1015] text-red-300 border border-red-500 font-bold">
                                       Picked: {pickedObj.name} ({pickedObj.char})
                                     </span>
                                   )}
                                   {removedObj && (
-                                    <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold">
+                                    <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-[#0c2933] text-cyan-300 border border-cyan-500 font-bold">
                                       Removed: {removedObj.name} ({removedObj.char})
                                     </span>
                                   )}
@@ -2201,7 +2201,7 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
                       const rand = unselectedPool[Math.floor(Math.random() * unselectedPool.length)];
                       applyPickedAbility(rand.id);
                     }}
-                    className="px-3 py-1.5 rounded border border-amber-400/70 bg-amber-500/20 hover:bg-amber-400 hover:text-black text-amber-300 font-mono text-xs uppercase tracking-wider font-bold transition-all cursor-pointer"
+                    className="px-3 py-1.5 rounded border border-amber-400 bg-[#36280d] hover:bg-amber-400 hover:text-black text-amber-300 font-mono text-xs uppercase tracking-wider font-bold transition-all cursor-pointer"
                   >
                     🎲 Pick Random
                   </button>
@@ -2224,8 +2224,8 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
                         onClick={() => applyPickedAbility(ability.id)}
                         className={`p-3 border transition-all text-left rounded-lg cursor-pointer flex flex-col justify-between gap-2 ${
                           isSelected
-                            ? 'border-[var(--hot)] bg-[var(--hot)]/20'
-                            : 'border-slate-700 bg-slate-800/90 hover:border-[var(--hot)] hover:bg-slate-700'
+                            ? 'border-[var(--hot)] bg-[#2b210e]'
+                            : 'border-slate-700 bg-[#151b2b] hover:border-[var(--hot)] hover:bg-slate-700'
                         }`}
                       >
                         <div>
@@ -2403,7 +2403,7 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
                     {activeList.length > 1 && (
                       <button
                         onClick={() => applyBuff('all')}
-                        className="py-2.5 px-4 border border-yellow-500/60 bg-yellow-500/15 hover:bg-yellow-500 hover:text-black text-yellow-400 font-mono text-xs uppercase tracking-widest font-bold transition-colors cursor-pointer rounded mt-1"
+                        className="py-2.5 px-4 border border-yellow-500 bg-[#2e260c] hover:bg-yellow-500 hover:text-black text-yellow-400 font-mono text-xs uppercase tracking-widest font-bold transition-colors cursor-pointer rounded mt-1"
                       >
                         ⚡ Buff All Active ({activeList.length})
                       </button>
@@ -2426,7 +2426,7 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
       {gameState === 'match_finished' && (
         <div className="absolute inset-0 bg-[#05060c]/94 backdrop-blur-lg flex flex-col items-center justify-center z-50 p-8 gap-7">
           <div className="text-center space-y-2">
-            <span className="inline-block px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-[0.26em] border border-white/15 bg-white/[0.04] text-slate-300">
+            <span className="inline-block px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-[0.26em] border border-[#2b3145] bg-[#141827] text-slate-300">
               First to 5 Rounds Series Complete
             </span>
             <h2 className={`font-display text-7xl uppercase tracking-widest leading-none ${
@@ -2450,7 +2450,7 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
               <div className="text-3xl text-white font-bold">{myWpm} <span className="text-xs text-slate-400 font-normal">WPM</span></div>
               <div className="text-xs text-slate-300">{myRawWpm} RAW WPM</div>
               <div className="text-xs text-slate-400">{myAccuracy}% ACC &bull; {myConsistency}% CON</div>
-              <div className="text-xs text-slate-300 pt-2 border-t border-white/10">
+              <div className="text-xs text-slate-300 pt-2 border-t border-[#23283a]">
                 CIA: <span className="text-emerald-400">{myCia.c}</span>/<span className="text-[#ff5c77]">{myCia.i}</span>/<span className="text-amber-300">{myCia.a}</span>
               </div>
             </div>
@@ -2461,7 +2461,7 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
               <div className="text-3xl text-white font-bold">{oppWpm} <span className="text-xs text-slate-400 font-normal">WPM</span></div>
               <div className="text-xs text-slate-300">{oppRawWpm} RAW WPM</div>
               <div className="text-xs text-slate-400">{oppAccuracy}% ACC &bull; {oppConsistency}% CON</div>
-              <div className="text-xs text-slate-300 pt-2 border-t border-white/10">
+              <div className="text-xs text-slate-300 pt-2 border-t border-[#23283a]">
                 CIA: <span className="text-emerald-400">{oppCia.c}</span>/<span className="text-[#ff5c77]">{oppCia.i}</span>/<span className="text-amber-300">{oppCia.a}</span>
               </div>
             </div>
@@ -2498,13 +2498,13 @@ export default function RankedSandbox({ onBack }: RankedSandboxProps) {
             </button>
             <button
               onClick={() => setIsSandboxReady(false)}
-              className="ranked-glass py-3.5 px-7 text-slate-200 hover:text-[#ffe08a] hover:border-[#f5c451]/45 font-mono text-xs uppercase tracking-widest rounded-xl transition-all cursor-pointer"
+              className="ranked-glass py-3.5 px-7 text-slate-200 hover:text-[#ffe08a] hover:border-[#f5c451] font-mono text-xs uppercase tracking-widest rounded-xl transition-all cursor-pointer"
             >
               Change Champions
             </button>
             <button
               onClick={onBack}
-              className="py-3.5 px-7 border border-white/15 text-slate-400 hover:text-white font-mono text-xs uppercase tracking-widest rounded-xl transition-all cursor-pointer"
+              className="py-3.5 px-7 border border-[#2b3145] text-slate-400 hover:text-white font-mono text-xs uppercase tracking-widest rounded-xl transition-all cursor-pointer"
             >
               Exit Lab
             </button>

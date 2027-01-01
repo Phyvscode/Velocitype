@@ -124,7 +124,7 @@ const LiveKeyboard = React.memo(function LiveKeyboard({ activeKeys }: LiveKeyboa
   return (
     <div className="w-full max-w-7xl mx-auto" style={{ transformStyle: "preserve-3d" }}>
       <div
-        className="w-full rounded-2xl border border-[var(--hot)]/40 bg-transparent p-6 transition-transform duration-500 ease-out"
+        className="w-full rounded-2xl border border-[var(--border)] bg-transparent p-6 transition-transform duration-500 ease-out"
         style={{
           transform: "rotateX(25deg)",
           transformStyle: "preserve-3d",

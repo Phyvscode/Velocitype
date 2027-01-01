@@ -226,7 +226,7 @@ export default function MonkeytypeResultView({
             All Games
           </button>
 
-          <span className="px-2.5 py-1 chess-keycap bg-[var(--hot)]/15 text-[var(--hot)] font-mono text-[10px] uppercase tracking-widest font-bold">
+          <span className="px-2.5 py-1 chess-keycap bg-[color-mix(in_srgb,var(--hot)_18%,var(--panel)_82%)] text-[var(--hot)] font-mono text-[10px] uppercase tracking-widest font-bold">
             {modeLabel}
           </span>
           <span className="font-mono text-xs text-slate-400">{formattedDate}</span>
@@ -261,7 +261,7 @@ export default function MonkeytypeResultView({
             <button
               type="button"
               onClick={() => onDelete(game._id)}
-              className="p-2 chess-btn-secondary text-slate-400 hover:text-rose-400 hover:border-rose-500/50 cursor-pointer"
+              className="p-2 chess-btn-secondary text-slate-400 hover:text-rose-400 hover:border-rose-500 cursor-pointer"
               title="Delete this game from history"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
@@ -356,7 +356,7 @@ export default function MonkeytypeResultView({
                     onClick={() => setShowErrors((v) => !v)}
                     className={`chess-tile inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider cursor-pointer ${
                       showErrors
-                        ? 'border-rose-500/60 bg-rose-500/15 text-rose-400 font-bold'
+                        ? 'border-rose-500 bg-[color-mix(in_srgb,#f43f5e_18%,var(--panel)_82%)] text-rose-400 font-bold'
                         : 'text-slate-500 opacity-60'
                     }`}
                   >
@@ -601,7 +601,7 @@ export default function MonkeytypeResultView({
                 {/* Floating Glass Tooltip */}
                 {hovered && (
                   <div
-                    className="pointer-events-none absolute top-2 z-20 rounded-xl border border-[var(--border)] bg-slate-950/95 px-3 py-2 font-mono text-[11px] shadow-xl min-w-[130px]"
+                    className="pointer-events-none absolute top-2 z-20 rounded-xl border border-[var(--border)] bg-[var(--panel)] px-3 py-2 font-mono text-[11px] shadow-xl min-w-[130px]"
                     style={{
                       left:
                         hovered.x / svgW > 0.68
@@ -634,14 +634,14 @@ export default function MonkeytypeResultView({
               </div>
             ) : (
               /* Legacy Game Fallback Visual */
-              <div className="rounded-xl border border-dashed border-[var(--border)] bg-slate-950/35 p-5 space-y-4">
+              <div className="rounded-xl border border-dashed border-[var(--border)] bg-[var(--secondary)] p-5 space-y-4">
                 <div className="space-y-3">
                   <div>
                     <div className="flex justify-between font-mono text-[11px] mb-1">
                       <span className="text-slate-400">Speed vs Personal Best ({personalBestWpm || game.wpm} WPM)</span>
                       <span className="text-[var(--hot)] font-bold">{pbRatio}%</span>
                     </div>
-                    <div className="h-2.5 w-full rounded-full bg-slate-800/70 overflow-hidden">
+                    <div className="h-2.5 w-full rounded-full bg-[var(--secondary)] overflow-hidden">
                       <div
                         className="h-full rounded-full transition-all duration-500"
                         style={{ width: `${pbRatio}%`, backgroundColor: 'var(--hot)' }}
@@ -654,7 +654,7 @@ export default function MonkeytypeResultView({
                       <span className="text-slate-400">Accuracy</span>
                       <span className="text-emerald-400 font-bold">{game.accuracy}%</span>
                     </div>
-                    <div className="h-2.5 w-full rounded-full bg-slate-800/70 overflow-hidden">
+                    <div className="h-2.5 w-full rounded-full bg-[var(--secondary)] overflow-hidden">
                       <div
                         className="h-full rounded-full bg-emerald-400 transition-all duration-500"
                         style={{ width: `${Math.min(100, Math.max(0, game.accuracy))}%` }}
@@ -672,7 +672,7 @@ export default function MonkeytypeResultView({
                           <span className="text-amber-400">{cia.a}</span>
                         </span>
                       </div>
-                      <div className="h-2.5 w-full rounded-full bg-slate-800/70 overflow-hidden flex">
+                      <div className="h-2.5 w-full rounded-full bg-[var(--secondary)] overflow-hidden flex">
                         <div className="h-full bg-emerald-400" style={{ width: `${(cia.c / ciaTotal) * 100}%` }} />
                         <div className="h-full bg-amber-400" style={{ width: `${(cia.a / ciaTotal) * 100}%` }} />
                         <div className="h-full bg-rose-500" style={{ width: `${(cia.i / ciaTotal) * 100}%` }} />
@@ -788,7 +788,7 @@ export default function MonkeytypeResultView({
                 <span>Keystroke Distribution</span>
                 <span className="tabular-nums">{ciaTotal} total</span>
               </div>
-              <div className="h-3 w-full rounded-full bg-slate-950/60 overflow-hidden flex">
+              <div className="h-3 w-full rounded-full bg-[var(--secondary)] overflow-hidden flex">
                 <div
                   className="h-full bg-emerald-400 transition-all"
                   style={{ width: `${(cia.c / ciaTotal) * 100}%` }}
@@ -861,8 +861,8 @@ export default function MonkeytypeResultView({
                   key={idx}
                   className={`px-2.5 py-1 rounded-lg font-mono text-xs border break-words max-w-full ${
                     item.correct
-                      ? 'bg-slate-950/40 border-[var(--border)] text-slate-200'
-                      : 'bg-rose-500/15 border-rose-500/40 text-rose-300'
+                      ? 'bg-[var(--secondary)] border-[var(--border)] text-slate-200'
+                      : 'bg-[color-mix(in_srgb,#f43f5e_18%,var(--panel)_82%)] border-rose-500 text-rose-300'
                   }`}
                 >
                   {item.word}

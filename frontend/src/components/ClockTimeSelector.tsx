@@ -153,7 +153,7 @@ export default function ClockTimeSelector({
           position: absolute;
           inset: 14px;
           border-radius: 50%;
-          border: 1px dashed color-mix(in srgb, var(--theme-sub) 35%, transparent);
+          border: 1px dashed var(--border);
           pointer-events: none;
         }
 
@@ -270,7 +270,7 @@ export default function ClockTimeSelector({
             }}
             onTouchEnd={stopSpin}
             aria-label={mode === 'words' ? 'Decrease words' : 'Decrease seconds'}
-            className="w-11 h-12 flex items-center justify-center text-slate-300 hover:text-[var(--hot)] hover:bg-[var(--hot)]/10 transition-colors cursor-pointer select-none font-mono text-lg font-bold shrink-0 border-r border-[var(--border)]"
+            className="w-11 h-12 flex items-center justify-center text-slate-300 hover:text-[var(--hot)] hover:bg-[color-mix(in_srgb,var(--hot)_16%,var(--panel)_84%)] transition-colors cursor-pointer select-none font-mono text-lg font-bold shrink-0 border-r border-[var(--border)]"
           >
             −
           </button>
@@ -317,7 +317,7 @@ export default function ClockTimeSelector({
             }}
             onTouchEnd={stopSpin}
             aria-label={mode === 'words' ? 'Increase words' : 'Increase seconds'}
-            className="w-11 h-12 flex items-center justify-center text-slate-300 hover:text-[var(--hot)] hover:bg-[var(--hot)]/10 transition-colors cursor-pointer select-none font-mono text-lg font-bold shrink-0 border-l border-[var(--border)]"
+            className="w-11 h-12 flex items-center justify-center text-slate-300 hover:text-[var(--hot)] hover:bg-[color-mix(in_srgb,var(--hot)_16%,var(--panel)_84%)] transition-colors cursor-pointer select-none font-mono text-lg font-bold shrink-0 border-l border-[var(--border)]"
           >
             +
           </button>

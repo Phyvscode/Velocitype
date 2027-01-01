@@ -82,7 +82,7 @@ export default function MultiplayerGame({ lobbyCode, config, onLeave }: Props) {
             const p = players.find(p => p.id === r.userId);
             const cia = p?.cia || r.cia;
             return (
-            <div key={r.userId} className={`flex items-center justify-between p-4 border ${r.isWinner ? 'bg-amber-400/20 border-amber-400/50' : 'bg-slate-800 border-slate-700'}`}>
+            <div key={r.userId} className={`flex items-center justify-between p-4 border ${r.isWinner ? 'bg-amber-950 border-amber-400' : 'bg-slate-800 border-slate-700'}`}>
               <div className="flex items-center gap-4">
                 <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold ${r.isWinner ? 'bg-amber-400 text-slate-900' : 'bg-slate-700 text-slate-300'}`}>
                   {i + 1}
@@ -119,7 +119,7 @@ export default function MultiplayerGame({ lobbyCode, config, onLeave }: Props) {
 
   return (
     <div className="h-[100dvh] w-full max-w-7xl mx-auto flex flex-col lg:flex-row gap-4 p-4 lg:p-8 overflow-hidden bg-transparent">
-      <div className="flex-1 border border-slate-700/50 rounded-lg overflow-hidden relative min-h-0">
+      <div className="flex-1 border border-slate-700 rounded-lg overflow-hidden relative min-h-0">
         <GameScreen 
           config={config} 
           onFinish={(typedWords: TypedWord[], elapsed?: number, cia?: {c: number, i: number, a: number}, telemetry?: GameTelemetry) => {
@@ -155,7 +155,7 @@ export default function MultiplayerGame({ lobbyCode, config, onLeave }: Props) {
         />
       </div>
 
-      <div className="w-full lg:w-80 shrink-0 bg-slate-800/40 border border-slate-700/50 p-6 flex flex-col gap-4 rounded-lg">
+      <div className="w-full lg:w-80 shrink-0 bg-slate-800 border border-slate-700 p-6 flex flex-col gap-4 rounded-lg">
         <h3 className="font-bold text-slate-200">Live Opponents</h3>
         <div className="space-y-4">
           {players.map(p => (

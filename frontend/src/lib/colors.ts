@@ -39,16 +39,14 @@ export const applyFullTheme = (theme: Theme | null, persist: boolean = true) => 
     const isLight = Boolean(theme.isLight);
     const panelBg = isLight
       ? `color-mix(in srgb, ${theme.surfaceColor} 94%, ${theme.bgColor} 6%)`
-      : `color-mix(in srgb, ${theme.surfaceColor} 88%, transparent)`;
-    const modalSurfaceBg = isLight
-      ? `color-mix(in srgb, ${theme.surfaceColor} 96%, transparent)`
-      : `color-mix(in srgb, ${theme.surfaceColor} 94%, transparent)`;
+      : `color-mix(in srgb, ${theme.surfaceColor} 90%, ${theme.bgColor} 10%)`;
+    const modalSurfaceBg = theme.surfaceColor;
     const panelAltBg = isLight
       ? theme.surfaceAltColor
-      : `color-mix(in srgb, ${theme.surfaceAltColor} 86%, ${theme.textColor} 4%)`;
+      : `color-mix(in srgb, ${theme.surfaceAltColor} 92%, ${theme.textColor} 8%)`;
     const hoverBg = isLight
-      ? `color-mix(in srgb, ${theme.surfaceAltColor} 80%, ${theme.mainColor} 10%)`
-      : `color-mix(in srgb, ${theme.surfaceColor} 82%, ${theme.textColor} 14%)`;
+      ? `color-mix(in srgb, ${theme.surfaceAltColor} 88%, ${theme.mainColor} 12%)`
+      : `color-mix(in srgb, ${theme.surfaceColor} 84%, ${theme.textColor} 16%)`;
     const keyCapMix = isLight ? '#1e293b' : '#000000';
     const keySideMix = isLight ? '#0f172a' : '#000000';
     const lightExtras = isLight
@@ -126,18 +124,27 @@ export const applyFullTheme = (theme: Theme | null, persist: boolean = true) => 
       .border-slate-800${SCOPE},
       .border-slate-700${SCOPE},
       .border-slate-800\\/80${SCOPE},
+      .border-slate-800\\/60${SCOPE},
       .border-slate-700\\/50${SCOPE},
-      .border-white\\/10${SCOPE} {
+      .border-slate-700\\/60${SCOPE},
+      .border-white\\/10${SCOPE},
+      .border-white\\/15${SCOPE},
+      .border-white\\/20${SCOPE} {
         border-color: ${theme.borderColor} !important;
       }
 
       [class*="bg-slate-900"]${SCOPE},
       [class*="bg-slate-950"]${SCOPE},
+      .bg-\\[\\#15171e\\]${SCOPE},
       .bg-\\[\\#15171e\\]\\/50${SCOPE} {
         background-color: ${panelBg} !important;
       }
 
-      [class*="bg-slate-800"]${SCOPE} {
+      [class*="bg-slate-800"]${SCOPE},
+      .bg-white\\/5${SCOPE},
+      .bg-white\\/10${SCOPE},
+      .bg-white\\/15${SCOPE},
+      .bg-white\\/20${SCOPE} {
         background-color: ${panelAltBg} !important;
       }
 
@@ -159,7 +166,7 @@ export const applyFullTheme = (theme: Theme | null, persist: boolean = true) => 
         background-color: ${theme.secondaryColor};
       }
       .custom-scrollbar::-webkit-scrollbar-thumb {
-        background-color: color-mix(in srgb, ${theme.mainColor} 48%, transparent);
+        background-color: color-mix(in srgb, ${theme.mainColor} 55%, ${theme.subColor} 45%);
       }
 
       ${lightExtras}

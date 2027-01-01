@@ -146,7 +146,7 @@ export default function ConfigureModal() {
             <div className="absolute top-4 right-4 z-10">
               <button 
                 onClick={() => setShowSidebar(true)} 
-                className="text-xs font-mono text-[var(--hot)] hover:text-[var(--hot)]/80 uppercase tracking-widest flex items-center gap-2 border border-[var(--hot)] px-4 py-2 bg-[var(--hot)]/10 transition-colors"
+                className="text-xs font-mono text-[var(--hot)] hover:text-[var(--foreground)] uppercase tracking-widest flex items-center gap-2 border border-[var(--hot)] px-4 py-2 bg-[color-mix(in_srgb,var(--hot)_16%,var(--panel)_84%)] transition-colors"
               >
                 Layout Configurations
               </button>
@@ -197,7 +197,7 @@ export default function ConfigureModal() {
               onPointerUp={handlePointerUpBox}
               onPointerCancel={handlePointerUpBox}
               className={`relative w-full transition-colors duration-150 select-none font-mono tracking-wide px-8 py-8 md:px-12 md:py-10 ${config.textAlign === 'center' ? 'text-center' : config.textAlign === 'right' ? 'text-right' : 'text-left'} ${
-                config.showBox ? 'bg-[#15171e]/50 border border-slate-800/80 rounded-2xl shadow-xl' : 'border border-transparent'
+                config.showBox ? 'bg-[#15171e] border border-slate-800 rounded-2xl shadow-xl' : 'border border-transparent'
               } ${isDraggingBox ? 'cursor-grabbing' : 'cursor-grab'}`}
               style={{ 
                 fontSize: `${config.fontSize}px`,
@@ -229,7 +229,7 @@ export default function ConfigureModal() {
                     if (i < typedText.length) {
                       color = 'text-[var(--hot)]';
                     } else if (i === typedText.length) {
-                      color = 'text-slate-100 bg-slate-800/50';
+                      color = 'text-slate-100 bg-[var(--secondary)]';
                     }
                     return <span key={i} className={color}>{char}</span>;
                   })}
@@ -258,7 +258,7 @@ export default function ConfigureModal() {
             )}
             <div className="flex flex-col items-center gap-2 flex-none translate-y-[40px] ml-auto translate-x-24 pointer-events-none">
                {/* Dummy Hourglass placeholder to maintain flex spacing perfectly identical to GameScreen */}
-               <div className="w-[345px] h-[480px] opacity-20 border-2 border-dashed border-slate-500 rounded-[120px] flex items-center justify-center text-xs">Timer</div>
+               <div className="w-[345px] h-[480px] border-2 border-dashed border-slate-700 text-slate-500 rounded-[120px] flex items-center justify-center text-xs">Timer</div>
             </div>
           </footer>
         </div>

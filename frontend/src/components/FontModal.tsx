@@ -188,7 +188,7 @@ export default function FontModal({ isOpen, onClose }: Props) {
         </div>
 
         {/* Source Selector Tabs */}
-        <div className="flex bg-white/5 p-1 mb-6 border border-white/10 shrink-0">
+        <div className="flex bg-[var(--secondary)] p-1 mb-6 border border-[var(--border)] shrink-0">
           <button
             onClick={() => setActiveSource('google')}
             className={`flex-1 py-2 text-sm font-semibold flex items-center justify-center gap-2 transition-all ${
@@ -222,12 +222,12 @@ export default function FontModal({ isOpen, onClose }: Props) {
                   value={customInput}
                   onChange={(e) => setCustomInput(e.target.value)}
                   placeholder="Type ANY Google Font name (e.g. Montserrat, Oswald, Pacifico)..."
-                  className="w-full pl-10 pr-4 py-2.5 bg-white/5 border border-white/10 focus:border-[var(--hot)] focus:outline-none text-slate-100 text-sm"
+                  className="w-full pl-10 pr-4 py-2.5 bg-[var(--secondary)] border border-[var(--border)] focus:border-[var(--hot)] focus:outline-none text-slate-100 text-sm"
                 />
               </div>
               <button
                 type="submit"
-                className="px-5 py-2.5 bg-[var(--hot)] hover:bg-[var(--hot)]/80 text-slate-950 font-bold text-sm transition-colors flex items-center gap-1.5 shrink-0"
+                className="px-5 py-2.5 bg-[var(--hot)] hover:brightness-110 text-slate-950 font-bold text-sm transition-colors flex items-center gap-1.5 shrink-0"
               >
                  Apply Font
               </button>
@@ -241,8 +241,8 @@ export default function FontModal({ isOpen, onClose }: Props) {
                   onClick={() => setActiveCategory(cat)}
                   className={`px-3.5 py-1.5 text-xs font-semibold transition-colors shrink-0 ${
                     activeCategory === cat
-                      ? 'bg-[var(--hot)]/20 text-[var(--hot)] border border-[var(--hot)]/40'
-                      : 'bg-white/5 text-slate-400 border border-white/10 hover:bg-white/10'
+                      ? 'bg-[color-mix(in_srgb,var(--hot)_20%,var(--panel)_80%)] text-[var(--hot)] border border-[var(--hot)]'
+                      : 'bg-[var(--secondary)] text-slate-400 border border-[var(--border)] hover:bg-[var(--accent)]'
                   }`}
                 >
                   {cat}
@@ -261,13 +261,13 @@ export default function FontModal({ isOpen, onClose }: Props) {
                     onClick={() => handleSelectGoogleFont(f.name)}
                     className={`p-4 text-left border transition-all flex flex-col justify-between ${
                       selected
-                        ? 'border-[var(--hot)] bg-[var(--hot)]/10 shadow-lg shadow-[var(--hot)]/20'
-                        : 'border-white/10 bg-white/5 hover:border-white/10'
+                        ? 'border-[var(--hot)] bg-[color-mix(in_srgb,var(--hot)_16%,var(--panel)_84%)] shadow-lg shadow-[var(--hot)]/20'
+                        : 'border-[var(--border)] bg-[var(--panel)] hover:border-[var(--hot)]'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-sm font-semibold text-slate-200">{f.name}</span>
-                      <span className="text-[10px] uppercase tracking-wider text-slate-500 bg-white/10 px-2 py-0.5 ">
+                      <span className="text-[10px] uppercase tracking-wider text-slate-400 bg-[var(--secondary)] px-2 py-0.5 ">
                         {f.category}
                       </span>
                     </div>
@@ -299,8 +299,8 @@ export default function FontModal({ isOpen, onClose }: Props) {
               onClick={() => fileInputRef.current?.click()}
               className={`border-2 border-dashed p-8 text-center cursor-pointer transition-all ${
                 dragOver
-                  ? 'border-[var(--hot)] bg-[var(--hot)]/10'
-                  : 'border-white/10 bg-white/5 hover:border-white/20'
+                  ? 'border-[var(--hot)] bg-[color-mix(in_srgb,var(--hot)_16%,var(--panel)_84%)]'
+                  : 'border-[var(--border)] bg-[var(--panel)] hover:border-[var(--hot)]'
               }`}
             >
               <input
@@ -310,29 +310,29 @@ export default function FontModal({ isOpen, onClose }: Props) {
                 onChange={handleFileChange}
                 className="hidden"
               />
-              <div className="w-12 h-12 bg-[var(--hot)]/10 text-[var(--hot)] border border-[var(--hot)]/30 flex items-center justify-center mx-auto mb-3">
+              <div className="w-12 h-12 bg-[color-mix(in_srgb,var(--hot)_16%,var(--panel)_84%)] text-[var(--hot)] border border-[var(--hot)] flex items-center justify-center mx-auto mb-3">
                 
               </div>
               <h3 className="text-lg font-bold text-slate-100 mb-1">
                 Upload your font file
               </h3>
               <p className="text-sm text-slate-400 mb-3">
-                Drag and drop your <code className="text-[var(--hot)] bg-white/10 px-1.5 py-0.5 text-xs">.ttf</code>, <code className="text-[var(--hot)] bg-white/10 px-1.5 py-0.5 text-xs">.otf</code>, <code className="text-[var(--hot)] bg-white/10 px-1.5 py-0.5 text-xs">.woff</code>, or <code className="text-[var(--hot)] bg-white/10 px-1.5 py-0.5 text-xs">.woff2</code> file here
+                Drag and drop your <code className="text-[var(--hot)] bg-[var(--secondary)] px-1.5 py-0.5 text-xs">.ttf</code>, <code className="text-[var(--hot)] bg-[var(--secondary)] px-1.5 py-0.5 text-xs">.otf</code>, <code className="text-[var(--hot)] bg-[var(--secondary)] px-1.5 py-0.5 text-xs">.woff</code>, or <code className="text-[var(--hot)] bg-[var(--secondary)] px-1.5 py-0.5 text-xs">.woff2</code> file here
               </p>
-              <span className="inline-block px-4 py-2 bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-semibold border border-white/10 transition-colors">
+              <span className="inline-block px-4 py-2 bg-[var(--secondary)] hover:bg-[var(--accent)] text-slate-200 text-xs font-semibold border border-[var(--border)] transition-colors">
                 Browse File
               </span>
             </div>
 
             {uploadError && (
-              <div className="p-3 bg-rose-500/10 border border-rose-500/30 text-red-500 text-sm flex items-center gap-2">
+              <div className="p-3 bg-[color-mix(in_srgb,#f43f5e_15%,var(--panel)_85%)] border border-rose-500 text-red-500 text-sm flex items-center gap-2">
                 
                 {uploadError}
               </div>
             )}
 
             {uploadSuccess && (
-              <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm flex items-center gap-2">
+              <div className="p-3 bg-[color-mix(in_srgb,#10b981_15%,var(--panel)_85%)] border border-emerald-500 text-emerald-400 text-sm flex items-center gap-2">
                 
                 {uploadSuccess}
               </div>
@@ -340,7 +340,7 @@ export default function FontModal({ isOpen, onClose }: Props) {
 
             {/* Currently Active Uploaded Font Info */}
             {uploadedInfo && (
-              <div className="p-5 bg-white/5 border border-white/10 ">
+              <div className="p-5 bg-[var(--secondary)] border border-[var(--border)]">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2.5">
                     
@@ -350,7 +350,7 @@ export default function FontModal({ isOpen, onClose }: Props) {
                     </div>
                   </div>
                   {activeSource === 'upload' && (
-                    <span className="flex items-center gap-1 text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 font-medium">
+                    <span className="flex items-center gap-1 text-xs text-emerald-400 bg-[color-mix(in_srgb,#10b981_15%,var(--panel)_85%)] border border-emerald-500 px-2.5 py-1 font-medium">
                        Currently Applied
                     </span>
                   )}
@@ -361,7 +361,7 @@ export default function FontModal({ isOpen, onClose }: Props) {
                   ref={(el) => {
                     if (el) el.style.setProperty('font-family', "'VelocitypeUploadedPreview', sans-serif", 'important');
                   }}
-                  className="p-4 bg-black/20 border border-white/10 text-slate-100 text-2xl font-medium tracking-wide"
+                  className="p-4 bg-[var(--panel)] border border-[var(--border)] text-slate-100 text-2xl font-medium tracking-wide"
                 >
                   The quick brown fox jumps over the lazy dog 1234567890
                 </div>
@@ -372,7 +372,7 @@ export default function FontModal({ isOpen, onClose }: Props) {
                       applyUploadedFontFile(uploadedInfo.fileName, uploadedInfo.dataUrl);
                       setActiveSource('upload');
                     }}
-                    className="mt-3 w-full py-2 bg-[var(--hot)] hover:bg-[var(--hot)]/80 text-slate-950 font-bold text-sm transition-colors"
+                    className="mt-3 w-full py-2 bg-[var(--hot)] hover:brightness-110 text-slate-950 font-bold text-sm transition-colors"
                   >
                     Use This Uploaded Font
                   </button>

@@ -205,7 +205,7 @@ export default function ResultsScreen({ typed, duration, rows, cia, mode, rawWpm
 
         <div className="flex-1 min-h-0 grid lg:grid-cols-2 gap-4 lg:gap-6 pb-4">
           {/* Word list */}
-          <div className="bg-slate-800/40 p-4 sm:p-5 border border-slate-700/50 flex flex-col min-h-0">
+          <div className="bg-[var(--panel)] p-4 sm:p-5 border border-[var(--border)] flex flex-col min-h-0">
             <h2 className="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-3 flex-none flex items-center gap-2">
                All words ({typed.length})
             </h2>
@@ -222,8 +222,8 @@ export default function ResultsScreen({ typed, duration, rows, cia, mode, rawWpm
                       isSel
                         ? 'bg-[var(--hot)] text-slate-900'
                         : !t.correct 
-                          ? 'bg-red-500/10 hover:bg-red-500/20 border border-red-500/30'
-                          : 'bg-slate-900/50 hover:bg-slate-700/60 text-slate-200'
+                          ? 'bg-[color-mix(in_srgb,#ef4444_16%,var(--panel)_84%)] hover:bg-[color-mix(in_srgb,#ef4444_24%,var(--panel)_76%)] border border-rose-500'
+                          : 'bg-[var(--secondary)] hover:bg-[var(--accent)] text-slate-200'
                     }`}
                   >
                     {w}
@@ -234,7 +234,7 @@ export default function ResultsScreen({ typed, duration, rows, cia, mode, rawWpm
           </div>
 
           {/* Meaning panel */}
-          <div className="bg-slate-800/40 p-4 sm:p-6 border border-slate-700/50 flex flex-col min-h-0">
+          <div className="bg-[var(--panel)] p-4 sm:p-6 border border-[var(--border)] flex flex-col min-h-0">
             {selected ? (
               <div className="flex flex-col h-full min-h-0">
                 <div className="flex items-center justify-between mb-4">
@@ -244,7 +244,7 @@ export default function ResultsScreen({ typed, duration, rows, cia, mode, rawWpm
                     disabled={selectedState?.saved || selectedState?.saving}
                     className={`flex items-center gap-2 px-4 py-2 text-sm font-medium transition-colors ${
                       selectedState?.saved
-                        ? 'bg-emerald-500/20 text-emerald-400 cursor-default'
+                        ? 'bg-[color-mix(in_srgb,#10b981_18%,var(--panel)_82%)] text-emerald-400 cursor-default'
                         : selectedState?.saving
                         ? 'bg-slate-700 text-slate-400 cursor-wait'
                         : 'bg-slate-700 hover:bg-slate-600 text-slate-200'
@@ -267,7 +267,7 @@ export default function ResultsScreen({ typed, duration, rows, cia, mode, rawWpm
                 ) : selectedState?.meanings && selectedState.meanings.length > 0 ? (
                   <div className="flex-1 overflow-y-auto pr-2 space-y-3 custom-scrollbar">
                     {selectedState.meanings.map((m, i) => (
-                      <div key={i} className="border-l-2 border-[var(--hot)]/40 pl-3">
+                      <div key={i} className="border-l-2 border-[var(--hot)] pl-3">
                         <span className="text-xs uppercase tracking-wide text-[var(--hot)] font-semibold">{m.partOfSpeech}</span>
                         <p className="text-slate-200">{m.definition}</p>
                         {m.example && (
@@ -292,7 +292,7 @@ export default function ResultsScreen({ typed, duration, rows, cia, mode, rawWpm
 
 function StatCard({ label, value, highlight }: { label: string; value: React.ReactNode; highlight?: boolean }) {
   return (
-    <div className="bg-slate-800/40 p-2 sm:p-4 border border-slate-700/50 text-center flex flex-col justify-center">
+    <div className="bg-[var(--panel)] p-2 sm:p-4 border border-[var(--border)] text-center flex flex-col justify-center">
       <div className={`text-2xl sm:text-3xl font-bold ${highlight ? 'text-[var(--hot)]' : 'text-slate-100'}`}>{value}</div>
       <div className="text-[10px] sm:text-xs text-slate-400 uppercase tracking-wide mt-1">{label}</div>
     </div>

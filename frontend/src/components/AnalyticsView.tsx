@@ -211,12 +211,12 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
           <span className="font-mono text-xs uppercase tracking-[0.2em] font-bold text-slate-200">
             Statistics &amp; Game Archive
           </span>
-          <span className="px-2 py-0.5 chess-keycap font-mono text-[10px] uppercase tracking-widest bg-slate-950/50 text-[var(--hot)]">
+          <span className="px-2 py-0.5 chess-keycap font-mono text-[10px] uppercase tracking-widest bg-[var(--secondary)] text-[var(--hot)]">
             Sign In
           </span>
         </div>
         <div className="p-8 sm:p-10 text-center space-y-5">
-        <div className="w-14 h-14 mx-auto rounded-lg border border-[var(--hot)]/40 bg-[var(--hot)]/10 flex items-center justify-center text-[var(--hot)]">
+        <div className="w-14 h-14 mx-auto rounded-lg border border-[var(--hot)] bg-[color-mix(in_srgb,var(--hot)_16%,var(--panel)_84%)] flex items-center justify-center text-[var(--hot)]">
           <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7" />
           </svg>
@@ -313,7 +313,7 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
     <div className="space-y-6">
       {/* Guest local-history banner */}
       {!user && (
-        <div className="rounded-xl border border-[var(--hot)]/35 bg-[var(--hot)]/10 px-4 py-3 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+        <div className="rounded-xl border border-[var(--hot)] bg-[color-mix(in_srgb,var(--hot)_14%,var(--panel)_86%)] px-4 py-3 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
           <span className="text-slate-200">
             Showing {history.length} local guest game{history.length === 1 ? '' : 's'}. Sign in to sync your history across devices.
           </span>
@@ -370,7 +370,7 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
               Click any point on the chart or any game below to view its Monkeytype graph.
             </p>
           </div>
-          <span className="px-3 py-1 chess-keycap font-mono text-[10px] uppercase tracking-widest bg-slate-950/50 text-[var(--hot)]">
+          <span className="px-3 py-1 chess-keycap font-mono text-[10px] uppercase tracking-widest bg-[var(--secondary)] text-[var(--hot)]">
             Last {trendGames.length} {modeFilter === 'all' ? 'Games' : MODE_LABELS[modeFilter] || modeFilter}
           </span>
         </div>
@@ -475,7 +475,7 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
             <h3 className="font-display text-xl uppercase tracking-widest text-slate-100">
               All Games Played
             </h3>
-            <span className="px-2 py-0.5 chess-keycap font-mono text-[10px] bg-slate-950/50 text-slate-300 tabular-nums">
+            <span className="px-2 py-0.5 chess-keycap font-mono text-[10px] bg-[var(--secondary)] text-slate-300 tabular-nums">
               {filteredAndSorted.length}
             </span>
           </div>
@@ -519,7 +519,7 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
 
         {/* Archive Column Header Strip */}
         {!loading && pageItems.length > 0 && (
-          <div className="hidden sm:flex items-center justify-between px-5 py-2 border-b border-[var(--border)] bg-slate-950/35 font-mono text-[9px] uppercase tracking-[0.2em] text-slate-400">
+          <div className="hidden sm:flex items-center justify-between px-5 py-2 border-b border-[var(--border)] bg-[var(--secondary)] font-mono text-[9px] uppercase tracking-[0.2em] text-slate-400">
             <div className="flex-1">Mode / Date</div>
             <div className="w-24 text-center px-2">Graph</div>
             <div className="flex items-center gap-4 shrink-0">
@@ -565,11 +565,11 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
                       setSelectedGameId(item._id);
                     }
                   }}
-                  className="chess-row-alt group flex flex-wrap md:flex-nowrap items-center justify-between gap-3 px-5 py-3 hover:bg-[var(--hot)]/10 transition-colors cursor-pointer font-mono text-xs"
+                  className="chess-row-alt group flex flex-wrap md:flex-nowrap items-center justify-between gap-3 px-5 py-3 hover:bg-[color-mix(in_srgb,var(--hot)_14%,var(--panel)_86%)] transition-colors cursor-pointer font-mono text-xs"
                 >
                   {/* Left: mode badge + date + duration */}
                   <div className="flex items-center gap-3 min-w-0 flex-1">
-                    <span className="px-2 py-0.5 chess-keycap bg-[var(--hot)]/15 text-[var(--hot)] text-[10px] uppercase tracking-wider shrink-0 font-bold">
+                    <span className="px-2 py-0.5 chess-keycap bg-[color-mix(in_srgb,var(--hot)_18%,var(--panel)_82%)] text-[var(--hot)] text-[10px] uppercase tracking-wider shrink-0 font-bold">
                       {MODE_LABELS[modeKey] || modeKey}
                     </span>
                     <div className="min-w-0">
@@ -628,7 +628,7 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
                         e.stopPropagation();
                         handleDeleteGame(item._id);
                       }}
-                      className="p-1.5 rounded-md text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                      className="p-1.5 rounded-md text-slate-500 hover:text-rose-400 hover:bg-[color-mix(in_srgb,#f43f5e_16%,var(--panel)_84%)] transition-colors cursor-pointer"
                       title="Delete game"
                     >
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
@@ -644,7 +644,7 @@ export default function AnalyticsView({ onOpenAuth, highestLocalWpm }: Props) {
 
         {/* Pagination Controls */}
         {totalPages > 1 && (
-          <div className="flex items-center justify-between px-5 py-3 border-t border-[var(--border)] bg-slate-950/30 font-mono text-xs">
+          <div className="flex items-center justify-between px-5 py-3 border-t border-[var(--border)] bg-[var(--secondary)] font-mono text-xs">
             <span className="text-slate-400">
               Showing {(currentPage - 1) * PAGE_SIZE + 1}–
               {Math.min(currentPage * PAGE_SIZE, filteredAndSorted.length)} of {filteredAndSorted.length} games

@@ -164,7 +164,7 @@ export default function AuthModal({ isOpen, initialMode = 'signup', onClose }: P
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="w-full max-w-md bg-background border border-white/10 p-6 sm:p-8 shadow-2xl relative">
+      <div className="w-full max-w-md bg-[var(--panel)] border border-[var(--border)] p-6 sm:p-8 shadow-2xl relative">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors p-2 text-xl font-bold exclude-theme"
@@ -189,7 +189,7 @@ export default function AuthModal({ isOpen, initialMode = 'signup', onClose }: P
         </div>
 
         {(mode === 'login' || mode === 'signup') && (
-          <div className="flex bg-white/5 p-1 mb-6 border border-white/10">
+          <div className="flex bg-[var(--secondary)] p-1 mb-6 border border-[var(--border)]">
             <button
               type="button"
               onClick={() => switchMode('signup')}
@@ -212,12 +212,12 @@ export default function AuthModal({ isOpen, initialMode = 'signup', onClose }: P
         )}
 
         {error && (
-          <div className="mb-4 p-3 bg-rose-500/10 border border-rose-500/30 text-red-500 text-sm font-medium text-center">
+          <div className="mb-4 p-3 bg-[color-mix(in_srgb,#f43f5e_15%,var(--panel)_85%)] border border-rose-500 text-red-500 text-sm font-medium text-center">
             {error}
           </div>
         )}
         {successMsg && (
-          <div className="mb-4 p-3 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-medium text-center">
+          <div className="mb-4 p-3 bg-[color-mix(in_srgb,#10b981_15%,var(--panel)_85%)] border border-emerald-500 text-emerald-400 text-sm font-medium text-center">
             {successMsg}
           </div>
         )}
@@ -233,7 +233,7 @@ export default function AuthModal({ isOpen, initialMode = 'signup', onClose }: P
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="speedtyper99"
                 autoComplete="off"
-                className="w-full px-4 py-2.5 bg-white/5 border border-white/10 focus:border-amber-400 focus:outline-none text-slate-100 text-sm"
+                className="w-full px-4 py-2.5 bg-[var(--secondary)] border border-[var(--border)] focus:border-[var(--hot)] focus:outline-none text-slate-100 text-sm"
               />
             </div>
           )}
@@ -243,7 +243,7 @@ export default function AuthModal({ isOpen, initialMode = 'signup', onClose }: P
               <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Profile Picture (Optional)</label>
               <div className="flex items-center gap-3">
                 {avatarBase64 && (
-                  <img src={avatarBase64} alt="Avatar preview" className="w-10 h-10 rounded-full object-cover border border-white/10" />
+                  <img src={avatarBase64} alt="Avatar preview" className="w-10 h-10 rounded-full object-cover border border-[var(--border)]" />
                 )}
                 <input
                   type="file"
@@ -266,7 +266,7 @@ export default function AuthModal({ isOpen, initialMode = 'signup', onClose }: P
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
                 autoComplete="off"
-                className="w-full px-4 py-2.5 bg-white/5 border border-white/10 focus:border-amber-400 focus:outline-none text-slate-100 text-sm disabled:opacity-50"
+                className="w-full px-4 py-2.5 bg-[var(--secondary)] border border-[var(--border)] focus:border-[var(--hot)] focus:outline-none text-slate-100 text-sm disabled:opacity-50"
               />
             </div>
           )}
@@ -292,7 +292,7 @@ export default function AuthModal({ isOpen, initialMode = 'signup', onClose }: P
                 <button
                   type="button"
                   onClick={generateCaptcha}
-                  className="bg-slate-500 hover:bg-white/20 border border-l-0 border-slate-500 text-white px-4 flex items-center justify-center transition-colors rounded-br-sm"
+                  className="bg-slate-500 hover:bg-slate-600 border border-l-0 border-slate-500 text-white px-4 flex items-center justify-center transition-colors rounded-br-sm"
                   title="Refresh CAPTCHA"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 21v-5h5"/></svg>
@@ -311,7 +311,7 @@ export default function AuthModal({ isOpen, initialMode = 'signup', onClose }: P
                 value={otp}
                 onChange={(e) => setOtp(e.target.value)}
                 placeholder="000000"
-                className="w-full px-4 py-2.5 bg-white/5 border border-white/10 focus:border-amber-400 focus:outline-none text-slate-100 text-sm tracking-widest text-center text-lg"
+                className="w-full px-4 py-2.5 bg-[var(--secondary)] border border-[var(--border)] focus:border-[var(--hot)] focus:outline-none text-slate-100 text-sm tracking-widest text-center text-lg"
               />
             </div>
           )}
@@ -330,7 +330,7 @@ export default function AuthModal({ isOpen, initialMode = 'signup', onClose }: P
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   autoComplete="new-password"
-                  className="w-full pr-16 px-4 py-2.5 bg-white/5 border border-white/10 focus:border-amber-400 focus:outline-none text-slate-100 text-sm"
+                  className="w-full pr-16 px-4 py-2.5 bg-[var(--secondary)] border border-[var(--border)] focus:border-[var(--hot)] focus:outline-none text-slate-100 text-sm"
                 />
                 <button
                   type="button"
@@ -355,7 +355,7 @@ export default function AuthModal({ isOpen, initialMode = 'signup', onClose }: P
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="••••••••"
                   autoComplete="new-password"
-                  className="w-full pr-16 px-4 py-2.5 bg-white/5 border border-white/10 focus:border-amber-400 focus:outline-none text-slate-100 text-sm"
+                  className="w-full pr-16 px-4 py-2.5 bg-[var(--secondary)] border border-[var(--border)] focus:border-[var(--hot)] focus:outline-none text-slate-100 text-sm"
                 />
               </div>
             </div>
@@ -377,9 +377,9 @@ export default function AuthModal({ isOpen, initialMode = 'signup', onClose }: P
         {(mode === 'signup' || mode === 'login') && isGoogleConfigured && (
           <div className="mt-6 flex flex-col items-center">
             <div className="flex w-full items-center mb-6">
-              <div className="flex-1 h-px bg-slate-700/60"></div>
+              <div className="flex-1 h-px bg-[var(--border)]"></div>
               <span className="px-3 text-xs uppercase tracking-widest font-semibold text-slate-500">or</span>
-              <div className="flex-1 h-px bg-slate-700/60"></div>
+              <div className="flex-1 h-px bg-[var(--border)]"></div>
             </div>
             <div className="w-full flex justify-center">
               <GoogleLogin

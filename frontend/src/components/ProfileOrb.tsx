@@ -156,7 +156,7 @@ export function ProfileOrb({ onOpenAuth, onOpenStatistics, onOpenSettings }: Pro
       {open && (
         <div
           role="menu"
-          className="animate-rise relative z-50 w-48 mt-3 rounded-[5px] border border-slate-800 bg-slate-900/95 p-1 backdrop-blur-md shadow-2xl"
+          className="animate-rise relative z-50 w-48 mt-3 rounded-[5px] border border-[var(--border)] bg-[var(--panel)] p-1 shadow-2xl"
         >
           <div className="px-3 py-2">
             <p className="font-display text-xs tracking-[0.06em] text-white">{name}</p>
@@ -164,7 +164,7 @@ export function ProfileOrb({ onOpenAuth, onOpenStatistics, onOpenSettings }: Pro
               {signedIn ? "signed in" : "guest"}
             </p>
           </div>
-          <div className="my-1 h-px bg-slate-800/70" />
+          <div className="my-1 h-px bg-[var(--border)]" />
           {["Profile", "Statistics", "Settings"].map((item) => (
             <button
               key={item}
@@ -191,7 +191,7 @@ export function ProfileOrb({ onOpenAuth, onOpenStatistics, onOpenSettings }: Pro
               <span className="text-[var(--hot)]">{currentLang.label}</span>
             </button>
             {langOpen && (
-              <div className="absolute right-full top-0 mr-1 w-36 max-h-[300px] overflow-y-auto rounded-[5px] border border-slate-800 bg-slate-900/95 p-1 backdrop-blur-md shadow-2xl custom-scrollbar">
+              <div className="absolute right-full top-0 mr-1 w-36 max-h-[300px] overflow-y-auto rounded-[5px] border border-[var(--border)] bg-[var(--panel)] p-1 shadow-2xl custom-scrollbar">
                 {LANGUAGES.map((l) => (
                   <button
                     key={l.id}
@@ -227,12 +227,12 @@ export function ProfileOrb({ onOpenAuth, onOpenStatistics, onOpenSettings }: Pro
               {isFullscreen ? 'ON' : 'OFF'}
             </span>
           </button>
-          <div className="my-1 h-px bg-slate-800/70" />
+          <div className="my-1 h-px bg-[var(--border)]" />
           <button
             role="menuitem"
             type="button"
             onClick={() => document.getElementById('avatar-upload')?.click()}
-            className="block w-full rounded-[3px] px-3 py-1.5 text-left text-[10px] uppercase tracking-[0.18em] text-emerald-400 transition-colors hover:bg-emerald-400/15"
+            className="block w-full rounded-[3px] px-3 py-1.5 text-left text-[10px] uppercase tracking-[0.18em] text-emerald-400 transition-colors hover:bg-[var(--secondary)]"
           >
             Upload Picture
           </button>
@@ -249,7 +249,7 @@ export function ProfileOrb({ onOpenAuth, onOpenStatistics, onOpenSettings }: Pro
               }
               setOpen(false);
             }}
-            className="block w-full rounded-[3px] px-3 py-1.5 text-left text-[10px] uppercase tracking-[0.18em] text-[var(--hot)] transition-colors hover:bg-[var(--hot)]/15"
+            className="block w-full rounded-[3px] px-3 py-1.5 text-left text-[10px] uppercase tracking-[0.18em] text-[var(--hot)] transition-colors hover:bg-[var(--secondary)]"
           >
             {signedIn ? "Log out" : "Sign in"}
           </button>

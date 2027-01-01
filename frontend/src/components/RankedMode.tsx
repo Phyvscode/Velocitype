@@ -22,21 +22,21 @@ export interface RankTierInfo {
 
 export function getRankTier(elo: number): RankTierInfo {
   if (elo >= 1800) {
-    return { name: 'Apex', color: '#ffe08a', bg: 'rgba(245, 196, 81, 0.16)', border: 'rgba(245, 196, 81, 0.55)' };
+    return { name: 'Apex', color: '#ffe08a', bg: '#2b2210', border: '#9c7d31' };
   }
   if (elo >= 1400) {
-    return { name: 'Diamond', color: '#67e8f9', bg: 'rgba(34, 211, 238, 0.14)', border: 'rgba(34, 211, 238, 0.5)' };
+    return { name: 'Diamond', color: '#67e8f9', bg: '#0c2730', border: '#1c7c8d' };
   }
   if (elo >= 1000) {
-    return { name: 'Platinum', color: '#c4b5fd', bg: 'rgba(167, 139, 250, 0.14)', border: 'rgba(167, 139, 250, 0.5)' };
+    return { name: 'Platinum', color: '#c4b5fd', bg: '#1f1936', border: '#6c58b3' };
   }
   if (elo >= 600) {
-    return { name: 'Gold', color: '#fcd34d', bg: 'rgba(251, 191, 36, 0.14)', border: 'rgba(251, 191, 36, 0.45)' };
+    return { name: 'Gold', color: '#fcd34d', bg: '#2a200d', border: '#9c731d' };
   }
   if (elo >= 200) {
-    return { name: 'Silver', color: '#e2e8f0', bg: 'rgba(148, 163, 184, 0.14)', border: 'rgba(148, 163, 184, 0.4)' };
+    return { name: 'Silver', color: '#e2e8f0', bg: '#1d222c', border: '#5c6675' };
   }
-  return { name: 'Bronze', color: '#fdba74', bg: 'rgba(234, 88, 12, 0.14)', border: 'rgba(234, 88, 12, 0.42)' };
+  return { name: 'Bronze', color: '#fdba74', bg: '#2b1509', border: '#964014' };
 }
 
 export const RANKED_CHARACTER_ROSTER = [
@@ -442,7 +442,7 @@ export function RankedPlayerArea({
   }, [isOpponent, fontFamily]);
 
   return (
-    <div id={isOpponent ? "opponent-area" : undefined} className={`flex-1 p-4 md:p-8 flex flex-col justify-center items-center relative w-full ${isOpponent ? 'bg-slate-900/20' : ''} ${tripActive ? 'trip-body tripping' : ''} ${blinkActive ? 'view-blink ' + blinkStyle : ''}`} data-level={tripActive ? String(tripLevel) : "0"}>
+    <div id={isOpponent ? "opponent-area" : undefined} className={`flex-1 p-4 md:p-8 flex flex-col justify-center items-center relative w-full ${isOpponent ? 'bg-[#0d111e]' : ''} ${tripActive ? 'trip-body tripping' : ''} ${blinkActive ? 'view-blink ' + blinkStyle : ''}`} data-level={tripActive ? String(tripLevel) : "0"}>
       {tripActive && (
         <div className="trip-layer">
           <div className="fog fog-1" />
@@ -466,10 +466,10 @@ export function RankedPlayerArea({
           } as React.CSSProperties}
         >
           {/* Subtle Arena Corner Accents */}
-          <span aria-hidden="true" className={`pointer-events-none absolute top-0 left-0 w-4 h-4 rounded-tl-2xl border-t-2 border-l-2 ${isOpponent ? 'border-[#ff3b5c]/70' : 'border-[#22d3ee]/70'}`} />
-          <span aria-hidden="true" className={`pointer-events-none absolute top-0 right-0 w-4 h-4 rounded-tr-2xl border-t-2 border-r-2 ${isOpponent ? 'border-[#ff3b5c]/70' : 'border-[#f5c451]/70'}`} />
-          <span aria-hidden="true" className={`pointer-events-none absolute bottom-0 left-0 w-4 h-4 rounded-bl-2xl border-b-2 border-l-2 ${isOpponent ? 'border-[#ff3b5c]/70' : 'border-[#f5c451]/70'}`} />
-          <span aria-hidden="true" className={`pointer-events-none absolute bottom-0 right-0 w-4 h-4 rounded-br-2xl border-b-2 border-r-2 ${isOpponent ? 'border-[#ff3b5c]/70' : 'border-[#22d3ee]/70'}`} />
+          <span aria-hidden="true" className={`pointer-events-none absolute top-0 left-0 w-4 h-4 rounded-tl-2xl border-t-2 border-l-2 ${isOpponent ? 'border-[#b82843]' : 'border-[#1994aa]'}`} />
+          <span aria-hidden="true" className={`pointer-events-none absolute top-0 right-0 w-4 h-4 rounded-tr-2xl border-t-2 border-r-2 ${isOpponent ? 'border-[#b82843]' : 'border-[#b5913c]'}`} />
+          <span aria-hidden="true" className={`pointer-events-none absolute bottom-0 left-0 w-4 h-4 rounded-bl-2xl border-b-2 border-l-2 ${isOpponent ? 'border-[#b82843]' : 'border-[#b5913c]'}`} />
+          <span aria-hidden="true" className={`pointer-events-none absolute bottom-0 right-0 w-4 h-4 rounded-br-2xl border-b-2 border-r-2 ${isOpponent ? 'border-[#b82843]' : 'border-[#1994aa]'}`} />
           <div 
             className="overflow-hidden relative py-3 -my-3"
             style={{ 
@@ -547,7 +547,7 @@ export function RankedPlayerArea({
                             if (isCorrect) {
                               color = !isOpponent ? 'text-[var(--hot)]' : (colorTheme ? 'correct-char' : 'text-red-400');
                             } else {
-                              color = 'text-red-500 bg-red-500/20 exclude-theme';
+                              color = 'text-red-500 bg-[#2f1017] exclude-theme';
                             }
                           } else if (i === typedText.length) {
                             color = 'text-slate-100 exclude-theme';
@@ -616,7 +616,7 @@ export function RankedPlayerArea({
           {/* Coin Symbol + Count */}
           <div 
             ref={coinTargetRef}
-            className={`ranked-glass flex items-center gap-2 px-3 py-1.5 rounded-full border-amber-400/35 transition-transform duration-200 ${coinPulse ? 'resource-hit-pulse-coin' : ''}`}
+            className={`ranked-glass flex items-center gap-2 px-3 py-1.5 rounded-full border-[#7a6024] transition-transform duration-200 ${coinPulse ? 'resource-hit-pulse-coin' : ''}`}
           >
             <CoinIcon className="w-4 h-4" glow />
             <span className="font-mono text-xs font-bold text-amber-300">
@@ -627,7 +627,7 @@ export function RankedPlayerArea({
           {/* Heart Symbol + Count */}
           <div 
             ref={heartTargetRef}
-            className={`ranked-glass flex items-center gap-2 px-3 py-1.5 rounded-full border-rose-500/35 transition-transform duration-200 ${heartPulse ? 'resource-hit-pulse-heart' : ''}`}
+            className={`ranked-glass flex items-center gap-2 px-3 py-1.5 rounded-full border-[#7d2437] transition-transform duration-200 ${heartPulse ? 'resource-hit-pulse-heart' : ''}`}
           >
             <HeartIcon className="w-4 h-4" glow />
             <span className="font-mono text-xs font-bold text-rose-400">
@@ -638,7 +638,7 @@ export function RankedPlayerArea({
       ) : (
         <div className="absolute bottom-6 left-6 ranked-glass px-3 py-1.5 rounded-full flex items-center gap-2.5 select-none">
           <div className="relative flex items-center">
-            <div className="w-12 h-3.5 rounded-sm border border-[#f5c451]/45 relative overflow-hidden flex bg-slate-950/80">
+            <div className="w-12 h-3.5 rounded-sm border border-[#8c702d] relative overflow-hidden flex bg-[#090d18]">
               <div 
                 className="h-full transition-all duration-200" 
                 style={{
@@ -652,7 +652,7 @@ export function RankedPlayerArea({
                 }}
               />
             </div>
-            <div className="w-[3px] h-1.5 bg-[#f5c451]/45 rounded-r-sm" />
+            <div className="w-[3px] h-1.5 bg-[#8c702d] rounded-r-sm" />
           </div>
           <span className="font-mono text-[11px] font-bold tracking-wider" style={{ color: isOpponent ? '#fda4af' : '#ffe08a' }}>
             {joker2Active ? '???' : `${charge}%`}
@@ -1466,7 +1466,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
           >
             <span>&larr;</span> Back
           </button>
-          <span className="px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest font-bold border border-[#f5c451]/45 bg-[#f5c451]/10 text-[#ffe08a]">
+          <span className="px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest font-bold border border-[#9c7d31] bg-[#241c0d] text-[#ffe08a]">
             Ranked Arena · Season 1
           </span>
           <h2 className="font-display text-4xl uppercase tracking-widest ranked-gold-text">
@@ -1500,7 +1500,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
             <span>&larr;</span> Back
           </button>
           <div className="relative w-14 h-14 flex items-center justify-center my-2">
-            <span className="absolute inset-0 rounded-full border border-[#f5c451]/60 ranked-radar-ring" />
+            <span className="absolute inset-0 rounded-full border border-[#b5913c] ranked-radar-ring" />
             <span className="w-3.5 h-3.5 rounded-full bg-[#f5c451] shadow-[0_0_16px_#f5c451]" />
           </div>
           <div className="text-[#ffe08a] font-mono text-xs uppercase tracking-widest">
@@ -1524,7 +1524,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
         <header className="w-full max-w-[1440px] mx-auto px-6 md:px-10 py-5 flex items-center justify-between gap-4">
           <button
             onClick={onBack}
-            className="ranked-glass px-4 py-2 rounded-lg text-slate-300 hover:text-[#ffe08a] hover:border-[#f5c451]/45 uppercase tracking-widest text-xs font-mono transition-all flex items-center gap-2 cursor-pointer"
+            className="ranked-glass px-4 py-2 rounded-lg text-slate-300 hover:text-[#ffe08a] hover:border-[#f5c451] uppercase tracking-widest text-xs font-mono transition-all flex items-center gap-2 cursor-pointer"
           >
             <span>&larr;</span> Back
           </button>
@@ -1551,7 +1551,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
             <span className="uppercase tracking-widest font-bold" style={{ color: myTier.color }}>
               {myTier.name}
             </span>
-            <span className="w-px h-3.5 bg-white/15" />
+            <span className="w-px h-3.5 bg-[#2b3145]" />
             <span className="text-white font-bold tabular-nums">{myElo} ELO</span>
           </div>
         </header>
@@ -1599,12 +1599,12 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
                       className={`h-24 rounded-xl flex flex-col items-center justify-center relative overflow-hidden transition-all ${
                         meta
                           ? 'cursor-pointer hover:brightness-110'
-                          : 'border border-dashed border-white/15 bg-slate-950/50'
+                          : 'border border-dashed border-[#2b3145] bg-[#0a0e19]'
                       }`}
                       style={
                         meta
                           ? {
-                              background: `radial-gradient(circle at 50% 35%, ${meta.accent}33, rgba(8,10,18,0.92))`,
+                              background: `radial-gradient(circle at 50% 35%, color-mix(in srgb, ${meta.accent} 22%, #080a12 78%), #080a12)`,
                               border: `1px solid ${meta.accent}88`,
                             }
                           : undefined
@@ -1649,7 +1649,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
                 value={language}
                 onChange={(e) => setLanguage(e.target.value)}
                 disabled={queueing}
-                className="w-full px-4 py-3.5 bg-[#090c16] border border-white/15 text-white font-mono text-xs uppercase tracking-wider focus:border-[#f5c451] focus:outline-none rounded-xl cursor-pointer disabled:opacity-50"
+                className="w-full px-4 py-3.5 bg-[#090c16] border border-[#2b3145] text-white font-mono text-xs uppercase tracking-wider focus:border-[#f5c451] focus:outline-none rounded-xl cursor-pointer disabled:opacity-50"
               >
                 {LANGUAGES.map((l) => (
                   <option key={l.id} value={l.id} className="bg-[#090c16] text-white">
@@ -1662,9 +1662,9 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
             {/* Queue Action */}
             {queueing ? (
               <div className="space-y-4">
-                <div className="rounded-xl border border-[#22d3ee]/35 bg-[#22d3ee]/10 p-4 flex items-center gap-4">
+                <div className="rounded-xl border border-[#1c7c8d] bg-[#0b232d] p-4 flex items-center gap-4">
                   <div className="relative w-10 h-10 shrink-0 flex items-center justify-center">
-                    <span className="absolute inset-0 rounded-full border border-[#22d3ee]/70 ranked-radar-ring" />
+                    <span className="absolute inset-0 rounded-full border border-[#22d3ee] ranked-radar-ring" />
                     <span className="w-2.5 h-2.5 rounded-full bg-[#22d3ee] shadow-[0_0_12px_#22d3ee]" />
                   </div>
                   <div className="text-left">
@@ -1678,7 +1678,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
                 </div>
                 <button
                   onClick={handleLeaveQueue}
-                  className="w-full py-3.5 border border-[#ff3b5c]/60 text-[#fda4af] bg-[#ff3b5c]/15 font-mono text-xs uppercase tracking-widest font-bold hover:bg-[#ff3b5c] hover:text-white transition-all rounded-xl cursor-pointer"
+                  className="w-full py-3.5 border border-[#ff3b5c] text-[#fda4af] bg-[#31111d] font-mono text-xs uppercase tracking-widest font-bold hover:bg-[#ff3b5c] hover:text-white transition-all rounded-xl cursor-pointer"
                 >
                   Cancel Matchmaking
                 </button>
@@ -1696,16 +1696,16 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
             )}
 
             {/* Quick Format Rules */}
-            <div className="pt-4 border-t border-white/10 grid grid-cols-3 gap-2 text-center font-mono">
-              <div className="rounded-lg bg-white/[0.03] py-2 px-1">
+            <div className="pt-4 border-t border-[#23283a] grid grid-cols-3 gap-2 text-center font-mono">
+              <div className="rounded-lg bg-[#121625] py-2 px-1">
                 <div className="text-xs font-bold text-white">60s</div>
                 <div className="text-[9px] text-slate-400 uppercase tracking-wider">Rounds</div>
               </div>
-              <div className="rounded-lg bg-white/[0.03] py-2 px-1">
+              <div className="rounded-lg bg-[#121625] py-2 px-1">
                 <div className="text-xs font-bold text-[#ffe08a]">+15</div>
                 <div className="text-[9px] text-slate-400 uppercase tracking-wider">Win ELO</div>
               </div>
-              <div className="rounded-lg bg-white/[0.03] py-2 px-1">
+              <div className="rounded-lg bg-[#121625] py-2 px-1">
                 <div className="text-xs font-bold text-[#22d3ee]">3</div>
                 <div className="text-[9px] text-slate-400 uppercase tracking-wider">Champions</div>
               </div>
@@ -1759,7 +1759,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
                           {slotNum}
                         </span>
                       ) : (
-                        <span className="w-6 h-6 rounded-full border border-white/15 bg-white/[0.03]" />
+                        <span className="w-6 h-6 rounded-full border border-[#2b3145] bg-[#121625]" />
                       )}
                     </div>
 
@@ -1784,7 +1784,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
                         {char.abilities.map((abName) => (
                           <span
                             key={abName}
-                            className="px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/10 font-mono text-[9px] uppercase tracking-wider text-slate-300"
+                            className="px-2 py-0.5 rounded-md bg-[#171c2e] border border-[#282e42] font-mono text-[9px] uppercase tracking-wider text-slate-300"
                           >
                             {abName}
                           </span>
@@ -1825,7 +1825,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
                 ? side === 'you'
                   ? 'ranked-pip-active-you'
                   : 'ranked-pip-active-opp'
-                : 'border-white/20 bg-slate-950/60'
+                : 'border-[#323952] bg-[#090d18]'
             }`}
           />
         ))}
@@ -1848,7 +1848,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
       <FlyingResourceOverlay ref={flyingResourceRef} />
       
       {/* Top Broadcast Scoreboard */}
-      <div className="relative z-30 flex justify-between items-center px-6 md:px-10 py-4 border-b border-white/10 bg-[#070a14]/75 backdrop-blur-xl">
+      <div className="relative z-30 flex justify-between items-center px-6 md:px-10 py-4 border-b border-[#23283a] bg-[#070a14]">
         <div className="flex items-center gap-5">
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
@@ -2033,7 +2033,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
                       const rand = unselectedPool[Math.floor(Math.random() * unselectedPool.length)];
                       selectExternalAbility(rand.id);
                     }}
-                    className="px-3 py-1.5 rounded border border-amber-400/70 bg-amber-500/20 hover:bg-amber-400 hover:text-black text-amber-300 font-mono text-xs uppercase tracking-wider font-bold transition-all cursor-pointer"
+                    className="px-3 py-1.5 rounded border border-amber-400 bg-[#36280d] hover:bg-amber-400 hover:text-black text-amber-300 font-mono text-xs uppercase tracking-wider font-bold transition-all cursor-pointer"
                   >
                     🎲 Pick Random
                   </button>
@@ -2052,7 +2052,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
                     <button
                       key={ability.id}
                       onClick={() => selectExternalAbility(ability.id)}
-                      className="p-3 border border-slate-700 bg-slate-800/90 hover:border-[var(--hot)] hover:bg-slate-700 transition-all text-left rounded-lg cursor-pointer flex flex-col justify-between gap-2"
+                      className="p-3 border border-slate-700 bg-[#151b2b] hover:border-[var(--hot)] hover:bg-slate-700 transition-all text-left rounded-lg cursor-pointer flex flex-col justify-between gap-2"
                     >
                       <div>
                         <div className="font-mono text-xs uppercase tracking-widest text-white font-bold">
@@ -2133,7 +2133,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
                       const rand = oppActiveRemovable[Math.floor(Math.random() * oppActiveRemovable.length)];
                       removeOpponentAbility(rand);
                     }}
-                    className="px-3 py-1 rounded border border-emerald-400/70 bg-emerald-500/20 hover:bg-emerald-400 hover:text-black text-emerald-300 font-mono text-xs uppercase tracking-wider font-bold transition-all cursor-pointer"
+                    className="px-3 py-1 rounded border border-emerald-400 bg-[#0d3024] hover:bg-emerald-400 hover:text-black text-emerald-300 font-mono text-xs uppercase tracking-wider font-bold transition-all cursor-pointer"
                   >
                     🎲 Random
                   </button>
@@ -2235,7 +2235,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
       )}
   
       {gravityNotice && (
-        <div className="fixed top-28 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full border border-purple-400/70 bg-purple-950/90 text-purple-200 font-mono text-sm uppercase tracking-widest shadow-[0_0_30px_rgba(168,85,247,0.5)] pointer-events-none">
+        <div className="fixed top-28 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full border border-purple-400 bg-purple-950 text-purple-200 font-mono text-sm uppercase tracking-widest shadow-[0_0_30px_rgba(168,85,247,0.5)] pointer-events-none">
           🪐 {gravityNotice}
         </div>
       )}
@@ -2245,7 +2245,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
            <div className="bg-red-950 border border-red-500 p-8 rounded-xl shadow-[0_0_50px_rgba(239,68,68,0.5)] text-center animate-bounce">
               <h2 className="text-3xl text-red-500 font-display uppercase tracking-widest mb-4">Black Hole Sabotage!</h2>
               <p className="text-red-200 font-mono text-sm tracking-widest mb-4">You have been sucked into a gravity well!</p>
-              <p className="text-white font-mono font-bold tracking-widest bg-red-900/50 p-4 rounded">Press CTRL + X to escape</p>
+              <p className="text-white font-mono font-bold tracking-widest bg-red-900 p-4 rounded">Press CTRL + X to escape</p>
            </div>
         </div>
       )}
@@ -2264,7 +2264,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
                   <div className="ranked-glass-cyan rounded-2xl p-4 min-w-[210px] flex flex-col gap-2 pointer-events-auto">
                     <div className="flex items-center justify-between gap-3">
                       <h3 className="font-display text-lg text-[#67e8f9] tracking-widest uppercase">You</h3>
-                      <span className="font-mono text-[9px] uppercase tracking-widest px-1.5 py-0.5 rounded bg-[#22d3ee]/15 text-[#67e8f9] border border-[#22d3ee]/30">
+                      <span className="font-mono text-[9px] uppercase tracking-widest px-1.5 py-0.5 rounded bg-[#0d2b36] text-[#67e8f9] border border-[#1d788c]">
                         {myTier.name}
                       </span>
                     </div>
@@ -2313,7 +2313,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
                         </div>
                       );
                     })()}
-                    <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 font-mono text-center">
+                    <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#23283a] font-mono text-center">
                       <div>
                         <div className="text-xs font-bold text-white">{isBlindMasked ? '???' : myRawWpm}</div>
                         <div className="text-[8px] text-slate-400 uppercase">Raw</div>
@@ -2332,7 +2332,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
                   {/* Opponent Stats */}
                   <div className="ranked-glass-crimson rounded-2xl p-4 min-w-[210px] flex flex-col gap-2 text-right pointer-events-auto items-end">
                     <div className="flex items-center justify-between w-full gap-3">
-                      <span className="font-mono text-[9px] uppercase tracking-widest px-1.5 py-0.5 rounded bg-[#ff3b5c]/15 text-[#fda4af] border border-[#ff3b5c]/30">
+                      <span className="font-mono text-[9px] uppercase tracking-widest px-1.5 py-0.5 rounded bg-[#30101b] text-[#fda4af] border border-[#9e2640]">
                         {oppTier.name}
                       </span>
                       <h3 className="font-display text-lg text-[#ff5c77] tracking-widest uppercase">Opponent</h3>
@@ -2367,7 +2367,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
                     ) : (
                       <div className="font-mono text-[11px] text-[#fda4af]">{isBlindMasked ? '???' : `${oppCharge}%`} Charge</div>
                     )}
-                    <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 font-mono text-center w-full">
+                    <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#23283a] font-mono text-center w-full">
                       <div>
                         <div className="text-xs font-bold text-white">{isBlindMasked ? '???' : oppRawWpm}</div>
                         <div className="text-[8px] text-slate-400 uppercase">Raw</div>
@@ -2410,7 +2410,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
                   className="w-[calc((100dvh-360px)/3)] h-[calc((100dvh-360px)/3)] shrink-0 rounded-full overflow-hidden flex items-center justify-center"
                   style={{
                     border: `2px solid ${accent}aa`,
-                    background: `radial-gradient(circle at 50% 45%, ${accent}2e, rgba(7,10,20,0.92))`,
+                    background: `radial-gradient(circle at 50% 45%, color-mix(in srgb, ${accent} 18%, #070a14 82%), #070a14)`,
                     boxShadow: `0 0 28px -4px ${accent}66, inset 0 0 18px ${accent}22`,
                   }}
                 >
@@ -2430,7 +2430,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
       {gameState === 'waiting_ready' && (
         <div className="absolute inset-0 bg-[#05060c]/82 backdrop-blur-md flex items-center justify-center z-20 p-4">
           <div className="ranked-glass-gold rounded-2xl p-8 sm:p-10 max-w-lg w-full text-center space-y-6">
-            <span className="inline-block px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-[0.26em] border border-[#f5c451]/45 bg-[#f5c451]/10 text-[#ffe08a]">
+            <span className="inline-block px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-[0.26em] border border-[#9c7d31] bg-[#241c0d] text-[#ffe08a]">
               Round {currentRound + 1} · Ready Check
             </span>
             <div className="flex items-center justify-center gap-6">
@@ -2476,20 +2476,20 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
             </div>
             {bribeActive ? (
               <div className="font-mono text-xs text-slate-200 flex items-center flex-wrap justify-center gap-3">
-                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/35">
+                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#29200d] border border-[#8f7126]">
                   <CoinIcon className="w-4 h-4" glow />
                   <span className="text-amber-300 font-bold">{myCoins}</span>
                 </div>
-                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/35">
+                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#2c111b] border border-[#99253e]">
                   <HeartIcon className="w-4 h-4" glow />
                   <span className="text-rose-400 font-bold">{myHearts}</span>
                 </div>
-                <div className="px-3 py-1.5 rounded-full bg-[#22d3ee]/10 border border-[#22d3ee]/35 text-[#67e8f9] font-bold">
+                <div className="px-3 py-1.5 rounded-full bg-[#0c2630] border border-[#1c7c8d] text-[#67e8f9] font-bold">
                   {myCharge}% Charge
                 </div>
               </div>
             ) : (
-              <div className="px-4 py-1.5 rounded-full bg-[#f5c451]/10 border border-[#f5c451]/35 font-mono text-xs text-slate-200">
+              <div className="px-4 py-1.5 rounded-full bg-[#261f0d] border border-[#8f7126] font-mono text-xs text-slate-200">
                 Available Charge: <span className="text-[#ffe08a] font-bold">{myCharge}%</span>
               </div>
             )}
@@ -2555,14 +2555,14 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
             disabled={!canAfford || hasIt}
             className={`w-full py-3 px-2.5 rounded-xl font-mono text-[11px] uppercase tracking-wider transition-all flex flex-col items-center justify-center gap-1.5 relative ${
               hasIt
-                ? 'bg-emerald-500/15 border border-emerald-400/50 text-emerald-300'
+                ? 'bg-[#0d2e23] border border-emerald-400 text-emerald-300'
                 : !canAfford
-                  ? 'bg-slate-950/60 border border-white/10 text-slate-500 opacity-55 cursor-not-allowed'
-                  : 'bg-slate-900/90 border hover:-translate-y-0.5 cursor-pointer text-white'
+                  ? 'bg-[#0a0d17] border border-[#23283a] text-slate-500 cursor-not-allowed'
+                  : 'bg-[#111626] border hover:-translate-y-0.5 cursor-pointer text-white'
             }`}
             style={
               !hasIt && canAfford
-                ? { borderColor: `${accent}88`, boxShadow: `0 6px 20px -10px ${accent}99` }
+                ? { borderColor: `color-mix(in srgb, ${accent} 65%, #111626 35%)`, boxShadow: `0 6px 20px -10px ${accent}99` }
                 : undefined
             }
           >
@@ -2611,7 +2611,7 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
         return (
           <div className="absolute inset-0 bg-[#05060c]/92 backdrop-blur-lg flex flex-col items-center justify-center z-30 p-6 gap-7">
             <div className="text-center space-y-2">
-              <span className="inline-block px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-[0.26em] border border-white/15 bg-white/[0.04] text-slate-300">
+              <span className="inline-block px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-[0.26em] border border-[#2b3145] bg-[#141827] text-slate-300">
                 Match Complete
               </span>
               <h2 className={`font-display text-6xl sm:text-7xl uppercase tracking-widest leading-none ${didWin ? 'ranked-gold-text' : 'ranked-crimson-text'}`}>
@@ -2623,10 +2623,10 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
               <div className="ranked-glass-cyan rounded-2xl p-6 text-center space-y-2">
                 <div className="text-[#67e8f9] text-xs uppercase tracking-widest font-bold">You · {user.username}</div>
                 <div className="font-display text-5xl text-white">{scores[socket?.id || ''] || 0}</div>
-                <div className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${myDelta >= 0 ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-400/40' : 'bg-[#ff3b5c]/15 text-[#ff5c77] border border-[#ff3b5c]/40'}`}>
+                <div className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${myDelta >= 0 ? 'bg-[#0e2d22] text-emerald-400 border border-[#248763]' : 'bg-[#30101b] text-[#ff5c77] border border-[#a82944]'}`}>
                   {myDelta > 0 ? '+' : ''}{myDelta} ELO
                 </div>
-                <div className="text-xs tracking-widest pt-2 border-t border-white/10">
+                <div className="text-xs tracking-widest pt-2 border-t border-[#23283a]">
                   <span className="text-emerald-400">{myCia.c}</span>/
                   <span className="text-[#ff5c77]">{myCia.i}</span>/
                   <span className="text-amber-300">{myCia.a}</span>
@@ -2639,10 +2639,10 @@ export default function RankedMode({ onBack, onOpenAuth }: Props) {
               <div className="ranked-glass-crimson rounded-2xl p-6 text-center space-y-2">
                 <div className="text-[#ff5c77] text-xs uppercase tracking-widest font-bold">{matchData.opponent.username}</div>
                 <div className="font-display text-5xl text-white">{scores[matchData.opponent.id] || 0}</div>
-                <div className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${oppDelta >= 0 ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-400/40' : 'bg-[#ff3b5c]/15 text-[#ff5c77] border border-[#ff3b5c]/40'}`}>
+                <div className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${oppDelta >= 0 ? 'bg-[#0e2d22] text-emerald-400 border border-[#248763]' : 'bg-[#30101b] text-[#ff5c77] border border-[#a82944]'}`}>
                   {oppDelta > 0 ? '+' : ''}{oppDelta} ELO
                 </div>
-                <div className="text-xs tracking-widest pt-2 border-t border-white/10">
+                <div className="text-xs tracking-widest pt-2 border-t border-[#23283a]">
                   <span className="text-emerald-400">{oppCia?.c ?? 0}</span>/
                   <span className="text-[#ff5c77]">{oppCia?.i ?? 0}</span>/
                   <span className="text-amber-300">{oppCia?.a ?? 0}</span>

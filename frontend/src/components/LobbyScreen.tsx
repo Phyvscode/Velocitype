@@ -74,7 +74,7 @@ export default function LobbyScreen({ lobbyCode, onLeave, onGameStart }: Props) 
 
   return (
     <div className="w-full max-w-4xl mx-auto space-y-6">
-      <div className="flex justify-between items-center bg-slate-800/40 p-6 border border-slate-700/50">
+      <div className="flex justify-between items-center bg-[var(--panel)] p-6 border border-[var(--border)]">
         <div>
           <h2 className="text-2xl font-bold text-slate-100">{lobby.hostName}'s Match</h2>
           <p className="text-slate-400">Code: <span className="font-mono text-amber-400 font-bold">{lobbyCode}</span> • Mode: {lobby.config?.mode} • {lobby.isPublic ? 'Public' : 'Private'}</p>
@@ -84,7 +84,7 @@ export default function LobbyScreen({ lobbyCode, onLeave, onGameStart }: Props) 
         </button>
       </div>
 
-      <div className="bg-slate-800/40 border border-slate-700/50 p-6">
+      <div className="bg-[var(--panel)] border border-[var(--border)] p-6">
         <h3 className="text-lg font-bold text-slate-200 mb-4 flex justify-between">
           <span>Players</span>
           <span className="text-amber-400">{lobby.players.length} / {lobby.maxPlayers}</span>
@@ -94,7 +94,7 @@ export default function LobbyScreen({ lobbyCode, onLeave, onGameStart }: Props) 
           {lobby.players.map((p: any) => (
             <div key={p.id} className="flex items-center justify-between p-4 bg-slate-900 border border-slate-700">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded bg-amber-400/20 flex items-center justify-center text-amber-400 font-bold">
+                <div className="w-10 h-10 rounded bg-[color-mix(in_srgb,#fbbf24_20%,var(--panel)_80%)] flex items-center justify-center text-amber-400 font-bold">
                   {p.username.substring(0,2).toUpperCase()}
                 </div>
                 <div>
@@ -109,7 +109,7 @@ export default function LobbyScreen({ lobbyCode, onLeave, onGameStart }: Props) 
               {isHost && p.id !== socket?.id && (
                 <button 
                   onClick={() => handleKick(p.id)}
-                  className="text-xs text-red-500 hover:text-rose-300 font-bold px-3 py-1 border border-rose-500/30 hover:bg-rose-500/10 transition-colors"
+                  className="text-xs text-red-500 hover:text-rose-300 font-bold px-3 py-1 border border-rose-500 hover:bg-[color-mix(in_srgb,#f43f5e_16%,var(--panel)_84%)] transition-colors"
                 >
                   Kick
                 </button>
@@ -118,7 +118,7 @@ export default function LobbyScreen({ lobbyCode, onLeave, onGameStart }: Props) 
           ))}
           
           {Array.from({ length: lobby.maxPlayers - lobby.players.length }).map((_, i) => (
-            <div key={`empty-${i}`} className="flex items-center justify-center p-4 bg-slate-900/50 border border-slate-700/50 border-dashed text-slate-500 italic">
+            <div key={`empty-${i}`} className="flex items-center justify-center p-4 bg-[var(--secondary)] border border-[var(--border)] border-dashed text-slate-500 italic">
               Waiting for player...
             </div>
           ))}

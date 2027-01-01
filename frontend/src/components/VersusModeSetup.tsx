@@ -41,7 +41,7 @@ export default function VersusModeSetup({ onLobbyJoined }: Props) {
 
   if (!user) {
     return (
-      <div className="bg-slate-800/40 p-6 border border-slate-700/50 text-center">
+      <div className="bg-[var(--panel)] p-6 border border-[var(--border)] text-center">
         <h3 className="text-xl font-bold text-[var(--hot)] mb-2">Sign In Required</h3>
         <p className="text-slate-300 font-mono text-[10px] uppercase tracking-widest">You must be signed in to play multiplayer.</p>
       </div>
@@ -70,7 +70,7 @@ export default function VersusModeSetup({ onLobbyJoined }: Props) {
   };
 
   return (
-    <div className="bg-transparent border border-slate-800 rounded">
+    <div className="bg-[var(--panel)] border border-[var(--border)] rounded">
       <div className="flex border-b border-slate-800">
         <button
           onClick={() => setTab('join')}
@@ -98,12 +98,12 @@ export default function VersusModeSetup({ onLobbyJoined }: Props) {
                 value={joinCode}
                 onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
                 maxLength={6}
-                className="flex-1 px-4 py-3 bg-slate-900/50 border border-slate-800 text-white font-mono text-sm focus:border-[var(--hot)] focus:outline-none rounded"
+                className="flex-1 px-4 py-3 bg-[var(--secondary)] border border-[var(--border)] text-white font-mono text-sm focus:border-[var(--hot)] focus:outline-none rounded"
               />
               <button
                 onClick={() => handleJoinLobby(joinCode)}
                 disabled={joinCode.length !== 6}
-                className="px-6 py-3 text-[var(--hot)] font-mono text-[10px] uppercase tracking-widest hover:bg-[var(--hot)]/10 transition-colors disabled:opacity-50 border border-transparent rounded"
+                className="px-6 py-3 text-[var(--hot)] font-mono text-[10px] uppercase tracking-widest hover:bg-[color-mix(in_srgb,var(--hot)_16%,var(--panel)_84%)] transition-colors disabled:opacity-50 border border-transparent rounded"
               >
                 Join
               </button>
@@ -116,7 +116,7 @@ export default function VersusModeSetup({ onLobbyJoined }: Props) {
               ) : (
                 <div className="space-y-2">
                   {lobbies.map(l => (
-                    <div key={l.id} className="flex items-center justify-between p-3 bg-slate-900/50 border border-slate-800 rounded">
+                    <div key={l.id} className="flex items-center justify-between p-3 bg-[var(--secondary)] border border-[var(--border)] rounded">
                       <div>
                         <div className="font-mono text-[10px] uppercase tracking-widest text-[var(--hot)]">{l.hostName}'s Lobby</div>
                         <div className="text-[10px] font-mono uppercase tracking-widest text-slate-500 mt-1">Mode: {l.mode} • Players: {l.currentPlayers}/{l.maxPlayers}</div>
@@ -138,7 +138,7 @@ export default function VersusModeSetup({ onLobbyJoined }: Props) {
           <div className="space-y-6">
             <div>
               <label className="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-2 block">Game Mode</label>
-              <select value={mode} onChange={e => setMode(e.target.value)} className="w-full px-4 py-3 bg-slate-900/50 border border-slate-800 text-white font-mono text-sm focus:border-[var(--hot)] focus:outline-none rounded">
+              <select value={mode} onChange={e => setMode(e.target.value)} className="w-full px-4 py-3 bg-[var(--secondary)] border border-[var(--border)] text-white font-mono text-sm focus:border-[var(--hot)] focus:outline-none rounded">
                 <option value="words">Words</option>
                 <option value="random">Random Sentences</option>
               </select>
@@ -147,18 +147,18 @@ export default function VersusModeSetup({ onLobbyJoined }: Props) {
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-2 block">Max Players</label>
-                <input type="number" min={2} max={100} value={maxPlayers} onChange={e => setMaxPlayers(parseInt(e.target.value) || 2)} className="w-full px-4 py-3 bg-slate-900/50 border border-slate-800 text-white font-mono text-sm focus:border-[var(--hot)] focus:outline-none rounded" />
+                <input type="number" min={2} max={100} value={maxPlayers} onChange={e => setMaxPlayers(parseInt(e.target.value) || 2)} className="w-full px-4 py-3 bg-[var(--secondary)] border border-[var(--border)] text-white font-mono text-sm focus:border-[var(--hot)] focus:outline-none rounded" />
               </div>
               <div>
                 <label className="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-2 block">Privacy</label>
-                <select value={isPublic ? 'public' : 'private'} onChange={e => setIsPublic(e.target.value === 'public')} className="w-full px-4 py-3 bg-slate-900/50 border border-slate-800 text-white font-mono text-sm focus:border-[var(--hot)] focus:outline-none rounded">
+                <select value={isPublic ? 'public' : 'private'} onChange={e => setIsPublic(e.target.value === 'public')} className="w-full px-4 py-3 bg-[var(--secondary)] border border-[var(--border)] text-white font-mono text-sm focus:border-[var(--hot)] focus:outline-none rounded">
                   <option value="public">Public</option>
                   <option value="private">Private</option>
                 </select>
               </div>
             </div>
             
-            <button onClick={handleCreateLobby} className="w-full py-5 border border-[var(--hot)] text-[var(--hot)] bg-[var(--hot)]/10 font-mono text-[10px] uppercase tracking-widest hover:bg-[var(--hot)] hover:text-black transition-colors rounded">
+            <button onClick={handleCreateLobby} className="w-full py-5 border border-[var(--hot)] text-[var(--hot)] bg-[color-mix(in_srgb,var(--hot)_16%,var(--panel)_84%)] font-mono text-[10px] uppercase tracking-widest hover:bg-[var(--hot)] hover:text-black transition-colors rounded">
               Create Match
             </button>
           </div>

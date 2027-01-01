@@ -131,7 +131,7 @@ const PortalButton = ({ active, onClick, letter, label, title, borderStyle }: { 
       className={
         borderStyle === 'b16'
           ? `portal-stage relative inline-flex flex-col w-[clamp(5rem,8vw,9rem)] h-[clamp(5rem,8vw,9rem)] items-center justify-center rounded-2xl border-2 border-[var(--hot)] bg-[var(--key-cap)] font-semibold tracking-wide text-[var(--key-text)] key-gradient transform-gpu transition-all duration-150 ease-out z-10 ${active ? 'translate-y-3 key-3d-pressed shadow-none' : 'key-3d hover:translate-y-3 hover:key-3d-pressed active:translate-y-4 active:scale-[0.98]'}`
-          : `portal-stage w-[clamp(5rem,8vw,9rem)] h-[clamp(5rem,8vw,9rem)] rounded-full flex items-center justify-center transition-all duration-700 ease-in-out ${borderStyle === 'b0' ? 'group-hover:-translate-y-[10%] group-hover:[transform:rotateX(75deg)] border' : ''} group-hover:border-transparent group-hover:bg-transparent group-hover:shadow-none relative z-10 ${active ? `${borderStyle === 'b0' ? 'border-[var(--hot)] ' : ''}bg-[var(--hot)]/10 shadow-[0_0_40px_var(--color-hot-soft)] text-[var(--hot)]` : `${borderStyle === 'b0' ? 'border-[var(--hot)]/40 ' : ''}bg-slate-900/50 text-slate-400`}`
+          : `portal-stage w-[clamp(5rem,8vw,9rem)] h-[clamp(5rem,8vw,9rem)] rounded-full flex items-center justify-center transition-all duration-700 ease-in-out ${borderStyle === 'b0' ? 'group-hover:-translate-y-[10%] group-hover:[transform:rotateX(75deg)] border' : ''} group-hover:border-transparent group-hover:bg-transparent group-hover:shadow-none relative z-10 ${active ? `${borderStyle === 'b0' ? 'border-[var(--hot)] ' : ''}bg-[color-mix(in_srgb,var(--hot)_16%,var(--panel)_84%)] shadow-[0_0_40px_var(--color-hot-soft)] text-[var(--hot)]` : `${borderStyle === 'b0' ? 'border-[var(--border)] ' : ''}bg-[var(--panel)] text-slate-400`}`
       }
     >
       {/* Content wrapper */}
@@ -229,7 +229,7 @@ export default function SetupScreen({
             }}
             onTouchEnd={stopSpin}
             aria-label={`Decrease ${label}`}
-            className="w-8 h-9 flex items-center justify-center text-slate-300 hover:text-[var(--hot)] hover:bg-[var(--hot)]/10 transition-colors cursor-pointer font-mono font-bold select-none border-r border-[var(--border)]"
+            className="w-8 h-9 flex items-center justify-center text-slate-300 hover:text-[var(--hot)] hover:bg-[color-mix(in_srgb,var(--hot)_16%,var(--panel)_84%)] transition-colors cursor-pointer font-mono font-bold select-none border-r border-[var(--border)]"
           >
             −
           </button>
@@ -247,7 +247,7 @@ export default function SetupScreen({
             }}
             onTouchEnd={stopSpin}
             aria-label={`Increase ${label}`}
-            className="w-8 h-9 flex items-center justify-center text-slate-300 hover:text-[var(--hot)] hover:bg-[var(--hot)]/10 transition-colors cursor-pointer font-mono font-bold select-none border-l border-[var(--border)]"
+            className="w-8 h-9 flex items-center justify-center text-slate-300 hover:text-[var(--hot)] hover:bg-[color-mix(in_srgb,var(--hot)_16%,var(--panel)_84%)] transition-colors cursor-pointer font-mono font-bold select-none border-l border-[var(--border)]"
           >
             +
           </button>
@@ -294,7 +294,7 @@ export default function SetupScreen({
 
         {/* Visual Span Indicator */}
         <div className="px-1">
-          <div className="h-1.5 w-full rounded-full bg-slate-800/70 relative overflow-hidden">
+          <div className="h-1.5 w-full rounded-full bg-[var(--secondary)] relative overflow-hidden">
             <div
               className="absolute top-0 bottom-0 rounded-full transition-all duration-200"
               style={{
@@ -326,7 +326,7 @@ export default function SetupScreen({
         disabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'
       }`}
       style={{
-        backgroundColor: checked ? 'var(--hot)' : 'rgba(15, 23, 42, 0.7)',
+        backgroundColor: checked ? 'var(--hot)' : 'var(--secondary)',
         borderColor: checked ? 'var(--hot)' : 'var(--border)',
         boxShadow: checked ? '0 0 14px var(--hot-soft)' : 'inset 0 2px 4px rgba(0,0,0,0.3)',
       }}
@@ -354,7 +354,7 @@ export default function SetupScreen({
                 : 'Choose which keyboard rows your words are drawn from.'}
             </p>
           </div>
-          <span className="px-2.5 py-0.5 rounded chess-keycap font-mono text-[10px] uppercase tracking-widest text-[var(--hot)] bg-slate-950/50">
+          <span className="px-2.5 py-0.5 rounded chess-keycap font-mono text-[10px] uppercase tracking-widest text-[var(--hot)] bg-[var(--secondary)]">
             {enableCustom ? 'Custom Active' : `${rows.length}/3 Selected`}
           </span>
         </div>
@@ -392,7 +392,7 @@ export default function SetupScreen({
                   </span>
                   <span
                     className={`w-2.5 h-2.5 rounded-sm transition-all ${
-                      active ? 'bg-[var(--hot)]' : 'bg-slate-600/60'
+                      active ? 'bg-[var(--hot)]' : 'bg-[var(--border)]'
                     }`}
                   />
                 </div>
@@ -402,8 +402,8 @@ export default function SetupScreen({
                       key={k}
                       className={`w-6 h-6 chess-keycap font-mono text-[10px] font-bold flex items-center justify-center transition-colors ${
                         active
-                          ? 'bg-[var(--hot)]/20 border-[var(--hot)]/60 text-slate-100'
-                          : 'bg-slate-900/70 text-slate-400'
+                          ? 'bg-[color-mix(in_srgb,var(--hot)_20%,var(--panel)_80%)] border-[var(--hot)] text-slate-100'
+                          : 'bg-[var(--panel)] text-slate-400'
                       }`}
                     >
                       {k}
@@ -1048,7 +1048,7 @@ export default function SetupScreen({
   return (
     <div className="min-h-screen bg-transparent text-slate-100 flex flex-col items-center overflow-x-hidden">
       {/* Header */}
-      <header className="w-full flex items-center justify-center px-8 py-4 border-b border-slate-800/0">
+      <header className="w-full flex items-center justify-center px-8 py-4">
         <div className="flex items-center gap-10">
           <div>
             <h1
@@ -1079,7 +1079,7 @@ export default function SetupScreen({
               window.dispatchEvent(new Event('ai_webcam_toggled'));
             }
           }}
-          className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border)] bg-slate-900/85 text-[10px] font-mono uppercase tracking-widest cursor-pointer hover:border-[var(--hot)] transition-colors whitespace-nowrap"
+          className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--panel)] text-[10px] font-mono uppercase tracking-widest cursor-pointer hover:border-[var(--hot)] transition-colors whitespace-nowrap"
         >
           <span
             className={`w-1.5 h-1.5 rounded-full ${
@@ -1190,7 +1190,7 @@ export default function SetupScreen({
           {/* Stats Card */}
           <div className="flex-none flex flex-col w-full lg:w-[560px] lg:min-w-[560px] lg:max-w-[560px] h-full justify-center">
             <div className="w-full h-[340px] min-h-[340px] max-h-[340px] flex-none overflow-hidden">
-              <div className="border border-[var(--hot)]/40 rounded-xl p-[clamp(1rem,2vh,2.5rem)] bg-transparent w-full h-full flex flex-col justify-start text-left overflow-hidden relative">
+              <div className="border border-[var(--border)] rounded-xl p-[clamp(1rem,2vh,2.5rem)] bg-transparent w-full h-full flex flex-col justify-start text-left overflow-hidden relative">
                 <div ref={textContainerRef} className="font-mono text-2xl sm:text-3xl text-[var(--hot)] leading-[1.6] break-words whitespace-pre-wrap w-full h-full overflow-hidden text-ellipsis relative">
                   {!isHoveringKeyboard && !isRandomSentencesLive ? (
                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -1242,7 +1242,7 @@ export default function SetupScreen({
             
             <div className="w-full mt-4 flex items-center justify-between ml-2 min-h-[2rem]">
               <label className="flex items-center gap-2 cursor-pointer">
-                <div className="w-5 h-5 min-w-[1.25rem] min-h-[1.25rem] max-w-[1.25rem] max-h-[1.25rem] flex-none rounded border border-[var(--hot)]/40 bg-transparent flex items-center justify-center overflow-hidden box-border">
+                <div className="w-5 h-5 min-w-[1.25rem] min-h-[1.25rem] max-w-[1.25rem] max-h-[1.25rem] flex-none rounded border border-[var(--border)] bg-[var(--panel)] flex items-center justify-center overflow-hidden box-border">
                   {isRandomSentencesLive && (
                     <svg viewBox="0 0 14 14" className="w-3.5 h-3.5 text-[var(--hot)] fill-current flex-none mt-[1px]">
                       <path d="M5.5 10.5L2 7l1.4-1.4 2.1 2.1 5.1-5.1L12 4l-6.5 6.5z"/>
@@ -1287,7 +1287,7 @@ export default function SetupScreen({
                       setLiveStartTime(null);
                       setLiveTargetSentence('');
                     }}
-                    className="w-8 h-8 rounded border border-slate-800 bg-slate-900/50 flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-600 hover:bg-slate-800 transition-all cursor-pointer shadow-sm"
+                    className="w-8 h-8 rounded border border-[var(--border)] bg-[var(--panel)] flex items-center justify-center text-slate-400 hover:text-white hover:border-[var(--hot)] hover:bg-[var(--secondary)] transition-all cursor-pointer shadow-sm"
                     title="Refresh Sentences"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1383,7 +1383,7 @@ export default function SetupScreen({
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
                 </svg>
                 Back
-                <span className="px-1.5 py-0.5 chess-keycap bg-slate-800/80 text-[9px] text-slate-400">
+                <span className="px-1.5 py-0.5 chess-keycap bg-[var(--secondary)] text-[9px] text-slate-400">
                   ESC
                 </span>
               </button>
@@ -1486,13 +1486,13 @@ export default function SetupScreen({
                           <span className="font-display text-xl uppercase tracking-wider text-slate-100 group-hover:text-[var(--hot)] transition-colors">
                             {card.title}
                           </span>
-                          <span className="px-2 py-0.5 chess-keycap font-mono text-[10px] uppercase tracking-wider bg-slate-950/50 text-slate-300 truncate max-w-[150px]">
+                          <span className="px-2 py-0.5 chess-keycap font-mono text-[10px] uppercase tracking-wider bg-[var(--secondary)] text-slate-300 truncate max-w-[150px]">
                             {card.value}
                           </span>
                         </div>
                         <div className="p-5 flex flex-col gap-4 flex-1 justify-between">
                           <div className="flex items-start gap-4">
-                            <div className="w-11 h-11 rounded-lg border border-[var(--hot)]/40 bg-[var(--hot)]/10 flex items-center justify-center text-[var(--hot)] shrink-0">
+                            <div className="w-11 h-11 rounded-lg border border-[var(--hot)] bg-[color-mix(in_srgb,var(--hot)_16%,var(--panel)_84%)] flex items-center justify-center text-[var(--hot)] shrink-0">
                               {card.icon}
                             </div>
                             <p className="font-mono text-xs text-slate-400 leading-relaxed">
@@ -1562,10 +1562,10 @@ export default function SetupScreen({
                         }}
                         className={`block rounded-lg border-2 border-dashed p-7 text-center cursor-pointer transition-all ${
                           isDraggingFile
-                            ? 'border-[var(--hot)] bg-[var(--hot)]/10'
+                            ? 'border-[var(--hot)] bg-[color-mix(in_srgb,var(--hot)_16%,var(--panel)_84%)]'
                             : parsedDoc
-                              ? 'border-emerald-500/50 bg-emerald-500/5'
-                              : 'border-[var(--border)] bg-slate-950/35 hover:border-[var(--hot)]/60'
+                              ? 'border-emerald-500 bg-[color-mix(in_srgb,#10b981_12%,var(--panel)_88%)]'
+                              : 'border-[var(--border)] bg-[var(--secondary)] hover:border-[var(--hot)]'
                         }`}
                       >
                         <input
@@ -1574,7 +1574,7 @@ export default function SetupScreen({
                           onChange={handleFileUpload}
                           className="hidden"
                         />
-                        <div className="w-12 h-12 mx-auto mb-3 rounded-lg border border-[var(--hot)]/40 bg-[var(--hot)]/10 flex items-center justify-center text-[var(--hot)]">
+                        <div className="w-12 h-12 mx-auto mb-3 rounded-lg border border-[var(--hot)] bg-[color-mix(in_srgb,var(--hot)_16%,var(--panel)_84%)] flex items-center justify-center text-[var(--hot)]">
                           <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12l-4 4m4-4l4 4" />
                           </svg>
@@ -1633,7 +1633,7 @@ export default function SetupScreen({
                                 </span>
                                 <span
                                   className={`w-2.5 h-2.5 rounded-sm ${
-                                    active ? 'bg-[var(--hot)]' : 'bg-slate-600/60'
+                                    active ? 'bg-[var(--hot)]' : 'bg-[var(--border)]'
                                   }`}
                                 />
                               </div>
@@ -1825,7 +1825,7 @@ export default function SetupScreen({
                           <span className="font-display text-xl tracking-widest text-[var(--hot)] uppercase">
                             Casual
                           </span>
-                          <span className="px-2 py-0.5 chess-keycap text-[9px] font-mono uppercase tracking-widest text-slate-300 bg-slate-950/50">
+                          <span className="px-2 py-0.5 chess-keycap text-[9px] font-mono uppercase tracking-widest text-slate-300 bg-[var(--secondary)]">
                             Lobbies
                           </span>
                         </div>
@@ -1865,8 +1865,8 @@ export default function SetupScreen({
                           <span
                             className="inline-flex items-center gap-1.5 mb-3 px-2.5 py-0.5 rounded text-[9px] font-mono uppercase tracking-widest font-bold exclude-theme"
                             style={{
-                              background: 'rgba(245, 196, 81, 0.16)',
-                              border: '1px solid rgba(245, 196, 81, 0.5)',
+                              background: '#2a2210',
+                              border: '1px solid #d4a63d',
                               color: '#ffe08a',
                               textShadow: 'none',
                             }}
@@ -1897,13 +1897,13 @@ export default function SetupScreen({
 
                       <button
                         onClick={onOpenRankedTest}
-                        className="group relative chess-panel text-left hover:border-cyan-400/70 transition-colors flex flex-col justify-between cursor-pointer"
+                        className="group relative chess-panel text-left hover:border-cyan-400 transition-colors flex flex-col justify-between cursor-pointer"
                       >
                         <div className="chess-panel-header w-full">
                           <span className="font-display text-xl tracking-widest text-cyan-300 uppercase">
                             Ranked Sandbox
                           </span>
-                          <span className="px-2 py-0.5 chess-keycap text-[9px] font-mono uppercase tracking-widest border-cyan-500/40 text-cyan-300 bg-cyan-500/10">
+                          <span className="px-2 py-0.5 chess-keycap text-[9px] font-mono uppercase tracking-widest border-cyan-500 text-cyan-300 bg-[color-mix(in_srgb,#06b6d4_15%,var(--panel)_85%)]">
                             Lab
                           </span>
                         </div>
@@ -1928,7 +1928,7 @@ export default function SetupScreen({
                     <span className="font-mono text-xs uppercase tracking-[0.2em] font-bold text-slate-100">
                       Match Setup
                     </span>
-                    <span className="px-2 py-0.5 chess-keycap bg-slate-950/50 font-mono text-[10px] uppercase tracking-wider text-[var(--hot)] font-bold">
+                    <span className="px-2 py-0.5 chess-keycap bg-[var(--secondary)] font-mono text-[10px] uppercase tracking-wider text-[var(--hot)] font-bold">
                       {drillSummaryValue}
                     </span>
                   </div>
@@ -2008,7 +2008,7 @@ export default function SetupScreen({
                   {((activeMode === 'words' && error) ||
                     (activeMode === 'file' && fileError) ||
                     (activeMode === 'random-sentences' && quoteError)) && (
-                    <div className="w-full rounded-lg border border-rose-500/40 border-b-[3px] bg-rose-500/10 px-3.5 py-2 text-rose-400 text-xs font-mono text-center animate-in fade-in duration-200">
+                    <div className="w-full rounded-lg border border-rose-500 border-b-[3px] bg-[color-mix(in_srgb,#f43f5e_15%,var(--panel)_85%)] px-3.5 py-2 text-rose-400 text-xs font-mono text-center animate-in fade-in duration-200">
                       {activeMode === 'words' ? error : activeMode === 'file' ? fileError : quoteError}
                     </div>
                   )}
