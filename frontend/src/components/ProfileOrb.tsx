@@ -14,8 +14,42 @@ export function ProfileOrb({ onOpenAuth, onOpenStatistics, onOpenSettings }: Pro
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(() => {
+    if (typeof document === 'undefined') return false;
+    return Boolean(document.fullscreenElement || (document as any).webkitFullscreenElement);
+  });
   const wrapRef = useRef<HTMLDivElement>(null);
   const orbRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const syncFullscreen = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement || (document as any).webkitFullscreenElement));
+    };
+    document.addEventListener('fullscreenchange', syncFullscreen);
+    document.addEventListener('webkitfullscreenchange', syncFullscreen);
+    return () => {
+      document.removeEventListener('fullscreenchange', syncFullscreen);
+      document.removeEventListener('webkitfullscreenchange', syncFullscreen);
+    };
+  }, []);
+
+  const toggleFullscreen = async () => {
+    try {
+      const doc = document as any;
+      const el = document.documentElement as any;
+      if (document.fullscreenElement || doc.webkitFullscreenElement) {
+        if (document.exitFullscreen) await document.exitFullscreen();
+        else if (doc.webkitExitFullscreen) await doc.webkitExitFullscreen();
+      } else {
+        if (el.requestFullscreen) await el.requestFullscreen();
+        else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+      }
+    } catch {
+      // Ignore fullscreen permission/browser rejections
+    } finally {
+      setOpen(false);
+    }
+  };
 
   const name = user?.username || "Guest";
   const signedIn = !!user;
@@ -122,7 +156,7 @@ export function ProfileOrb({ onOpenAuth, onOpenStatistics, onOpenSettings }: Pro
       {open && (
         <div
           role="menu"
-          className="animate-rise relative z-50 w-44 mt-3 rounded-[5px] border border-slate-800 bg-slate-900/95 p-1 backdrop-blur-md shadow-2xl"
+          className="animate-rise relative z-50 w-48 mt-3 rounded-[5px] border border-slate-800 bg-slate-900/95 p-1 backdrop-blur-md shadow-2xl"
         >
           <div className="px-3 py-2">
             <p className="font-display text-xs tracking-[0.06em] text-white">{name}</p>
@@ -151,7 +185,7 @@ export function ProfileOrb({ onOpenAuth, onOpenStatistics, onOpenSettings }: Pro
               role="menuitem"
               type="button"
               onClick={(e) => { e.stopPropagation(); setLangOpen(!langOpen); }}
-              className="flex justify-between w-full rounded-[3px] px-3 py-1.5 text-left text-[10px] uppercase tracking-[0.18em] text-slate-400 transition-colors hover:bg-slate-800 hover:text-[var(--hot)]"
+              className="flex items-center justify-between gap-2 w-full rounded-[3px] px-3 py-1.5 text-left text-[10px] uppercase tracking-[0.18em] text-slate-400 transition-colors hover:bg-slate-800 hover:text-[var(--hot)]"
             >
               <span>Language</span>
               <span className="text-[var(--hot)]">{currentLang.label}</span>
@@ -182,6 +216,17 @@ export function ProfileOrb({ onOpenAuth, onOpenStatistics, onOpenSettings }: Pro
               </div>
             )}
           </div>
+          <button
+            role="menuitem"
+            type="button"
+            onClick={toggleFullscreen}
+            className="flex items-center justify-between gap-2 w-full rounded-[3px] px-3 py-1.5 text-left text-[10px] uppercase tracking-[0.18em] text-slate-400 transition-colors hover:bg-slate-800 hover:text-[var(--hot)]"
+          >
+            <span>Full Screen</span>
+            <span className={isFullscreen ? 'text-[var(--hot)] font-bold' : 'text-slate-500'}>
+              {isFullscreen ? 'ON' : 'OFF'}
+            </span>
+          </button>
           <div className="my-1 h-px bg-slate-800/70" />
           <button
             role="menuitem"
