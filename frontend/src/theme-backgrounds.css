@@ -326,7 +326,7 @@
    8. VELVET NEBULA — Deep Midnight-Blue Sky + Glowing Stars + Cosmic Silk
    -------------------------------------------------------------------------- */
 .tb-nebula .tb-vn-sky {
-  background: linear-gradient(180deg, #030716 0%, #061332 45%, #0a1f4d 78%, #0d1a40 100%);
+  background: linear-gradient(180deg, #01040d 0%, #030a20 44%, #061436 78%, #040c24 100%);
 }
 
 .tb-nebula .tb-vn-band {
@@ -339,12 +339,12 @@
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(96, 165, 250, 0.11) 26%,
-    rgba(196, 181, 253, 0.12) 50%,
-    rgba(244, 114, 182, 0.09) 74%,
+    rgba(29, 78, 216, 0.12) 26%,
+    rgba(139, 92, 246, 0.08) 52%,
+    rgba(30, 64, 175, 0.09) 76%,
     transparent 100%
   );
-  opacity: 0.9;
+  opacity: 0.85;
 }
 
 .tb-nebula .tb-vn-cloud {
@@ -357,16 +357,16 @@
   top: -14%;
   width: 64vw;
   height: 64vw;
-  opacity: 0.56;
-  background: radial-gradient(circle, rgba(59, 130, 246, 0.32) 0%, rgba(129, 140, 248, 0.15) 40%, rgba(99, 102, 241, 0.04) 60%, transparent 74%);
+  opacity: 0.5;
+  background: radial-gradient(circle, rgba(29, 78, 216, 0.34) 0%, rgba(30, 64, 175, 0.16) 40%, rgba(30, 58, 138, 0.05) 62%, transparent 76%);
 }
 .tb-nebula .tb-vn-cloud.c2 {
   right: -14%;
   bottom: -18%;
   width: 62vw;
   height: 62vw;
-  opacity: 0.52;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.28) 0%, rgba(244, 114, 182, 0.13) 42%, rgba(139, 92, 246, 0.03) 62%, transparent 74%);
+  opacity: 0.42;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.24) 0%, rgba(168, 85, 247, 0.09) 42%, rgba(88, 28, 135, 0.02) 64%, transparent 76%);
   animation-delay: -6s;
 }
 .tb-nebula .tb-vn-cloud.c3 {
@@ -374,8 +374,8 @@
   top: -16%;
   width: 50vw;
   height: 50vw;
-  opacity: 0.48;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.34) 0%, rgba(56, 189, 248, 0.12) 44%, transparent 72%);
+  opacity: 0.46;
+  background: radial-gradient(circle, rgba(30, 64, 175, 0.36) 0%, rgba(29, 78, 216, 0.13) 44%, transparent 74%);
   animation-delay: -11s;
   animation-duration: 22s;
 }
@@ -384,8 +384,8 @@
   top: 26%;
   width: 44vw;
   height: 40vw;
-  opacity: 0.34;
-  background: radial-gradient(circle, rgba(147, 197, 253, 0.22) 0%, rgba(196, 181, 253, 0.1) 44%, transparent 72%);
+  opacity: 0.28;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, rgba(99, 102, 241, 0.08) 44%, transparent 74%);
   animation-delay: -4s;
   animation-duration: 16s;
 }

@@ -189,9 +189,9 @@ export const THEMES: Theme[] = [
     name: 'Velvet Nebula',
     tagline: 'Deep midnight-blue sky illuminated by glowing stars and violet-rose nebula clouds',
     category: 'Cosmic',
-    bgColor: '#050b1f',
-    surfaceColor: '#0c1633',
-    surfaceAltColor: '#081026',
+    bgColor: '#020614',
+    surfaceColor: '#070f26',
+    surfaceAltColor: '#040a1a',
     borderColor: 'rgba(165, 180, 252, 0.28)',
     mainColor: '#c4b5fd',
     secondaryColor: '#60a5fa',
@@ -201,7 +201,7 @@ export const THEMES: Theme[] = [
     typedColor: '#dbeafe',
     errorColor: '#ff5c8a',
     bgGradient:
-      'linear-gradient(180deg, #030716 0%, #061332 45%, #0a1f4d 78%, #0d1a40 100%), radial-gradient(960px 580px at 22% 18%, rgba(99, 102, 241, 0.26), transparent 62%), radial-gradient(860px 540px at 78% 76%, rgba(168, 85, 247, 0.22), transparent 62%), radial-gradient(640px 420px at 56% 42%, rgba(56, 189, 248, 0.16), transparent 64%)',
+      'linear-gradient(180deg, #01040d 0%, #030a20 45%, #061436 78%, #040c24 100%), radial-gradient(960px 580px at 22% 18%, rgba(29, 78, 216, 0.24), transparent 62%), radial-gradient(860px 540px at 78% 76%, rgba(124, 58, 237, 0.16), transparent 62%), radial-gradient(640px 420px at 56% 42%, rgba(30, 64, 175, 0.2), transparent 64%)',
     keyTextColor: '#070f26',
   },
   {
