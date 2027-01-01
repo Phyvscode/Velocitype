@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getThemeByName, type ThemeId } from '@/lib/themes';
 import { getStoredTheme } from '@/lib/colors';
+import SingularityBackdrop from './SingularityBackdrop';
 
 interface ThemeBackdropProps {
   themeId?: ThemeId;
@@ -273,41 +274,7 @@ export default function ThemeBackdrop({ themeId, preview = false }: ThemeBackdro
     case 'singularity':
       return (
         <div className={`${cls} tb-singularity`} aria-hidden="true">
-          <div className="tb-layer tb-sg-stars" />
-          <svg className="tb-sg-orbits" viewBox="0 0 800 500" fill="none">
-            <ellipse
-              cx="400"
-              cy="250"
-              rx="340"
-              ry="108"
-              transform="rotate(-12 400 250)"
-              stroke="rgba(255,255,255,0.16)"
-              strokeWidth="1"
-              strokeDasharray="6 10"
-            />
-            <ellipse
-              cx="400"
-              cy="250"
-              rx="255"
-              ry="78"
-              transform="rotate(-12 400 250)"
-              stroke="rgba(255,255,255,0.22)"
-              strokeWidth="0.9"
-            />
-            <circle
-              cx="400"
-              cy="250"
-              r="185"
-              stroke="rgba(255,255,255,0.08)"
-              strokeWidth="0.8"
-            />
-          </svg>
-          <div className="tb-sg-lens" />
-          <div className="tb-sg-disk-wrap">
-            <div className="tb-sg-disk" />
-          </div>
-          <div className="tb-sg-flare" />
-          <div className="tb-sg-core" />
+          <SingularityBackdrop preview={preview} />
         </div>
       );
 
