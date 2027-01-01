@@ -28,15 +28,6 @@ const KYOTO_RAIN = [
   { left: '104%', dur: '2.7s', delay: '-1.7s', color: 'rgba(255, 51, 102, 0.65)' },
 ];
 
-const MAGMA_EMBERS = [
-  { left: '14%', size: 5, dur: '9s', delay: '0s' },
-  { left: '28%', size: 4, dur: '11s', delay: '-4s' },
-  { left: '44%', size: 6, dur: '10s', delay: '-2s' },
-  { left: '58%', size: 4, dur: '12s', delay: '-7s' },
-  { left: '72%', size: 5, dur: '8.5s', delay: '-5s' },
-  { left: '86%', size: 6, dur: '11.5s', delay: '-3s' },
-];
-
 const SAKURA_PETALS = [
   { left: '6%', dur: '13s', delay: '0s' },
   { left: '18%', dur: '16s', delay: '-5s' },
@@ -45,6 +36,31 @@ const SAKURA_PETALS = [
   { left: '66%', dur: '12.5s', delay: '-7s' },
   { left: '80%', dur: '15.5s', delay: '-2s' },
   { left: '92%', dur: '14.5s', delay: '-11s' },
+];
+
+const ESPRESSO_BOKEH = [
+  { left: '14%', top: '24%', size: 120, dur: '14s', delay: '0s' },
+  { left: '74%', top: '64%', size: 150, dur: '18s', delay: '-6s' },
+  { left: '32%', top: '76%', size: 90, dur: '16s', delay: '-3s' },
+  { left: '82%', top: '22%', size: 110, dur: '15s', delay: '-9s' },
+  { left: '54%', top: '42%', size: 80, dur: '13s', delay: '-5s' },
+];
+
+const MOONLIT_FIREFLIES = [
+  { left: '18%', top: '62%', size: 4, dur: '7s', delay: '0s' },
+  { left: '28%', top: '38%', size: 3, dur: '9s', delay: '-3s' },
+  { left: '46%', top: '74%', size: 5, dur: '8s', delay: '-5s' },
+  { left: '62%', top: '52%', size: 3.5, dur: '10s', delay: '-2s' },
+  { left: '76%', top: '68%', size: 4.5, dur: '7.5s', delay: '-6s' },
+  { left: '86%', top: '42%', size: 3, dur: '8.5s', delay: '-4s' },
+];
+
+const ECLIPSE_MOTES = [
+  { left: '22%', top: '78%', size: 4, dur: '10s', delay: '0s' },
+  { left: '38%', top: '66%', size: 3, dur: '12s', delay: '-4s' },
+  { left: '56%', top: '82%', size: 5, dur: '11s', delay: '-2s' },
+  { left: '70%', top: '60%', size: 3.5, dur: '9.5s', delay: '-6s' },
+  { left: '82%', top: '74%', size: 4, dur: '13s', delay: '-8s' },
 ];
 
 export default function ThemeBackdrop({ themeId, preview = false }: ThemeBackdropProps) {
@@ -72,6 +88,7 @@ export default function ThemeBackdrop({ themeId, preview = false }: ThemeBackdro
   }, [themeId]);
 
   const id = themeId ?? activeId;
+  const sfx = preview ? 'prev' : 'bg';
   const cls = `theme-backdrop ${preview ? 'tb-preview' : ''}`;
 
   switch (id) {
@@ -113,19 +130,40 @@ export default function ThemeBackdrop({ themeId, preview = false }: ThemeBackdro
       return (
         <div className={`${cls} tb-singularity`} aria-hidden="true">
           <div className="tb-layer tb-sg-stars" />
+          <svg className="tb-sg-orbits" viewBox="0 0 800 500" fill="none">
+            <ellipse
+              cx="400"
+              cy="250"
+              rx="340"
+              ry="108"
+              transform="rotate(-12 400 250)"
+              stroke="rgba(255,255,255,0.16)"
+              strokeWidth="1"
+              strokeDasharray="6 10"
+            />
+            <ellipse
+              cx="400"
+              cy="250"
+              rx="255"
+              ry="78"
+              transform="rotate(-12 400 250)"
+              stroke="rgba(255,255,255,0.22)"
+              strokeWidth="0.9"
+            />
+            <circle
+              cx="400"
+              cy="250"
+              r="185"
+              stroke="rgba(255,255,255,0.08)"
+              strokeWidth="0.8"
+            />
+          </svg>
+          <div className="tb-sg-lens" />
           <div className="tb-sg-disk-wrap">
             <div className="tb-sg-disk" />
           </div>
+          <div className="tb-sg-flare" />
           <div className="tb-sg-core" />
-        </div>
-      );
-
-    case 'boreal-curtains':
-      return (
-        <div className={`${cls} tb-boreal`} aria-hidden="true">
-          <div className="tb-layer tb-br-stars" />
-          <div className="tb-br-ribbon r1" />
-          <div className="tb-br-ribbon r2" />
         </div>
       );
 
@@ -149,73 +187,187 @@ export default function ThemeBackdrop({ themeId, preview = false }: ThemeBackdro
         </div>
       );
 
-    case 'kintsugi-gold':
+    case 'paper-and-ink':
       return (
-        <div className={`${cls} tb-kintsugi`} aria-hidden="true">
-          <div className="tb-layer tb-kg-texture" />
-          <svg className="tb-kg-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" fill="none">
+        <div className={`${cls} tb-paper-ink`} aria-hidden="true">
+          <svg className="tb-pi-grain" width="100%" height="100%">
+            <filter id={`pi-noise-${sfx}`}>
+              <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+              <feColorMatrix type="saturate" values="0" />
+            </filter>
+            <rect width="100%" height="100%" filter={`url(#pi-noise-${sfx})`} opacity="0.065" />
+          </svg>
+          <div className="tb-layer tb-pi-rules" />
+          <div className="tb-layer tb-pi-vignette" />
+          <svg className="tb-pi-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" fill="none">
             <defs>
-              <linearGradient id="kintsugiGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#d97706" stopOpacity="0.65" />
-                <stop offset="45%" stopColor="#ffe08a" stopOpacity="1" />
-                <stop offset="100%" stopColor="#b45309" stopOpacity="0.7" />
+              <linearGradient id={`pi-wash-${sfx}`} x1="0" y1="0" x2="1" y2="0.4">
+                <stop offset="0%" stopColor="#1a1714" stopOpacity="0.22" />
+                <stop offset="48%" stopColor="#1a1714" stopOpacity="0.11" />
+                <stop offset="100%" stopColor="#1a1714" stopOpacity="0.02" />
+              </linearGradient>
+              <linearGradient id={`pi-stroke-${sfx}`} x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stopColor="#1a1714" stopOpacity="0.2" />
+                <stop offset="65%" stopColor="#3c352d" stopOpacity="0.08" />
+                <stop offset="100%" stopColor="#1a1714" stopOpacity="0" />
               </linearGradient>
             </defs>
-            <path d="M-20 120 L210 185 L340 130 L520 260 L640 245 L790 390 L1020 360 L1230 490" stroke="url(#kintsugiGrad)" strokeWidth="2.5" />
-            <path d="M340 130 L410 40 L485 -20" stroke="url(#kintsugiGrad)" strokeWidth="1.6" />
-            <path d="M520 260 L460 410 L355 520 L290 720" stroke="url(#kintsugiGrad)" strokeWidth="1.9" />
-            <path d="M790 390 L860 540 L940 720" stroke="url(#kintsugiGrad)" strokeWidth="1.6" />
-            <path d="M1020 360 L1090 190 L1220 90" stroke="url(#kintsugiGrad)" strokeWidth="1.5" />
-            <path d="M210 185 L140 340 L-10 420" stroke="url(#kintsugiGrad)" strokeWidth="1.4" />
+            {/* Calligraphic sumi-e sweeping brush arc */}
+            <path
+              d="M-30 560 C180 510, 320 420, 560 445 C780 468, 950 320, 1230 270"
+              stroke={`url(#pi-wash-${sfx})`}
+              strokeWidth="44"
+              strokeLinecap="round"
+            />
+            <path
+              d="M-20 582 C195 538, 330 448, 565 468 C780 486, 970 355, 1230 302"
+              stroke={`url(#pi-stroke-${sfx})`}
+              strokeWidth="12"
+              strokeLinecap="round"
+            />
+            {/* Enso-inspired faint open ink circle */}
+            <path
+              d="M965 110 C1045 92, 1118 148, 1110 228 C1102 308, 1020 342, 950 305 C892 274, 876 196, 916 144"
+              stroke="#1a1714"
+              strokeOpacity="0.12"
+              strokeWidth="18"
+              strokeLinecap="round"
+            />
+            {/* Delicate ink splatters */}
+            <circle cx="882" cy="336" r="4" fill="#1a1714" fillOpacity="0.18" />
+            <circle cx="898" cy="348" r="2.2" fill="#1a1714" fillOpacity="0.15" />
+            <circle cx="242" cy="480" r="3.5" fill="#1a1714" fillOpacity="0.16" />
+            <circle cx="268" cy="462" r="2" fill="#1a1714" fillOpacity="0.14" />
+            <circle cx="640" cy="432" r="2.8" fill="#1a1714" fillOpacity="0.14" />
+            {/* Minimalist vermilion hanko seal stamp */}
+            <g transform="translate(1070 578)" opacity="0.58">
+              <rect x="0" y="0" width="44" height="44" rx="4" stroke="#b91c1c" strokeWidth="2.4" fill="rgba(185,28,28,0.08)" />
+              <path d="M12 14 H32 M22 10 V34 M13 24 H31 M16 32 H28" stroke="#b91c1c" strokeWidth="2" strokeLinecap="round" />
+            </g>
           </svg>
         </div>
       );
 
-    case 'magma-caldera':
+    case 'midnight-espresso':
       return (
-        <div className={`${cls} tb-magma`} aria-hidden="true">
-          <svg className="tb-mg-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" fill="none">
-            <defs>
-              <linearGradient id="magmaGrad" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0%" stopColor="#ff5a1f" stopOpacity="0.95" />
-                <stop offset="50%" stopColor="#ffbe0b" stopOpacity="0.8" />
-                <stop offset="100%" stopColor="#dc2626" stopOpacity="0.4" />
-              </linearGradient>
-            </defs>
-            <path d="M120 710 L185 590 L160 510 L260 430 L310 340" stroke="url(#magmaGrad)" strokeWidth="3" />
-            <path d="M520 710 L560 580 L495 495 L590 420 L660 350 L740 380" stroke="url(#magmaGrad)" strokeWidth="3.5" />
-            <path d="M980 710 L900 570 L955 480 L870 390 L920 290" stroke="url(#magmaGrad)" strokeWidth="2.8" />
-            <path d="M560 580 L710 610 L820 550 L900 570" stroke="url(#magmaGrad)" strokeWidth="2" />
-            <path d="M185 590 L330 620 L460 555 L495 495" stroke="url(#magmaGrad)" strokeWidth="2" />
-          </svg>
-          {MAGMA_EMBERS.map((e, i) => (
+        <div className={`${cls} tb-espresso`} aria-hidden="true">
+          {ESPRESSO_BOKEH.map((b, i) => (
             <span
               key={i}
-              className="tb-mg-ember"
+              className="tb-es-bokeh"
               style={{
-                left: e.left,
-                width: `${preview ? Math.max(3, e.size * 0.7) : e.size}px`,
-                height: `${preview ? Math.max(3, e.size * 0.7) : e.size}px`,
-                animationDuration: e.dur,
-                animationDelay: e.delay,
+                left: b.left,
+                top: b.top,
+                width: `${preview ? b.size * 0.35 : b.size}px`,
+                height: `${preview ? b.size * 0.35 : b.size}px`,
+                animationDuration: b.dur,
+                animationDelay: b.delay,
+              }}
+            />
+          ))}
+          <svg className="tb-es-steam" viewBox="0 0 600 400" preserveAspectRatio="xMidYMax slice" fill="none">
+            <defs>
+              <linearGradient id={`es-steam-${sfx}`} x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stopColor="#e5a962" stopOpacity="0.22" />
+                <stop offset="55%" stopColor="#f5cb8d" stopOpacity="0.12" />
+                <stop offset="100%" stopColor="#e5a962" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path className="tb-es-wisp w1" d="M180 410 C150 310, 220 250, 175 155 C140 85, 195 45, 180 -10" stroke={`url(#es-steam-${sfx})`} strokeWidth="20" strokeLinecap="round" />
+            <path className="tb-es-wisp w2" d="M310 410 C345 320, 270 245, 320 140 C350 78, 295 30, 315 -10" stroke={`url(#es-steam-${sfx})`} strokeWidth="26" strokeLinecap="round" />
+            <path className="tb-es-wisp w3" d="M445 410 C415 305, 480 240, 440 135 C415 70, 460 35, 445 -10" stroke={`url(#es-steam-${sfx})`} strokeWidth="18" strokeLinecap="round" />
+          </svg>
+        </div>
+      );
+
+    case 'moonlit-bamboo':
+      return (
+        <div className={`${cls} tb-moonlit`} aria-hidden="true">
+          <div className="tb-mb-moon" />
+          <div className="tb-mb-mist" />
+          <svg className="tb-mb-bamboo" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" fill="none">
+            <g className="tb-mb-stalk left" stroke="rgba(10, 24, 32, 0.85)" strokeLinecap="round">
+              <path d="M90 710 Q102 450 84 120" strokeWidth="14" />
+              <path d="M94 560 L162 515 M90 420 L170 385 M88 280 L155 245" strokeWidth="3.5" stroke="rgba(136,242,220,0.22)" />
+              <path d="M168 710 Q154 470 178 160" strokeWidth="10" />
+              <path d="M162 490 L232 452 M166 340 L228 310" strokeWidth="2.8" stroke="rgba(136,242,220,0.18)" />
+              <ellipse cx="182" cy="508" rx="22" ry="4" transform="rotate(-28 182 508)" fill="rgba(136,242,220,0.16)" stroke="none" />
+              <ellipse cx="192" cy="374" rx="26" ry="4.5" transform="rotate(-18 192 374)" fill="rgba(136,242,220,0.15)" stroke="none" />
+              <ellipse cx="250" cy="444" rx="22" ry="4" transform="rotate(-22 250 444)" fill="rgba(136,242,220,0.14)" stroke="none" />
+            </g>
+            <g className="tb-mb-stalk right" stroke="rgba(10, 24, 32, 0.85)" strokeLinecap="round">
+              <path d="M1110 710 Q1092 430 1122 100" strokeWidth="15" />
+              <path d="M1104 540 L1026 492 M1108 380 L1020 340 M1116 230 L1044 195" strokeWidth="3.2" stroke="rgba(186,230,253,0.22)" />
+              <path d="M1032 710 Q1048 480 1020 200" strokeWidth="9" />
+              <ellipse cx="1008" cy="482" rx="24" ry="4" transform="rotate(25 1008 482)" fill="rgba(186,230,253,0.16)" stroke="none" />
+              <ellipse cx="998" cy="330" rx="26" ry="4.5" transform="rotate(20 998 330)" fill="rgba(186,230,253,0.15)" stroke="none" />
+            </g>
+          </svg>
+          {MOONLIT_FIREFLIES.map((f, i) => (
+            <span
+              key={i}
+              className="tb-mb-firefly"
+              style={{
+                left: f.left,
+                top: f.top,
+                width: `${preview ? Math.max(2.5, f.size * 0.7) : f.size}px`,
+                height: `${preview ? Math.max(2.5, f.size * 0.7) : f.size}px`,
+                animationDuration: f.dur,
+                animationDelay: f.delay,
               }}
             />
           ))}
         </div>
       );
 
-    case 'botanical-blueprint':
+    case 'velvet-nebula':
       return (
-        <div className={`${cls} tb-blueprint`} aria-hidden="true">
-          <div className="tb-layer tb-bp-grid" />
-          <svg className="tb-bp-svg" viewBox="0 0 400 400" fill="none">
-            <circle cx="200" cy="200" r="170" stroke="#38d9ff" strokeWidth="1" strokeDasharray="8 6" />
-            <circle cx="200" cy="200" r="124" stroke="#fbbf24" strokeWidth="1" strokeOpacity="0.8" />
-            <circle cx="200" cy="200" r="68" stroke="#38d9ff" strokeWidth="1" />
-            <line x1="200" y1="10" x2="200" y2="390" stroke="#38d9ff" strokeWidth="0.8" strokeOpacity="0.7" />
-            <line x1="10" y1="200" x2="390" y2="200" stroke="#38d9ff" strokeWidth="0.8" strokeOpacity="0.7" />
-            <path d="M200 76 L262 200 L200 324 L138 200 Z" stroke="#fbbf24" strokeWidth="0.9" strokeOpacity="0.65" />
+        <div className={`${cls} tb-nebula`} aria-hidden="true">
+          <div className="tb-vn-cloud c1" />
+          <div className="tb-vn-cloud c2" />
+          <svg className="tb-vn-constellation" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" fill="none">
+            <path
+              d="M160 190 L260 140 L370 210 L480 160 M840 150 L930 220 L1050 180 L1110 290 M290 520 L410 470 L510 540"
+              stroke="rgba(226,204,255,0.22)"
+              strokeWidth="1"
+              strokeDasharray="4 6"
+            />
+            {[
+              [160, 190, 2.5], [260, 140, 3], [370, 210, 2.2], [480, 160, 2.8],
+              [840, 150, 3], [930, 220, 2.5], [1050, 180, 2.8], [1110, 290, 2],
+              [290, 520, 2.5], [410, 470, 3], [510, 540, 2.2],
+              [620, 95, 1.8], [720, 380, 2], [110, 410, 1.8], [980, 510, 2.2],
+            ].map(([cx, cy, r], i) => (
+              <circle key={i} cx={cx} cy={cy} r={r} fill={i % 3 === 0 ? '#f472b6' : '#f5f0ff'} opacity="0.8" />
+            ))}
           </svg>
+          <span className="tb-vn-shoot s1" />
+          <span className="tb-vn-shoot s2" />
+          <span className="tb-vn-shoot s3" />
+        </div>
+      );
+
+    case 'crimson-eclipse':
+      return (
+        <div className={`${cls} tb-eclipse`} aria-hidden="true">
+          <div className="tb-ce-mist" />
+          <div className="tb-ce-corona" />
+          <div className="tb-ce-flare" />
+          <div className="tb-ce-core" />
+          {ECLIPSE_MOTES.map((m, i) => (
+            <span
+              key={i}
+              className="tb-ce-mote"
+              style={{
+                left: m.left,
+                top: m.top,
+                width: `${preview ? Math.max(2.5, m.size * 0.7) : m.size}px`,
+                height: `${preview ? Math.max(2.5, m.size * 0.7) : m.size}px`,
+                animationDuration: m.dur,
+                animationDelay: m.delay,
+              }}
+            />
+          ))}
         </div>
       );
 
@@ -234,23 +386,6 @@ export default function ThemeBackdrop({ themeId, preview = false }: ThemeBackdro
               }}
             />
           ))}
-        </div>
-      );
-
-    case 'solarpunk-conservatory':
-      return (
-        <div className={`${cls} tb-solarpunk`} aria-hidden="true">
-          <div className="tb-sp-ray" />
-          <div className="tb-sp-ray r2" />
-          <svg className="tb-sp-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" fill="none">
-            <path d="M60 700 V320 A540 540 0 0 1 1140 320 V700" stroke="#059669" strokeWidth="2" />
-            <path d="M210 700 V350 A390 390 0 0 1 990 350 V700" stroke="#059669" strokeWidth="1.5" />
-            <path d="M360 700 V390 A240 240 0 0 1 840 390 V700" stroke="#d97706" strokeWidth="1.5" />
-            <line x1="600" y1="0" x2="600" y2="700" stroke="#059669" strokeWidth="1" strokeOpacity="0.6" />
-            <line x1="0" y1="420" x2="1200" y2="420" stroke="#059669" strokeWidth="1" strokeOpacity="0.5" />
-            <line x1="220" y1="700" x2="600" y2="120" stroke="#d97706" strokeWidth="1" strokeOpacity="0.45" />
-            <line x1="980" y1="700" x2="600" y2="120" stroke="#d97706" strokeWidth="1" strokeOpacity="0.45" />
-          </svg>
         </div>
       );
   }

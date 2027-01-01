@@ -179,29 +179,65 @@
 }
 
 /* --------------------------------------------------------------------------
-   3. SINGULARITY — Accretion Disk + Deep Starfield
+   3. SINGULARITY — Monochrome Black & White Event Horizon (Gargantua)
    -------------------------------------------------------------------------- */
 .tb-singularity .tb-sg-stars {
   background-image:
-    radial-gradient(1.5px 1.5px at 14% 22%, rgba(255, 255, 255, 0.85), transparent),
-    radial-gradient(1px 1px at 28% 72%, rgba(168, 85, 247, 0.8), transparent),
-    radial-gradient(1.5px 1.5px at 38% 12%, rgba(255, 215, 120, 0.85), transparent),
-    radial-gradient(1px 1px at 66% 18%, rgba(255, 255, 255, 0.75), transparent),
-    radial-gradient(1.5px 1.5px at 82% 62%, rgba(168, 85, 247, 0.85), transparent),
-    radial-gradient(1px 1px at 90% 24%, rgba(255, 255, 255, 0.7), transparent),
-    radial-gradient(1px 1px at 8% 80%, rgba(255, 255, 255, 0.65), transparent),
-    radial-gradient(1.5px 1.5px at 74% 86%, rgba(255, 183, 3, 0.7), transparent);
-  opacity: 0.65;
+    radial-gradient(1.6px 1.6px at 11% 18%, rgba(255, 255, 255, 0.95), transparent),
+    radial-gradient(1px 1px at 24% 68%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 36% 11%, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1px 1px at 58% 16%, rgba(212, 212, 216, 0.8), transparent),
+    radial-gradient(1.4px 1.4px at 72% 74%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 86% 26%, rgba(255, 255, 255, 0.78), transparent),
+    radial-gradient(1.2px 1.2px at 8% 82%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 92% 78%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 44% 88%, rgba(228, 228, 231, 0.65), transparent),
+    radial-gradient(1px 1px at 66% 8%, rgba(255, 255, 255, 0.75), transparent);
+  opacity: 0.75;
   animation: tb-twinkle 4.5s ease-in-out infinite alternate;
 }
 
+.tb-singularity .tb-sg-orbits {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(86vw, 940px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  opacity: 0.7;
+  animation: tb-orbit-breathe 12s ease-in-out infinite alternate;
+}
+
+/* Gravitational-lensing vertical Einstein halo behind the event horizon */
+.tb-singularity .tb-sg-lens {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(29vw, 290px);
+  height: min(29vw, 290px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    transparent 52%,
+    rgba(255, 255, 255, 0.9) 56%,
+    rgba(228, 228, 231, 0.45) 60%,
+    rgba(255, 255, 255, 0.08) 70%,
+    transparent 78%
+  );
+  filter: blur(2.5px);
+  opacity: 0.72;
+  animation: tb-lens-pulse 7s ease-in-out infinite alternate;
+}
+
+/* Tilted monochrome relativistic accretion disk */
 .tb-singularity .tb-sg-disk-wrap {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: min(68vw, 680px);
-  height: min(68vw, 680px);
-  transform: translate(-50%, -50%) rotate(-16deg) scaleY(0.32);
+  width: min(76vw, 760px);
+  height: min(76vw, 760px);
+  transform: translate(-50%, -50%) rotate(-12deg) scaleY(0.24);
 }
 
 .tb-singularity .tb-sg-disk {
@@ -210,101 +246,99 @@
   border-radius: 50%;
   background: conic-gradient(
     from 0deg,
-    rgba(255, 183, 3, 0.08),
-    rgba(255, 183, 3, 0.62),
-    rgba(255, 106, 0, 0.42),
-    rgba(168, 85, 247, 0.48),
-    rgba(255, 183, 3, 0.10),
-    rgba(255, 209, 102, 0.52),
-    rgba(168, 85, 247, 0.35),
-    rgba(255, 183, 3, 0.08)
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.95),
+    rgba(161, 161, 170, 0.42),
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.88),
+    rgba(113, 113, 122, 0.35),
+    rgba(255, 255, 255, 0.08)
   );
-  -webkit-mask-image: radial-gradient(circle, transparent 34%, #000 40%, #000 62%, transparent 72%);
-  mask-image: radial-gradient(circle, transparent 34%, #000 40%, #000 62%, transparent 72%);
-  filter: blur(4px);
-  opacity: 0.55;
-  animation: tb-spin-slow 24s linear infinite;
+  -webkit-mask-image: radial-gradient(circle, transparent 29%, #000 34%, #000 54%, rgba(0, 0, 0, 0.55) 62%, transparent 72%);
+  mask-image: radial-gradient(circle, transparent 29%, #000 34%, #000 54%, rgba(0, 0, 0, 0.55) 62%, transparent 72%);
+  filter: blur(1.5px);
+  box-shadow: 0 0 60px rgba(255, 255, 255, 0.35);
+  opacity: 0.78;
+  animation: tb-spin-slow 18s linear infinite;
 }
 
+/* Razor-sharp horizontal white light streak across the event horizon */
+.tb-singularity .tb-sg-flare {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(82vw, 820px);
+  height: 2px;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.18) 20%,
+    rgba(255, 255, 255, 0.92) 48%,
+    rgba(255, 255, 255, 0.92) 52%,
+    rgba(255, 255, 255, 0.18) 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 22px rgba(255, 255, 255, 0.65), 0 0 55px rgba(255, 255, 255, 0.25);
+  opacity: 0.6;
+}
+
+/* Pitch-black event horizon core with crisp white photon rim */
 .tb-singularity .tb-sg-core {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: min(20vw, 190px);
-  height: min(20vw, 190px);
+  width: min(19vw, 186px);
+  height: min(19vw, 186px);
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(circle, #010104 58%, rgba(255, 183, 3, 0.35) 70%, rgba(168, 85, 247, 0.14) 84%, transparent 100%);
-  box-shadow: 0 0 55px rgba(255, 183, 3, 0.24), inset 0 0 28px rgba(0, 0, 0, 0.98);
-  opacity: 0.72;
+  background: #000000;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.12),
+    0 0 38px rgba(255, 255, 255, 0.42),
+    0 0 90px rgba(255, 255, 255, 0.16),
+    inset 0 0 30px #000000;
 }
 
+.tb-preview.tb-singularity .tb-sg-orbits {
+  width: 240px;
+}
+.tb-preview.tb-singularity .tb-sg-lens {
+  width: 82px;
+  height: 82px;
+}
 .tb-preview.tb-singularity .tb-sg-disk-wrap {
-  width: 210px;
-  height: 210px;
+  width: 230px;
+  height: 230px;
+}
+.tb-preview.tb-singularity .tb-sg-flare {
+  width: 250px;
 }
 .tb-preview.tb-singularity .tb-sg-core {
-  width: 56px;
-  height: 56px;
+  width: 52px;
+  height: 52px;
 }
 
+@keyframes tb-lens-pulse {
+  from { opacity: 0.56; transform: translate(-50%, -50%) scale(0.97); }
+  to { opacity: 0.86; transform: translate(-50%, -50%) scale(1.03); }
+}
+@keyframes tb-orbit-breathe {
+  from { opacity: 0.45; }
+  to { opacity: 0.82; }
+}
 @keyframes tb-spin-slow {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
 @keyframes tb-twinkle {
   from { opacity: 0.42; }
-  to { opacity: 0.88; }
+  to { opacity: 0.9; }
 }
 
 /* --------------------------------------------------------------------------
-   4. BOREAL CURTAINS — Northern Lights Aurora Ribbons
-   -------------------------------------------------------------------------- */
-.tb-boreal .tb-br-ribbon {
-  position: absolute;
-  top: -18%;
-  left: -10%;
-  width: 120%;
-  height: 68%;
-  filter: blur(36px);
-  opacity: 0.42;
-  border-radius: 50%;
-  animation: tb-aurora-drift 14s ease-in-out infinite alternate;
-}
-
-.tb-boreal .tb-br-ribbon.r1 {
-  background: linear-gradient(95deg, transparent 8%, rgba(46, 242, 177, 0.55) 32%, rgba(56, 189, 248, 0.45) 56%, rgba(129, 140, 248, 0.38) 78%, transparent 95%);
-  transform: rotate(-8deg) translateY(0%);
-}
-.tb-boreal .tb-br-ribbon.r2 {
-  top: 4%;
-  height: 58%;
-  background: linear-gradient(85deg, transparent 10%, rgba(129, 140, 248, 0.45) 28%, rgba(46, 242, 177, 0.52) 60%, rgba(20, 184, 166, 0.28) 82%, transparent 96%);
-  animation-duration: 18s;
-  animation-delay: -5s;
-}
-.tb-boreal .tb-br-stars {
-  background-image:
-    radial-gradient(1.5px 1.5px at 18% 12%, rgba(255, 255, 255, 0.75), transparent),
-    radial-gradient(1px 1px at 46% 24%, rgba(255, 255, 255, 0.65), transparent),
-    radial-gradient(1.5px 1.5px at 72% 8%, rgba(46, 242, 177, 0.7), transparent),
-    radial-gradient(1px 1px at 88% 28%, rgba(255, 255, 255, 0.6), transparent);
-  opacity: 0.65;
-}
-
-.tb-preview.tb-boreal .tb-br-ribbon {
-  filter: blur(16px);
-  opacity: 0.62;
-}
-
-@keyframes tb-aurora-drift {
-  0% { transform: rotate(-9deg) translate(-4%, -2%) scaleY(0.92); }
-  50% { transform: rotate(-3deg) translate(3%, 4%) scaleY(1.12); }
-  100% { transform: rotate(-11deg) translate(6%, -1%) scaleY(0.96); }
-}
-
-/* --------------------------------------------------------------------------
-   5. KYOTO NEON RAIN — Falling Diagonal Rain + Vertical Lantern Glows
+   4. KYOTO NEON RAIN — Falling Diagonal Rain + Vertical Lantern Glows
    -------------------------------------------------------------------------- */
 .tb-kyoto .tb-ky-lantern {
   position: absolute;
@@ -350,102 +384,326 @@
 }
 
 /* --------------------------------------------------------------------------
-   6. KINTSUGI GOLD — Matte Ceramic + Shimmering Gold Fracture Seams
+   5. PAPER & INK — Cotton Rag Grain + Ruled Margin + Sumi-e Brush + Seal
    -------------------------------------------------------------------------- */
-.tb-kintsugi .tb-kg-texture {
-  background-image:
-    radial-gradient(circle at 22% 30%, rgba(255, 255, 255, 0.03), transparent 45%),
-    radial-gradient(circle at 76% 68%, rgba(245, 196, 81, 0.04), transparent 50%),
-    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.012) 0px, rgba(255, 255, 255, 0.012) 1px, transparent 1px, transparent 9px);
+.tb-paper-ink .tb-pi-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
 }
 
-.tb-kintsugi .tb-kg-svg {
+.tb-paper-ink .tb-pi-rules {
+  background-image:
+    linear-gradient(to right, transparent 68px, rgba(185, 28, 28, 0.14) 68px, rgba(185, 28, 28, 0.14) 69px, transparent 69px),
+    repeating-linear-gradient(to bottom, transparent 0px, transparent 35px, rgba(26, 23, 20, 0.055) 35px, rgba(26, 23, 20, 0.055) 36px);
+}
+
+.tb-paper-ink .tb-pi-vignette {
+  background: radial-gradient(ellipse at 50% 45%, transparent 56%, rgba(110, 92, 64, 0.18) 100%);
+}
+
+.tb-paper-ink .tb-pi-svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.42;
-  animation: tb-gold-shimmer 6s ease-in-out infinite alternate;
 }
 
-.tb-preview.tb-kintsugi .tb-kg-svg {
-  opacity: 0.72;
-}
-
-@keyframes tb-gold-shimmer {
-  from { opacity: 0.28; filter: drop-shadow(0 0 2px rgba(245, 196, 81, 0.25)); }
-  to { opacity: 0.55; filter: drop-shadow(0 0 8px rgba(245, 196, 81, 0.55)); }
+.tb-preview.tb-paper-ink .tb-pi-rules {
+  background-image:
+    linear-gradient(to right, transparent 22px, rgba(185, 28, 28, 0.22) 22px, rgba(185, 28, 28, 0.22) 23px, transparent 23px),
+    repeating-linear-gradient(to bottom, transparent 0px, transparent 15px, rgba(26, 23, 20, 0.09) 15px, rgba(26, 23, 20, 0.09) 16px);
 }
 
 /* --------------------------------------------------------------------------
-   7. MAGMA CALDERA — Molten Lava Veins + Rising Sparks
+   6. MIDNIGHT ESPRESSO — Candlelit Bokeh + Rising Crema Steam Wisps
    -------------------------------------------------------------------------- */
-.tb-magma .tb-mg-svg {
+.tb-espresso .tb-es-bokeh {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.36;
-  animation: tb-lava-pulse 5.5s ease-in-out infinite alternate;
-}
-
-.tb-magma .tb-mg-ember {
-  position: absolute;
-  bottom: -14px;
   border-radius: 50%;
-  background: radial-gradient(circle, #fff3b0 0%, #ffbe0b 38%, #ff5a1f 75%, transparent 100%);
-  box-shadow: 0 0 12px rgba(255, 90, 31, 0.75);
-  animation: tb-ember-rise linear infinite;
+  background: radial-gradient(circle, rgba(229, 169, 98, 0.24) 0%, rgba(196, 122, 71, 0.08) 52%, transparent 74%);
+  filter: blur(18px);
+  animation: tb-bokeh-float ease-in-out infinite alternate;
 }
 
-.tb-preview.tb-magma .tb-mg-svg {
-  opacity: 0.65;
-}
-
-@keyframes tb-lava-pulse {
-  from { opacity: 0.25; filter: drop-shadow(0 0 4px rgba(255, 90, 31, 0.35)); }
-  to { opacity: 0.5; filter: drop-shadow(0 0 14px rgba(255, 190, 11, 0.65)); }
-}
-@keyframes tb-ember-rise {
-  0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
-  20% { opacity: 0.85; }
-  75% { opacity: 0.55; }
-  100% { transform: translateY(-102vh) translateX(-28px) scale(0.35); opacity: 0; }
-}
-
-/* --------------------------------------------------------------------------
-   8. BOTANICAL BLUEPRINT — Drafting Grid + Rotating Compass Arcs
-   -------------------------------------------------------------------------- */
-.tb-blueprint .tb-bp-grid {
-  background-image:
-    linear-gradient(to right, rgba(56, 217, 255, 0.10) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 217, 255, 0.10) 1px, transparent 1px),
-    linear-gradient(to right, rgba(56, 217, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 217, 255, 0.04) 1px, transparent 1px);
-  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
-}
-
-.tb-blueprint .tb-bp-svg {
+.tb-espresso .tb-es-steam {
   position: absolute;
-  right: -8%;
-  top: -12%;
-  width: min(62vw, 620px);
-  height: min(62vw, 620px);
-  opacity: 0.24;
-  animation: tb-spin-slow 60s linear infinite;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: blur(8px);
+  opacity: 0.85;
 }
 
-.tb-preview.tb-blueprint .tb-bp-grid {
-  background-size: 28px 28px, 28px 28px, 7px 7px, 7px 7px;
+.tb-espresso .tb-es-wisp {
+  animation: tb-steam-drift 9s ease-in-out infinite alternate;
 }
-.tb-preview.tb-blueprint .tb-bp-svg {
-  width: 150px;
-  height: 150px;
-  opacity: 0.42;
+.tb-espresso .tb-es-wisp.w2 { animation-duration: 12s; animation-delay: -4s; }
+.tb-espresso .tb-es-wisp.w3 { animation-duration: 10.5s; animation-delay: -7s; }
+
+.tb-preview.tb-espresso .tb-es-bokeh {
+  filter: blur(8px);
+}
+.tb-preview.tb-espresso .tb-es-steam {
+  filter: blur(3px);
+}
+
+@keyframes tb-bokeh-float {
+  from { transform: translate(-12px, 10px) scale(0.92); opacity: 0.45; }
+  to { transform: translate(14px, -16px) scale(1.08); opacity: 0.88; }
+}
+@keyframes tb-steam-drift {
+  from { transform: translateX(-10px) translateY(6px); opacity: 0.5; }
+  to { transform: translateX(12px) translateY(-10px); opacity: 0.95; }
 }
 
 /* --------------------------------------------------------------------------
-   9. SAKURA PAPER — Soft Washi Grain + Drifting Cherry Blossom Petals
+   7. MOONLIT BAMBOO — Pale Full Moon + Bamboo Silhouettes + Fireflies
+   -------------------------------------------------------------------------- */
+.tb-moonlit .tb-mb-moon {
+  position: absolute;
+  right: 12%;
+  top: 10%;
+  width: min(22vw, 190px);
+  height: min(22vw, 190px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #f0f9ff 0%, #dbeafe 55%, rgba(147, 197, 253, 0.35) 75%, transparent 100%);
+  box-shadow:
+    0 0 80px rgba(186, 230, 253, 0.35),
+    0 0 180px rgba(136, 242, 220, 0.16);
+  opacity: 0.58;
+}
+
+.tb-moonlit .tb-mb-mist {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -4%;
+  height: 36%;
+  background: linear-gradient(to top, rgba(136, 242, 220, 0.12) 0%, rgba(147, 197, 253, 0.05) 45%, transparent 100%);
+  filter: blur(20px);
+  animation: tb-mist-drift 12s ease-in-out infinite alternate;
+}
+
+.tb-moonlit .tb-mb-bamboo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
+}
+
+.tb-moonlit .tb-mb-stalk.left {
+  transform-origin: 120px 700px;
+  animation: tb-bamboo-sway 9s ease-in-out infinite alternate;
+}
+.tb-moonlit .tb-mb-stalk.right {
+  transform-origin: 1080px 700px;
+  animation: tb-bamboo-sway 11s ease-in-out infinite alternate-reverse;
+}
+
+.tb-moonlit .tb-mb-firefly {
+  position: absolute;
+  border-radius: 50%;
+  background: #a7f3d0;
+  box-shadow: 0 0 10px rgba(136, 242, 220, 0.85), 0 0 20px rgba(136, 242, 220, 0.45);
+  animation: tb-firefly-pulse ease-in-out infinite alternate;
+}
+
+.tb-preview.tb-moonlit .tb-mb-moon {
+  width: 48px;
+  height: 48px;
+  right: 10%;
+  top: 12%;
+  opacity: 0.8;
+}
+
+@keyframes tb-bamboo-sway {
+  from { transform: rotate(-1.6deg); }
+  to { transform: rotate(1.8deg); }
+}
+@keyframes tb-mist-drift {
+  from { transform: translateX(-3%); }
+  to { transform: translateX(3%); }
+}
+@keyframes tb-firefly-pulse {
+  from { transform: translateY(0) scale(0.7); opacity: 0.2; }
+  to { transform: translateY(-18px) scale(1.2); opacity: 0.9; }
+}
+
+/* --------------------------------------------------------------------------
+   8. VELVET NEBULA — Lavender/Rose Clouds + Constellations + Shooting Stars
+   -------------------------------------------------------------------------- */
+.tb-nebula .tb-vn-cloud {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(54px);
+  opacity: 0.42;
+  animation: tb-nebula-drift 16s ease-in-out infinite alternate;
+}
+.tb-nebula .tb-vn-cloud.c1 {
+  left: -8%;
+  top: -10%;
+  width: 58vw;
+  height: 58vw;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.55) 0%, rgba(196, 155, 255, 0.22) 45%, transparent 72%);
+}
+.tb-nebula .tb-vn-cloud.c2 {
+  right: -10%;
+  bottom: -14%;
+  width: 56vw;
+  height: 56vw;
+  background: radial-gradient(circle, rgba(244, 114, 182, 0.48) 0%, rgba(139, 92, 246, 0.2) 48%, transparent 72%);
+  animation-delay: -6s;
+}
+
+.tb-nebula .tb-vn-constellation {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.72;
+  animation: tb-twinkle 5.5s ease-in-out infinite alternate;
+}
+
+.tb-nebula .tb-vn-shoot {
+  position: absolute;
+  width: 130px;
+  height: 1.8px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(196, 155, 255, 0.45), transparent);
+  box-shadow: 0 0 12px rgba(226, 204, 255, 0.7);
+  opacity: 0;
+  animation: tb-shoot-star 9s linear infinite;
+}
+.tb-nebula .tb-vn-shoot.s1 { top: 14%; left: 72%; animation-delay: 0s; }
+.tb-nebula .tb-vn-shoot.s2 { top: 32%; left: 90%; animation-delay: -3.2s; animation-duration: 11s; }
+.tb-nebula .tb-vn-shoot.s3 { top: 6%; left: 48%; animation-delay: -6.4s; animation-duration: 10s; }
+
+.tb-preview.tb-nebula .tb-vn-cloud {
+  filter: blur(22px);
+  opacity: 0.58;
+}
+.tb-preview.tb-nebula .tb-vn-shoot {
+  width: 48px;
+}
+
+@keyframes tb-nebula-drift {
+  from { transform: translate(-3%, -2%) scale(0.95); }
+  to { transform: translate(4%, 3%) scale(1.06); }
+}
+@keyframes tb-shoot-star {
+  0% { transform: translate(0, 0) rotate(-32deg); opacity: 0; }
+  4% { opacity: 0.95; }
+  14% { transform: translate(-34vw, 21vw) rotate(-32deg); opacity: 0; }
+  100% { transform: translate(-34vw, 21vw) rotate(-32deg); opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   9. CRIMSON ECLIPSE — Obsidian Noir Solar Eclipse + Vermilion Corona
+   -------------------------------------------------------------------------- */
+.tb-eclipse .tb-ce-mist {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(74vw, 720px);
+  height: min(74vw, 720px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 56, 92, 0.28) 0%, rgba(159, 18, 57, 0.14) 38%, transparent 70%);
+  filter: blur(26px);
+  animation: tb-corona-pulse 6s ease-in-out infinite alternate;
+}
+
+.tb-eclipse .tb-ce-corona {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(29vw, 280px);
+  height: min(29vw, 280px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 56, 92, 0.28),
+    rgba(255, 130, 152, 0.95),
+    rgba(255, 56, 92, 0.45),
+    rgba(253, 164, 175, 0.72),
+    rgba(190, 18, 60, 0.35),
+    rgba(255, 56, 92, 0.92),
+    rgba(255, 56, 92, 0.28)
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 52%, #000 57%, rgba(0, 0, 0, 0.45) 68%, transparent 78%);
+  mask-image: radial-gradient(circle, transparent 52%, #000 57%, rgba(0, 0, 0, 0.45) 68%, transparent 78%);
+  filter: blur(3px);
+  opacity: 0.82;
+  animation: tb-spin-slow 22s linear infinite;
+}
+
+/* Bright diamond-ring flare on the upper-right rim */
+.tb-eclipse .tb-ce-flare {
+  position: absolute;
+  left: calc(50% + min(8.2vw, 79px));
+  top: calc(50% - min(8.2vw, 79px));
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #fda4af 30%, rgba(255, 56, 92, 0.55) 60%, transparent 100%);
+  box-shadow: 0 0 32px rgba(255, 56, 92, 0.85), 0 0 60px rgba(253, 164, 175, 0.45);
+  opacity: 0.8;
+}
+
+.tb-eclipse .tb-ce-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(21vw, 200px);
+  height: min(21vw, 200px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #060304;
+  border: 1px solid rgba(255, 110, 138, 0.72);
+  box-shadow:
+    0 0 28px rgba(255, 56, 92, 0.42),
+    inset 0 0 34px #000000;
+}
+
+.tb-eclipse .tb-ce-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: #ff7a93;
+  box-shadow: 0 0 10px rgba(255, 56, 92, 0.85);
+  animation: tb-mote-rise ease-in-out infinite alternate;
+}
+
+.tb-preview.tb-eclipse .tb-ce-corona {
+  width: 92px;
+  height: 92px;
+}
+.tb-preview.tb-eclipse .tb-ce-core {
+  width: 60px;
+  height: 60px;
+}
+.tb-preview.tb-eclipse .tb-ce-flare {
+  left: calc(50% + 22px);
+  top: calc(50% - 22px);
+  width: 12px;
+  height: 12px;
+}
+
+@keyframes tb-corona-pulse {
+  from { transform: translate(-50%, -50%) scale(0.96); opacity: 0.65; }
+  to { transform: translate(-50%, -50%) scale(1.04); opacity: 0.95; }
+}
+@keyframes tb-mote-rise {
+  from { transform: translateY(8px); opacity: 0.25; }
+  to { transform: translateY(-28px); opacity: 0.85; }
+}
+
+/* --------------------------------------------------------------------------
+   10. SAKURA PAPER — Soft Washi Grain + Drifting Cherry Blossom Petals
    -------------------------------------------------------------------------- */
 .tb-sakura .tb-sk-wash {
   background:
@@ -475,47 +733,6 @@
   12% { opacity: 0.75; }
   85% { opacity: 0.6; }
   100% { transform: translate(22vw, 112vh) rotate(420deg); opacity: 0; }
-}
-
-/* --------------------------------------------------------------------------
-   10. SOLARPUNK CONSERVATORY — Sunbeams + Botanical Arched Lattice
-   -------------------------------------------------------------------------- */
-.tb-solarpunk .tb-sp-ray {
-  position: absolute;
-  top: -20%;
-  right: 8%;
-  width: 24vw;
-  height: 140%;
-  background: linear-gradient(180deg, rgba(251, 191, 36, 0.22) 0%, rgba(251, 191, 36, 0.06) 55%, transparent 90%);
-  filter: blur(26px);
-  transform: rotate(24deg);
-  animation: tb-sunbeam-breathe 9s ease-in-out infinite alternate;
-}
-.tb-solarpunk .tb-sp-ray.r2 {
-  right: 30%;
-  width: 18vw;
-  opacity: 0.7;
-  animation-delay: -4s;
-}
-
-.tb-solarpunk .tb-sp-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.20;
-}
-
-.tb-preview.tb-solarpunk .tb-sp-svg {
-  opacity: 0.36;
-}
-.tb-preview.tb-solarpunk .tb-sp-ray {
-  filter: blur(10px);
-}
-
-@keyframes tb-sunbeam-breathe {
-  from { opacity: 0.45; transform: rotate(22deg) translateX(-1%); }
-  to { opacity: 0.85; transform: rotate(26deg) translateX(2%); }
 }
 
 /* Accessibility: pause animated layers when user prefers reduced motion */
