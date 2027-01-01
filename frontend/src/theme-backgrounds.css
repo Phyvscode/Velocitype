@@ -326,7 +326,7 @@
    8. VELVET NEBULA — Deep Midnight-Blue Sky + Glowing Stars + Cosmic Silk
    -------------------------------------------------------------------------- */
 .tb-nebula .tb-vn-sky {
-  background: linear-gradient(180deg, #01040d 0%, #030a20 44%, #061436 78%, #040c24 100%);
+  background: linear-gradient(180deg, #01030a 0%, #020718 46%, #040d26 82%, #020614 100%);
 }
 
 .tb-nebula .tb-vn-band {
@@ -339,12 +339,12 @@
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(29, 78, 216, 0.12) 26%,
-    rgba(139, 92, 246, 0.08) 52%,
-    rgba(30, 64, 175, 0.09) 76%,
+    rgba(15, 38, 102, 0.14) 28%,
+    rgba(22, 52, 132, 0.12) 52%,
+    rgba(12, 32, 88, 0.1) 76%,
     transparent 100%
   );
-  opacity: 0.85;
+  opacity: 0.72;
 }
 
 .tb-nebula .tb-vn-cloud {
@@ -357,16 +357,16 @@
   top: -14%;
   width: 64vw;
   height: 64vw;
-  opacity: 0.5;
-  background: radial-gradient(circle, rgba(29, 78, 216, 0.34) 0%, rgba(30, 64, 175, 0.16) 40%, rgba(30, 58, 138, 0.05) 62%, transparent 76%);
+  opacity: 0.42;
+  background: radial-gradient(circle, rgba(15, 42, 114, 0.32) 0%, rgba(10, 28, 78, 0.16) 44%, transparent 76%);
 }
 .tb-nebula .tb-vn-cloud.c2 {
   right: -14%;
   bottom: -18%;
   width: 62vw;
   height: 62vw;
-  opacity: 0.42;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.24) 0%, rgba(168, 85, 247, 0.09) 42%, rgba(88, 28, 135, 0.02) 64%, transparent 76%);
+  opacity: 0.38;
+  background: radial-gradient(circle, rgba(12, 34, 96, 0.3) 0%, rgba(8, 22, 66, 0.14) 46%, transparent 76%);
   animation-delay: -6s;
 }
 .tb-nebula .tb-vn-cloud.c3 {
@@ -374,8 +374,8 @@
   top: -16%;
   width: 50vw;
   height: 50vw;
-  opacity: 0.46;
-  background: radial-gradient(circle, rgba(30, 64, 175, 0.36) 0%, rgba(29, 78, 216, 0.13) 44%, transparent 74%);
+  opacity: 0.38;
+  background: radial-gradient(circle, rgba(18, 48, 128, 0.28) 0%, rgba(10, 28, 78, 0.12) 46%, transparent 74%);
   animation-delay: -11s;
   animation-duration: 22s;
 }
@@ -384,8 +384,8 @@
   top: 26%;
   width: 44vw;
   height: 40vw;
-  opacity: 0.28;
-  background: radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, rgba(99, 102, 241, 0.08) 44%, transparent 74%);
+  opacity: 0.26;
+  background: radial-gradient(circle, rgba(20, 52, 138, 0.18) 0%, rgba(10, 28, 78, 0.08) 46%, transparent 74%);
   animation-delay: -4s;
   animation-duration: 16s;
 }
@@ -413,8 +413,8 @@
   width: 160px;
   height: 2px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 1), rgba(226, 196, 255, 0.65) 35%, rgba(255, 126, 182, 0.2) 70%, transparent);
-  box-shadow: 0 0 14px rgba(240, 217, 255, 0.8);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.45) 42%, transparent);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.72);
   opacity: 0;
   animation: tb-shoot-star 9s linear infinite;
 }
@@ -427,7 +427,7 @@
   height: 6px;
   border-radius: 50%;
   background: #ffffff;
-  box-shadow: 0 0 12px 3px rgba(255, 255, 255, 0.9), 0 0 22px 6px rgba(212, 165, 255, 0.6);
+  box-shadow: 0 0 12px 3px rgba(255, 255, 255, 0.92);
 }
 .tb-nebula .tb-vn-shoot.s1 { top: 14%; left: 74%; animation-delay: 0s; }
 .tb-nebula .tb-vn-shoot.s2 { top: 34%; left: 92%; animation-delay: -3.2s; animation-duration: 11s; }

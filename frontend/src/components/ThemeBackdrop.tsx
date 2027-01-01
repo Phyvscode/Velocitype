@@ -68,30 +68,30 @@ const GOLDEN_MOTES = [
 const SYNTHWAVE_RAYS = [-660, -520, -390, -275, -170, -80, 0, 80, 170, 275, 390, 520, 660];
 const SYNTHWAVE_H_LINES = [0, 0.14, 0.28, 0.42, 0.56, 0.70, 0.84];
 
-const NEBULA_STARS: Array<[number, number, number, 'w' | 'b' | 'g' | 'r']> = [
-  [84, 92, 1.5, 'w'], [148, 172, 2.0, 'b'], [216, 86, 1.3, 'w'],
-  [274, 210, 2.2, 'r'], [342, 118, 1.6, 'g'], [412, 64, 1.4, 'b'],
-  [486, 196, 1.9, 'w'], [548, 112, 1.5, 'b'], [612, 242, 1.7, 'r'],
-  [688, 84, 2.1, 'g'], [754, 184, 1.4, 'b'], [822, 128, 2.1, 'w'],
-  [894, 214, 1.6, 'r'], [966, 98, 1.8, 'b'], [1042, 168, 1.5, 'w'],
-  [1118, 114, 1.9, 'g'], [116, 364, 1.6, 'b'], [238, 412, 1.3, 'w'],
-  [318, 528, 1.9, 'r'], [428, 446, 1.5, 'g'], [534, 572, 1.7, 'b'],
-  [648, 468, 1.4, 'w'], [738, 586, 2.0, 'r'], [832, 438, 1.6, 'b'],
-  [924, 542, 1.8, 'w'], [1018, 476, 1.4, 'g'], [1096, 568, 1.9, 'b'],
-  [168, 598, 1.5, 'w'], [598, 344, 1.3, 'g'], [864, 326, 1.5, 'b'],
+const NEBULA_STARS: Array<[number, number, number]> = [
+  [84, 92, 1.5], [148, 172, 2.0], [216, 86, 1.3],
+  [274, 210, 2.2], [342, 118, 1.6], [412, 64, 1.4],
+  [486, 196, 1.9], [548, 112, 1.5], [612, 242, 1.7],
+  [688, 84, 2.1], [754, 184, 1.4], [822, 128, 2.1],
+  [894, 214, 1.6], [966, 98, 1.8], [1042, 168, 1.5],
+  [1118, 114, 1.9], [116, 364, 1.6], [238, 412, 1.3],
+  [318, 528, 1.9], [428, 446, 1.5], [534, 572, 1.7],
+  [648, 468, 1.4], [738, 586, 2.0], [832, 438, 1.6],
+  [924, 542, 1.8], [1018, 476, 1.4], [1096, 568, 1.9],
+  [168, 598, 1.5], [598, 344, 1.3], [864, 326, 1.5],
 ];
 
-const NEBULA_DIAMONDS: Array<{ x: number; y: number; s: number; color: string; glow: 'w' | 'b' | 'g' | 'r'; delay: string }> = [
-  { x: 196, y: 158, s: 13, color: '#ffffff', glow: 'b', delay: '0s' },
-  { x: 462, y: 132, s: 10, color: '#eef2ff', glow: 'b', delay: '-1.4s' },
-  { x: 718, y: 248, s: 14, color: '#fff5fa', glow: 'r', delay: '-2.6s' },
-  { x: 962, y: 164, s: 11, color: '#fff8e1', glow: 'g', delay: '-0.8s' },
-  { x: 294, y: 462, s: 12, color: '#f4f7ff', glow: 'w', delay: '-3.1s' },
-  { x: 842, y: 486, s: 11, color: '#fff1f7', glow: 'r', delay: '-1.9s' },
-  { x: 1068, y: 382, s: 9.5, color: '#ffffff', glow: 'b', delay: '-2.2s' },
-  { x: 586, y: 92, s: 11.5, color: '#e0f2fe', glow: 'b', delay: '-1.1s' },
-  { x: 118, y: 274, s: 10, color: '#fff9ea', glow: 'g', delay: '-2.9s' },
-  { x: 642, y: 548, s: 10.5, color: '#f5f3ff', glow: 'w', delay: '-0.5s' },
+const NEBULA_DIAMONDS: Array<{ x: number; y: number; s: number; delay: string }> = [
+  { x: 196, y: 158, s: 13, delay: '0s' },
+  { x: 462, y: 132, s: 10, delay: '-1.4s' },
+  { x: 718, y: 248, s: 14, delay: '-2.6s' },
+  { x: 962, y: 164, s: 11, delay: '-0.8s' },
+  { x: 294, y: 462, s: 12, delay: '-3.1s' },
+  { x: 842, y: 486, s: 11, delay: '-1.9s' },
+  { x: 1068, y: 382, s: 9.5, delay: '-2.2s' },
+  { x: 586, y: 92, s: 11.5, delay: '-1.1s' },
+  { x: 118, y: 274, s: 10, delay: '-2.9s' },
+  { x: 642, y: 548, s: 10.5, delay: '-0.5s' },
 ];
 
 export default function ThemeBackdrop({ themeId, preview = false }: ThemeBackdropProps) {
@@ -459,63 +459,45 @@ export default function ThemeBackdrop({ themeId, preview = false }: ThemeBackdro
           >
             <defs>
               <radialGradient id={`vn-glow-w-${sfx}`} cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
-                <stop offset="28%" stopColor="#e0e7ff" stopOpacity="0.52" />
-                <stop offset="62%" stopColor="#a5b4fc" stopOpacity="0.16" />
-                <stop offset="100%" stopColor="#6366f1" stopOpacity="0" />
-              </radialGradient>
-              <radialGradient id={`vn-glow-b-${sfx}`} cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
-                <stop offset="28%" stopColor="#bae6fd" stopOpacity="0.55" />
-                <stop offset="62%" stopColor="#3b82f6" stopOpacity="0.2" />
-                <stop offset="100%" stopColor="#1d4ed8" stopOpacity="0" />
-              </radialGradient>
-              <radialGradient id={`vn-glow-g-${sfx}`} cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
-                <stop offset="28%" stopColor="#fde68a" stopOpacity="0.5" />
-                <stop offset="62%" stopColor="#fbbf24" stopOpacity="0.14" />
-                <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
-              </radialGradient>
-              <radialGradient id={`vn-glow-r-${sfx}`} cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
-                <stop offset="28%" stopColor="#fbcfe8" stopOpacity="0.52" />
-                <stop offset="62%" stopColor="#c084fc" stopOpacity="0.18" />
-                <stop offset="100%" stopColor="#7c3aed" stopOpacity="0" />
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
+                <stop offset="28%" stopColor="rgba(255,255,255,0.48)" />
+                <stop offset="62%" stopColor="rgba(235,244,255,0.12)" />
+                <stop offset="100%" stopColor="rgba(255,255,255,0)" />
               </radialGradient>
             </defs>
 
-            {/* Delicate ethereal constellation threads */}
+            {/* Subtle pure-white constellation threads */}
             <path
               d="M196 158 L274 210 L342 118 L462 132 M718 248 L822 128 L962 164 M294 462 L428 446 L534 572 M842 486 L924 542 L1068 382"
-              stroke="rgba(191, 219, 254, 0.24)"
+              stroke="rgba(255, 255, 255, 0.12)"
               strokeWidth="0.9"
               strokeDasharray="3 7"
             />
 
-            {/* Multi-scale glowing starfield (zero-blur radial halos) */}
-            {NEBULA_STARS.map(([cx, cy, r, glowKey], i) => (
+            {/* Pure white glowing starfield (zero-blur radial halos) */}
+            {NEBULA_STARS.map(([cx, cy, r], i) => (
               <g
                 key={i}
                 className={i % 2 === 0 ? 'tb-vn-twinkle-a' : 'tb-vn-twinkle-b'}
               >
-                <circle cx={cx} cy={cy} r={r * 4.8} fill={`url(#vn-glow-${glowKey}-${sfx})`} opacity="0.88" />
+                <circle cx={cx} cy={cy} r={r * 4.8} fill={`url(#vn-glow-w-${sfx})`} opacity="0.9" />
                 <circle cx={cx} cy={cy} r={r * 0.92} fill="#ffffff" />
               </g>
             ))}
 
-            {/* 4-point glowing diamond starlight sparkles with wide radiant halos */}
+            {/* 4-point pure white glowing diamond stars */}
             {NEBULA_DIAMONDS.map((d, i) => (
               <g
                 key={i}
                 className="tb-vn-diamond"
                 style={{ animationDelay: d.delay }}
               >
-                <circle cx={d.x} cy={d.y} r={d.s * 2.6} fill={`url(#vn-glow-${d.glow}-${sfx})`} opacity="0.85" />
+                <circle cx={d.x} cy={d.y} r={d.s * 2.6} fill={`url(#vn-glow-w-${sfx})`} opacity="0.88" />
                 <path
                   d={`M${d.x} ${d.y - d.s} Q${d.x} ${d.y} ${d.x + d.s} ${d.y} Q${d.x} ${d.y} ${d.x} ${d.y + d.s} Q${d.x} ${d.y} ${d.x - d.s} ${d.y} Q${d.x} ${d.y} ${d.x} ${d.y - d.s} Z`}
-                  fill={d.color}
+                  fill="#ffffff"
                 />
-                <circle cx={d.x} cy={d.y} r={d.s * 0.22} fill="#ffffff" />
+                <circle cx={d.x} cy={d.y} r={d.s * 0.24} fill="#ffffff" />
               </g>
             ))}
           </svg>
