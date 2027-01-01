@@ -8,7 +8,7 @@ import morgan from 'morgan';
 import mongoose from 'mongoose';
 import { createServer } from 'http';
 import { connectDB } from './config/db.js';
-import { getAllowedOrigins } from './config/security.js';
+import { isOriginAllowed } from './config/security.js';
 import { enforceHttps, sanitizeRequest, securityHeaders } from './middleware/security.js';
 import authRoutes from './routes/authRoutes.js';
 import wordRoutes from './routes/wordRoutes.js';
@@ -50,12 +50,10 @@ app.use(
 app.use(securityHeaders);
 
 // CORS configuration with origin allowlist
-const allowedOrigins = getAllowedOrigins();
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (same-origin, server-to-server, curl/tests) or in allowlist
-      if (!origin || allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
+      if (isOriginAllowed(origin)) {
         return callback(null, true);
       }
       return callback(new Error('Origin not allowed by CORS policy'));

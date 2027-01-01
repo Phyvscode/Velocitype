@@ -4,7 +4,7 @@ import { Server as HttpServer } from 'http';
 import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import User from '../models/User.js';
-import { getAllowedOrigins, getJwtSecret } from '../config/security.js';
+import { isOriginAllowed, getJwtSecret } from '../config/security.js';
 
 interface Player {
   id: string; // Socket ID
@@ -88,10 +88,14 @@ function generateLobbyCode() {
 }
 
 export const initSocket = (httpServer: HttpServer) => {
-  const allowedOrigins = getAllowedOrigins();
   const io = new Server(httpServer, {
     cors: {
-      origin: allowedOrigins,
+      origin: (origin, callback) => {
+        if (isOriginAllowed(origin)) {
+          return callback(null, true);
+        }
+        return callback(new Error('Origin not allowed by CORS policy'));
+      },
       methods: ['GET', 'POST'],
       credentials: true,
     },

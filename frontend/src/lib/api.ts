@@ -107,8 +107,11 @@ class ApiClient {
         headers,
       });
     } catch {
+      const isLocalApi = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(API_URL);
       throw new Error(
-        `Cannot connect to the Velocitype server (${API_URL}). Please make sure the backend is running on port 5000.`
+        isLocalApi
+          ? `Cannot connect to the Velocitype server (${API_URL}). Please make sure the backend is running on port 5000.`
+          : `Cannot reach the Velocitype server (${API_URL}). This is usually a CORS or network error — please check your connection and server CORS settings.`
       );
     }
 
