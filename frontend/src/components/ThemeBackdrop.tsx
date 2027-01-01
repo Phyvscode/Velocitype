@@ -55,12 +55,39 @@ const MOONLIT_FIREFLIES = [
   { left: '86%', top: '42%', size: 3, dur: '8.5s', delay: '-4s' },
 ];
 
-const ECLIPSE_MOTES = [
-  { left: '22%', top: '78%', size: 4, dur: '10s', delay: '0s' },
-  { left: '38%', top: '66%', size: 3, dur: '12s', delay: '-4s' },
-  { left: '56%', top: '82%', size: 5, dur: '11s', delay: '-2s' },
-  { left: '70%', top: '60%', size: 3.5, dur: '9.5s', delay: '-6s' },
-  { left: '82%', top: '74%', size: 4, dur: '13s', delay: '-8s' },
+const GOLDEN_MOTES = [
+  { left: '18%', top: '72%', size: 4, dur: '11s', delay: '0s' },
+  { left: '34%', top: '62%', size: 3.5, dur: '13s', delay: '-4s' },
+  { left: '48%', top: '76%', size: 5, dur: '10s', delay: '-2s' },
+  { left: '64%', top: '58%', size: 3.5, dur: '12s', delay: '-6s' },
+  { left: '78%', top: '70%', size: 4.5, dur: '14s', delay: '-8s' },
+  { left: '86%', top: '64%', size: 3, dur: '11.5s', delay: '-3s' },
+];
+
+const SYNTHWAVE_RAYS = [-660, -520, -390, -275, -170, -80, 0, 80, 170, 275, 390, 520, 660];
+const SYNTHWAVE_H_LINES = [0, 0.14, 0.28, 0.42, 0.56, 0.70, 0.84];
+
+const NEBULA_STARS: Array<[number, number, number, string]> = [
+  [84, 92, 1.4, '#fff8f0'], [148, 172, 1.9, '#e2c4ff'], [216, 86, 1.2, '#ffffff'],
+  [274, 210, 2.1, '#ffd9ec'], [342, 118, 1.5, '#ffe7b3'], [412, 64, 1.3, '#ffffff'],
+  [486, 196, 1.8, '#c4b5fd'], [548, 112, 1.4, '#ffffff'], [612, 242, 1.6, '#ff99c8'],
+  [688, 84, 1.9, '#fff5e4'], [754, 184, 1.3, '#e2c4ff'], [822, 128, 2.0, '#ffffff'],
+  [894, 214, 1.5, '#ffd9ec'], [966, 98, 1.7, '#d4a5ff'], [1042, 168, 1.4, '#ffffff'],
+  [1118, 114, 1.8, '#ffe7b3'], [116, 364, 1.5, '#e2c4ff'], [238, 412, 1.2, '#ffffff'],
+  [318, 528, 1.8, '#ffd9ec'], [428, 446, 1.4, '#ffe7b3'], [534, 572, 1.6, '#d4a5ff'],
+  [648, 468, 1.3, '#ffffff'], [738, 586, 1.9, '#ff99c8'], [832, 438, 1.5, '#e2c4ff'],
+  [924, 542, 1.7, '#ffffff'], [1018, 476, 1.3, '#ffe7b3'], [1096, 568, 1.8, '#ffd9ec'],
+  [168, 598, 1.4, '#c4b5fd'], [598, 344, 1.2, '#fff8f0'], [864, 326, 1.4, '#ffffff'],
+];
+
+const NEBULA_DIAMONDS: Array<{ x: number; y: number; s: number; color: string; delay: string }> = [
+  { x: 196, y: 158, s: 12, color: '#fff8f2', delay: '0s' },
+  { x: 462, y: 132, s: 9, color: '#e9d5ff', delay: '-1.4s' },
+  { x: 718, y: 248, s: 13, color: '#ffe3ef', delay: '-2.6s' },
+  { x: 962, y: 164, s: 10, color: '#fff0cc', delay: '-0.8s' },
+  { x: 294, y: 462, s: 11, color: '#f3e8ff', delay: '-3.1s' },
+  { x: 842, y: 486, s: 10, color: '#ffe3ef', delay: '-1.9s' },
+  { x: 1068, y: 382, s: 8.5, color: '#ffffff', delay: '-2.2s' },
 ];
 
 export default function ThemeBackdrop({ themeId, preview = false }: ThemeBackdropProps) {
@@ -96,11 +123,128 @@ export default function ThemeBackdrop({ themeId, preview = false }: ThemeBackdro
       return (
         <div className={`${cls} tb-synthwave`} aria-hidden="true">
           <div className="tb-layer tb-sw-stars" />
-          <div className="tb-sw-sun" />
-          <div className="tb-sw-horizon" />
-          <div className="tb-sw-grid-wrap">
-            <div className="tb-sw-grid" />
-          </div>
+          <svg
+            className="tb-sw-scene"
+            viewBox="0 0 1200 700"
+            preserveAspectRatio="xMidYMax slice"
+            fill="none"
+          >
+            <defs>
+              <linearGradient id={`sw-sun-${sfx}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#fff380" />
+                <stop offset="38%" stopColor="#ff8c24" />
+                <stop offset="76%" stopColor="#ff2a85" />
+                <stop offset="100%" stopColor="#7c3aed" />
+              </linearGradient>
+              <linearGradient id={`sw-glow-${sfx}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#ff2a85" stopOpacity="0.34" />
+                <stop offset="100%" stopColor="#090414" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id={`sw-floor-${sfx}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#1b0a33" stopOpacity="0.92" />
+                <stop offset="55%" stopColor="#0b0418" stopOpacity="0.96" />
+                <stop offset="100%" stopColor="#090414" stopOpacity="1" />
+              </linearGradient>
+              <linearGradient id={`sw-line-${sfx}`} x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#ff2a85" stopOpacity="0" />
+                <stop offset="28%" stopColor="#ff2a85" stopOpacity="0.85" />
+                <stop offset="50%" stopColor="#00f0ff" stopOpacity="0.95" />
+                <stop offset="72%" stopColor="#ff2a85" stopOpacity="0.85" />
+                <stop offset="100%" stopColor="#ff2a85" stopOpacity="0" />
+              </linearGradient>
+              <clipPath id={`sw-sun-clip-${sfx}`}>
+                <circle cx="600" cy="340" r="142" />
+              </clipPath>
+              <clipPath id={`sw-horizon-clip-${sfx}`}>
+                <rect x="0" y="0" width="1200" height="425" />
+              </clipPath>
+            </defs>
+
+            {/* Ambient horizon aura behind sun */}
+            <ellipse cx="600" cy="410" rx="460" ry="150" fill={`url(#sw-glow-${sfx})`} />
+
+            {/* Crisp clipped retro sun (no CSS mask flicker) */}
+            <g clipPath={`url(#sw-horizon-clip-${sfx})`} className="tb-sw-sun-group">
+              <circle
+                cx="600"
+                cy="340"
+                r="142"
+                fill={`url(#sw-sun-${sfx})`}
+                clipPath={`url(#sw-sun-clip-${sfx})`}
+                opacity="0.72"
+              />
+              {/* Clean cutout bands matching sky color */}
+              <rect x="440" y="314" width="320" height="7" fill="#0c0519" opacity="0.82" />
+              <rect x="440" y="338" width="320" height="10" fill="#0c0519" opacity="0.86" />
+              <rect x="440" y="366" width="320" height="13" fill="#0c0519" opacity="0.9" />
+              <rect x="440" y="396" width="320" height="17" fill="#0c0519" opacity="0.94" />
+            </g>
+
+            {/* Distant neon mountain silhouettes */}
+            <path
+              d="M0 425 L95 362 L175 394 L270 330 L358 386 L430 356 L498 425 Z"
+              fill="#110622"
+              stroke="#ff2a85"
+              strokeOpacity="0.35"
+              strokeWidth="1.2"
+            />
+            <path
+              d="M702 425 L784 352 L862 392 L954 322 L1048 378 L1128 352 L1200 404 L1200 425 Z"
+              fill="#110622"
+              stroke="#00f0ff"
+              strokeOpacity="0.32"
+              strokeWidth="1.2"
+            />
+
+            {/* Solid synthwave floor */}
+            <rect x="0" y="425" width="1200" height="275" fill={`url(#sw-floor-${sfx})`} />
+
+            {/* Crisp vanishing-point cyan rays */}
+            <g stroke="#00f0ff" strokeOpacity="0.34" strokeWidth="1.2">
+              {SYNTHWAVE_RAYS.map((dx, i) => (
+                <line key={i} x1="600" y1="425" x2={600 + dx * 1.95} y2="700" />
+              ))}
+            </g>
+
+            {/* Smoothly scrolling horizontal magenta perspective lines (no sub-pixel moire) */}
+            <g stroke="#ff2a85" strokeWidth="1.4">
+              {SYNTHWAVE_H_LINES.map((offset, i) => (
+                <line key={i} x1="0" y1="425" x2="1200" y2="425" strokeOpacity="0">
+                  <animate
+                    attributeName="y1"
+                    values="425;700"
+                    dur="4.8s"
+                    begin={`-${(offset * 4.8).toFixed(2)}s`}
+                    repeatCount="indefinite"
+                    calcMode="spline"
+                    keySplines="0.55 0 0.9 0.45"
+                    keyTimes="0;1"
+                  />
+                  <animate
+                    attributeName="y2"
+                    values="425;700"
+                    dur="4.8s"
+                    begin={`-${(offset * 4.8).toFixed(2)}s`}
+                    repeatCount="indefinite"
+                    calcMode="spline"
+                    keySplines="0.55 0 0.9 0.45"
+                    keyTimes="0;1"
+                  />
+                  <animate
+                    attributeName="stroke-opacity"
+                    values="0.06;0.58;0.18"
+                    keyTimes="0;0.55;1"
+                    dur="4.8s"
+                    begin={`-${(offset * 4.8).toFixed(2)}s`}
+                    repeatCount="indefinite"
+                  />
+                </line>
+              ))}
+            </g>
+
+            {/* Crisp glowing horizon beam */}
+            <line x1="0" y1="425" x2="1200" y2="425" stroke={`url(#sw-line-${sfx})`} strokeWidth="2.4" />
+          </svg>
         </div>
       );
 
@@ -323,22 +467,58 @@ export default function ThemeBackdrop({ themeId, preview = false }: ThemeBackdro
     case 'velvet-nebula':
       return (
         <div className={`${cls} tb-nebula`} aria-hidden="true">
+          <div className="tb-vn-band" />
           <div className="tb-vn-cloud c1" />
           <div className="tb-vn-cloud c2" />
-          <svg className="tb-vn-constellation" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" fill="none">
+          <div className="tb-vn-cloud c3" />
+          <div className="tb-vn-cloud c4" />
+          <svg
+            className="tb-vn-stars"
+            viewBox="0 0 1200 700"
+            preserveAspectRatio="xMidYMid slice"
+            fill="none"
+          >
+            <defs>
+              <radialGradient id={`vn-halo-${sfx}`} cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.85" />
+                <stop offset="35%" stopColor="#e2c4ff" stopOpacity="0.32" />
+                <stop offset="100%" stopColor="#d4a5ff" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+
+            {/* Delicate ethereal constellation threads */}
             <path
-              d="M160 190 L260 140 L370 210 L480 160 M840 150 L930 220 L1050 180 L1110 290 M290 520 L410 470 L510 540"
-              stroke="rgba(226,204,255,0.22)"
-              strokeWidth="1"
-              strokeDasharray="4 6"
+              d="M196 158 L274 210 L342 118 L462 132 M718 248 L822 128 L962 164 M294 462 L428 446 L534 572 M842 486 L924 542 L1068 382"
+              stroke="rgba(232, 212, 255, 0.22)"
+              strokeWidth="0.9"
+              strokeDasharray="3 7"
             />
-            {[
-              [160, 190, 2.5], [260, 140, 3], [370, 210, 2.2], [480, 160, 2.8],
-              [840, 150, 3], [930, 220, 2.5], [1050, 180, 2.8], [1110, 290, 2],
-              [290, 520, 2.5], [410, 470, 3], [510, 540, 2.2],
-              [620, 95, 1.8], [720, 380, 2], [110, 410, 1.8], [980, 510, 2.2],
-            ].map(([cx, cy, r], i) => (
-              <circle key={i} cx={cx} cy={cy} r={r} fill={i % 3 === 0 ? '#f472b6' : '#f5f0ff'} opacity="0.8" />
+
+            {/* Multi-scale pinprick starfield */}
+            {NEBULA_STARS.map(([cx, cy, r, fill], i) => (
+              <circle
+                key={i}
+                cx={cx}
+                cy={cy}
+                r={r}
+                fill={fill}
+                opacity={i % 2 === 0 ? 0.9 : 0.65}
+              />
+            ))}
+
+            {/* 4-point diamond starlight sparkles with soft halos */}
+            {NEBULA_DIAMONDS.map((d, i) => (
+              <g
+                key={i}
+                className="tb-vn-diamond"
+                style={{ animationDelay: d.delay }}
+              >
+                <circle cx={d.x} cy={d.y} r={d.s * 1.45} fill={`url(#vn-halo-${sfx})`} opacity="0.65" />
+                <path
+                  d={`M${d.x} ${d.y - d.s} Q${d.x} ${d.y} ${d.x + d.s} ${d.y} Q${d.x} ${d.y} ${d.x} ${d.y + d.s} Q${d.x} ${d.y} ${d.x - d.s} ${d.y} Q${d.x} ${d.y} ${d.x} ${d.y - d.s} Z`}
+                  fill={d.color}
+                />
+              </g>
             ))}
           </svg>
           <span className="tb-vn-shoot s1" />
@@ -347,17 +527,55 @@ export default function ThemeBackdrop({ themeId, preview = false }: ThemeBackdro
         </div>
       );
 
-    case 'crimson-eclipse':
+    case 'golden-hour':
       return (
-        <div className={`${cls} tb-eclipse`} aria-hidden="true">
-          <div className="tb-ce-mist" />
-          <div className="tb-ce-corona" />
-          <div className="tb-ce-flare" />
-          <div className="tb-ce-core" />
-          {ECLIPSE_MOTES.map((m, i) => (
+        <div className={`${cls} tb-golden-hour`} aria-hidden="true">
+          <div className="tb-layer tb-gh-stars" />
+          <div className="tb-gh-haze" />
+          <div className="tb-gh-sun" />
+          <svg
+            className="tb-gh-mountains"
+            viewBox="0 0 1200 700"
+            preserveAspectRatio="xMidYMax slice"
+            fill="none"
+          >
+            <defs>
+              <linearGradient id={`gh-ridge1-${sfx}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#4c2c52" stopOpacity="0.88" />
+                <stop offset="100%" stopColor="#1b1226" stopOpacity="0.96" />
+              </linearGradient>
+              <linearGradient id={`gh-ridge2-${sfx}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#2e1b33" stopOpacity="0.95" />
+                <stop offset="100%" stopColor="#120c1c" stopOpacity="1" />
+              </linearGradient>
+              <linearGradient id={`gh-rim-${sfx}`} x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#ffb347" stopOpacity="0" />
+                <stop offset="48%" stopColor="#ffd07b" stopOpacity="0.72" />
+                <stop offset="100%" stopColor="#ff6b8b" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            {/* Far misty twilight ridge */}
+            <path
+              d="M0 540 L140 468 L295 504 L465 426 L620 478 L785 418 L948 486 L1090 442 L1200 492 L1200 700 L0 700 Z"
+              fill={`url(#gh-ridge1-${sfx})`}
+            />
+            {/* Mid dusk ridge with subtle golden rim */}
+            <path
+              d="M0 582 L185 498 L332 548 L512 468 L694 522 L872 462 L1042 528 L1200 488 L1200 700 L0 700 Z"
+              fill={`url(#gh-ridge2-${sfx})`}
+              stroke={`url(#gh-rim-${sfx})`}
+              strokeWidth="1.5"
+            />
+            {/* Near obsidian foreground silhouette */}
+            <path
+              d="M0 632 L210 562 L418 612 L615 548 L820 604 L1035 554 L1200 608 L1200 700 L0 700 Z"
+              fill="#0c0814"
+            />
+          </svg>
+          {GOLDEN_MOTES.map((m, i) => (
             <span
               key={i}
-              className="tb-ce-mote"
+              className="tb-gh-mote"
               style={{
                 left: m.left,
                 top: m.top,

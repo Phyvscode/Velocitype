@@ -24,7 +24,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   1. SYNTHWAVE HORIZON — Striped Sunset + Perspective Laser Grid + Stars
+   1. SYNTHWAVE HORIZON — Glitch-Free SVG Striped Sun & Laser Grid
    -------------------------------------------------------------------------- */
 .tb-synthwave .tb-sw-stars {
   background-image:
@@ -38,102 +38,30 @@
     radial-gradient(1px 1px at 54% 30%, rgba(255, 255, 255, 0.65), transparent);
   background-size: 100% 60%;
   background-repeat: no-repeat;
-  opacity: 0.7;
+  opacity: 0.72;
   animation: tb-twinkle 5s ease-in-out infinite alternate;
 }
 
-.tb-synthwave .tb-sw-sun {
+.tb-synthwave .tb-sw-scene {
   position: absolute;
-  left: 50%;
-  bottom: 34%;
-  width: min(44vw, 380px);
-  height: min(44vw, 380px);
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: linear-gradient(180deg, #ffe66d 0%, #ff7b00 45%, #ff2a85 88%, #7c3aed 100%);
-  box-shadow:
-    0 0 90px rgba(255, 42, 133, 0.45),
-    0 0 180px rgba(255, 123, 0, 0.22);
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%, #000 50%,
-    transparent 50%, transparent 53%,
-    #000 53%, #000 61%,
-    transparent 61%, transparent 65%,
-    #000 65%, #000 72%,
-    transparent 72%, transparent 77%,
-    #000 77%, #000 83%,
-    transparent 83%, transparent 89%,
-    #000 89%, #000 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%, #000 50%,
-    transparent 50%, transparent 53%,
-    #000 53%, #000 61%,
-    transparent 61%, transparent 65%,
-    #000 65%, #000 72%,
-    transparent 72%, transparent 77%,
-    #000 77%, #000 83%,
-    transparent 83%, transparent 89%,
-    #000 89%, #000 100%
-  );
-  opacity: 0.42;
-  animation: tb-sun-breathe 7s ease-in-out infinite alternate;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
-.tb-synthwave .tb-sw-horizon {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 36%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent 0%, #ff2a85 28%, #00f0ff 50%, #ff2a85 72%, transparent 100%);
-  box-shadow: 0 0 24px rgba(0, 240, 255, 0.65), 0 0 42px rgba(255, 42, 133, 0.45);
-  opacity: 0.55;
+.tb-synthwave .tb-sw-sun-group {
+  transform-origin: 600px 340px;
+  animation: tb-sw-sun-pulse 8s ease-in-out infinite alternate;
 }
 
-.tb-synthwave .tb-sw-grid-wrap {
-  position: absolute;
-  left: -30%;
-  right: -30%;
-  bottom: -6%;
-  height: 44%;
-  perspective: 340px;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.9) 24%, rgba(0, 0, 0, 0.35) 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.9) 24%, rgba(0, 0, 0, 0.35) 100%);
+.tb-preview.tb-synthwave .tb-sw-scene {
+  opacity: 0.94;
 }
 
-.tb-synthwave .tb-sw-grid {
-  position: absolute;
-  inset: -40% 0 0 0;
-  background-image:
-    linear-gradient(to right, rgba(0, 240, 255, 0.34) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 42, 133, 0.42) 1px, transparent 1px);
-  background-size: 64px 52px;
-  transform: rotateX(72deg);
-  transform-origin: center bottom;
-  animation: tb-grid-scroll 3.8s linear infinite;
-}
-
-.tb-preview.tb-synthwave .tb-sw-sun {
-  width: 78px;
-  height: 78px;
-  bottom: 32%;
-  opacity: 0.72;
-}
-.tb-preview.tb-synthwave .tb-sw-grid {
-  background-size: 22px 18px;
-}
-
-@keyframes tb-grid-scroll {
-  from { background-position: 0 0, 0 0; }
-  to { background-position: 0 0, 0 52px; }
-}
-@keyframes tb-sun-breathe {
-  from { filter: brightness(0.95); transform: translateX(-50%) scale(0.98); }
-  to { filter: brightness(1.12); transform: translateX(-50%) scale(1.02); }
+@keyframes tb-sw-sun-pulse {
+  from { opacity: 0.82; }
+  to { opacity: 1; }
 }
 
 /* --------------------------------------------------------------------------
@@ -533,65 +461,127 @@
 }
 
 /* --------------------------------------------------------------------------
-   8. VELVET NEBULA — Lavender/Rose Clouds + Constellations + Shooting Stars
+   8. VELVET NEBULA — Layered Cosmic Silk + Diamond Starlight + Meteors
    -------------------------------------------------------------------------- */
+.tb-nebula .tb-vn-band {
+  position: absolute;
+  left: -20%;
+  top: 22%;
+  width: 140%;
+  height: 36vh;
+  transform: rotate(-18deg);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(212, 165, 255, 0.14) 32%,
+    rgba(255, 224, 180, 0.12) 50%,
+    rgba(255, 126, 182, 0.14) 68%,
+    transparent 100%
+  );
+  filter: blur(42px);
+  opacity: 0.78;
+}
+
 .tb-nebula .tb-vn-cloud {
   position: absolute;
   border-radius: 50%;
-  filter: blur(54px);
-  opacity: 0.42;
-  animation: tb-nebula-drift 16s ease-in-out infinite alternate;
+  filter: blur(58px);
+  animation: tb-nebula-drift 18s ease-in-out infinite alternate;
 }
 .tb-nebula .tb-vn-cloud.c1 {
-  left: -8%;
-  top: -10%;
+  left: -10%;
+  top: -12%;
   width: 58vw;
   height: 58vw;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.55) 0%, rgba(196, 155, 255, 0.22) 45%, transparent 72%);
+  opacity: 0.48;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.65) 0%, rgba(212, 165, 255, 0.25) 42%, transparent 72%);
 }
 .tb-nebula .tb-vn-cloud.c2 {
-  right: -10%;
-  bottom: -14%;
+  right: -12%;
+  bottom: -16%;
   width: 56vw;
   height: 56vw;
-  background: radial-gradient(circle, rgba(244, 114, 182, 0.48) 0%, rgba(139, 92, 246, 0.2) 48%, transparent 72%);
+  opacity: 0.46;
+  background: radial-gradient(circle, rgba(255, 126, 182, 0.56) 0%, rgba(168, 85, 247, 0.22) 48%, transparent 72%);
   animation-delay: -6s;
 }
+.tb-nebula .tb-vn-cloud.c3 {
+  right: 4%;
+  top: -14%;
+  width: 44vw;
+  height: 44vw;
+  opacity: 0.36;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.55) 0%, rgba(139, 92, 246, 0.18) 48%, transparent 72%);
+  animation-delay: -11s;
+  animation-duration: 22s;
+}
+.tb-nebula .tb-vn-cloud.c4 {
+  left: 30%;
+  top: 28%;
+  width: 40vw;
+  height: 36vw;
+  opacity: 0.30;
+  background: radial-gradient(circle, rgba(255, 214, 153, 0.38) 0%, rgba(255, 126, 182, 0.16) 46%, transparent 72%);
+  animation-delay: -4s;
+  animation-duration: 16s;
+}
 
-.tb-nebula .tb-vn-constellation {
+.tb-nebula .tb-vn-stars {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.72;
-  animation: tb-twinkle 5.5s ease-in-out infinite alternate;
+}
+
+.tb-nebula .tb-vn-diamond {
+  animation: tb-diamond-twinkle 4.2s ease-in-out infinite alternate;
 }
 
 .tb-nebula .tb-vn-shoot {
   position: absolute;
-  width: 130px;
-  height: 1.8px;
+  width: 160px;
+  height: 2px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(196, 155, 255, 0.45), transparent);
-  box-shadow: 0 0 12px rgba(226, 204, 255, 0.7);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 1), rgba(226, 196, 255, 0.65) 35%, rgba(255, 126, 182, 0.2) 70%, transparent);
+  box-shadow: 0 0 14px rgba(240, 217, 255, 0.8);
   opacity: 0;
   animation: tb-shoot-star 9s linear infinite;
 }
-.tb-nebula .tb-vn-shoot.s1 { top: 14%; left: 72%; animation-delay: 0s; }
-.tb-nebula .tb-vn-shoot.s2 { top: 32%; left: 90%; animation-delay: -3.2s; animation-duration: 11s; }
-.tb-nebula .tb-vn-shoot.s3 { top: 6%; left: 48%; animation-delay: -6.4s; animation-duration: 10s; }
+.tb-nebula .tb-vn-shoot::before {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 12px 3px rgba(255, 255, 255, 0.9), 0 0 22px 6px rgba(212, 165, 255, 0.6);
+}
+.tb-nebula .tb-vn-shoot.s1 { top: 14%; left: 74%; animation-delay: 0s; }
+.tb-nebula .tb-vn-shoot.s2 { top: 34%; left: 92%; animation-delay: -3.2s; animation-duration: 11s; }
+.tb-nebula .tb-vn-shoot.s3 { top: 8%; left: 46%; animation-delay: -6.4s; animation-duration: 10s; }
 
+.tb-preview.tb-nebula .tb-vn-band {
+  height: 55%;
+  filter: blur(16px);
+  opacity: 0.9;
+}
 .tb-preview.tb-nebula .tb-vn-cloud {
   filter: blur(22px);
-  opacity: 0.58;
+  opacity: 0.64;
 }
 .tb-preview.tb-nebula .tb-vn-shoot {
-  width: 48px;
+  width: 56px;
 }
 
 @keyframes tb-nebula-drift {
   from { transform: translate(-3%, -2%) scale(0.95); }
-  to { transform: translate(4%, 3%) scale(1.06); }
+  to { transform: translate(4%, 3%) scale(1.07); }
+}
+@keyframes tb-diamond-twinkle {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
 }
 @keyframes tb-shoot-star {
   0% { transform: translate(0, 0) rotate(-32deg); opacity: 0; }
@@ -601,101 +591,83 @@
 }
 
 /* --------------------------------------------------------------------------
-   9. CRIMSON ECLIPSE — Obsidian Noir Solar Eclipse + Vermilion Corona
+   9. GOLDEN HOUR — Amber Sunset Behind Layered Twilight Mountain Ridges
    -------------------------------------------------------------------------- */
-.tb-eclipse .tb-ce-mist {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(74vw, 720px);
-  height: min(74vw, 720px);
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 56, 92, 0.28) 0%, rgba(159, 18, 57, 0.14) 38%, transparent 70%);
-  filter: blur(26px);
-  animation: tb-corona-pulse 6s ease-in-out infinite alternate;
+.tb-golden-hour .tb-gh-stars {
+  background-image:
+    radial-gradient(1.4px 1.4px at 14% 12%, rgba(255, 247, 237, 0.8), transparent),
+    radial-gradient(1px 1px at 32% 18%, rgba(255, 208, 138, 0.65), transparent),
+    radial-gradient(1.2px 1.2px at 56% 10%, rgba(255, 247, 237, 0.7), transparent),
+    radial-gradient(1.4px 1.4px at 78% 16%, rgba(255, 208, 138, 0.75), transparent),
+    radial-gradient(1px 1px at 90% 24%, rgba(255, 247, 237, 0.6), transparent);
+  background-size: 100% 48%;
+  background-repeat: no-repeat;
+  opacity: 0.65;
+  animation: tb-twinkle 6s ease-in-out infinite alternate;
 }
 
-.tb-eclipse .tb-ce-corona {
+.tb-golden-hour .tb-gh-haze {
   position: absolute;
   left: 50%;
-  top: 50%;
-  width: min(29vw, 280px);
-  height: min(29vw, 280px);
-  transform: translate(-50%, -50%);
+  bottom: 18%;
+  width: min(88vw, 900px);
+  height: min(50vw, 440px);
+  transform: translateX(-50%);
   border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    rgba(255, 56, 92, 0.28),
-    rgba(255, 130, 152, 0.95),
-    rgba(255, 56, 92, 0.45),
-    rgba(253, 164, 175, 0.72),
-    rgba(190, 18, 60, 0.35),
-    rgba(255, 56, 92, 0.92),
-    rgba(255, 56, 92, 0.28)
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    rgba(255, 195, 92, 0.34) 0%,
+    rgba(255, 107, 139, 0.20) 42%,
+    transparent 74%
   );
-  -webkit-mask-image: radial-gradient(circle, transparent 52%, #000 57%, rgba(0, 0, 0, 0.45) 68%, transparent 78%);
-  mask-image: radial-gradient(circle, transparent 52%, #000 57%, rgba(0, 0, 0, 0.45) 68%, transparent 78%);
-  filter: blur(3px);
-  opacity: 0.82;
-  animation: tb-spin-slow 22s linear infinite;
+  filter: blur(36px);
+  animation: tb-gh-glow 8s ease-in-out infinite alternate;
 }
 
-/* Bright diamond-ring flare on the upper-right rim */
-.tb-eclipse .tb-ce-flare {
-  position: absolute;
-  left: calc(50% + min(8.2vw, 79px));
-  top: calc(50% - min(8.2vw, 79px));
-  width: 28px;
-  height: 28px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, #ffffff 0%, #fda4af 30%, rgba(255, 56, 92, 0.55) 60%, transparent 100%);
-  box-shadow: 0 0 32px rgba(255, 56, 92, 0.85), 0 0 60px rgba(253, 164, 175, 0.45);
-  opacity: 0.8;
-}
-
-.tb-eclipse .tb-ce-core {
+.tb-golden-hour .tb-gh-sun {
   position: absolute;
   left: 50%;
-  top: 50%;
-  width: min(21vw, 200px);
-  height: min(21vw, 200px);
-  transform: translate(-50%, -50%);
+  bottom: 24%;
+  width: min(26vw, 240px);
+  height: min(26vw, 240px);
+  transform: translateX(-50%);
   border-radius: 50%;
-  background: #060304;
-  border: 1px solid rgba(255, 110, 138, 0.72);
+  background: linear-gradient(180deg, #fff3c4 0%, #ffb347 52%, #ff6b8b 100%);
   box-shadow:
-    0 0 28px rgba(255, 56, 92, 0.42),
-    inset 0 0 34px #000000;
+    0 0 70px rgba(255, 179, 71, 0.55),
+    0 0 140px rgba(255, 107, 139, 0.3);
+  opacity: 0.78;
 }
 
-.tb-eclipse .tb-ce-mote {
+.tb-golden-hour .tb-gh-mountains {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tb-golden-hour .tb-gh-mote {
   position: absolute;
   border-radius: 50%;
-  background: #ff7a93;
-  box-shadow: 0 0 10px rgba(255, 56, 92, 0.85);
+  background: #ffd07b;
+  box-shadow: 0 0 10px rgba(255, 179, 71, 0.8);
   animation: tb-mote-rise ease-in-out infinite alternate;
 }
 
-.tb-preview.tb-eclipse .tb-ce-corona {
-  width: 92px;
-  height: 92px;
+.tb-preview.tb-golden-hour .tb-gh-sun {
+  width: 66px;
+  height: 66px;
+  bottom: 24%;
+  opacity: 0.9;
 }
-.tb-preview.tb-eclipse .tb-ce-core {
-  width: 60px;
-  height: 60px;
-}
-.tb-preview.tb-eclipse .tb-ce-flare {
-  left: calc(50% + 22px);
-  top: calc(50% - 22px);
-  width: 12px;
-  height: 12px;
+.tb-preview.tb-golden-hour .tb-gh-haze {
+  filter: blur(14px);
 }
 
-@keyframes tb-corona-pulse {
-  from { transform: translate(-50%, -50%) scale(0.96); opacity: 0.65; }
-  to { transform: translate(-50%, -50%) scale(1.04); opacity: 0.95; }
+@keyframes tb-gh-glow {
+  from { opacity: 0.72; transform: translateX(-50%) scale(0.96); }
+  to { opacity: 1; transform: translateX(-50%) scale(1.04); }
 }
 @keyframes tb-mote-rise {
   from { transform: translateY(8px); opacity: 0.25; }
