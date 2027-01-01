@@ -72,6 +72,7 @@ export const applyFullTheme = (theme: Theme | null, persist: boolean = true) => 
 
     currentFullThemeStyleTag.innerHTML = `
       :root {
+        color-scheme: ${isLight ? 'light' : 'dark'};
         --background: ${theme.bgColor};
         --theme-bg: ${theme.bgColor};
         --panel: ${theme.surfaceColor};
@@ -145,8 +146,20 @@ export const applyFullTheme = (theme: Theme | null, persist: boolean = true) => 
         background-color: ${hoverBg} !important;
       }
 
+      ::-webkit-scrollbar-thumb,
+      *::-webkit-scrollbar-thumb {
+        background-color: color-mix(in srgb, ${theme.mainColor} 42%, ${theme.subColor} 35%);
+      }
+      ::-webkit-scrollbar-thumb:hover,
+      *::-webkit-scrollbar-thumb:hover {
+        background-color: ${theme.mainColor};
+      }
+      ::-webkit-scrollbar-thumb:active,
+      *::-webkit-scrollbar-thumb:active {
+        background-color: ${theme.secondaryColor};
+      }
       .custom-scrollbar::-webkit-scrollbar-thumb {
-        background: color-mix(in srgb, ${theme.mainColor} 45%, transparent);
+        background-color: color-mix(in srgb, ${theme.mainColor} 48%, transparent);
       }
 
       ${lightExtras}
