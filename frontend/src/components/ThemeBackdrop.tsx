@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { getThemeByName, type ThemeId } from '@/lib/themes';
 import { getStoredTheme } from '@/lib/colors';
 import SingularityBackdrop from './SingularityBackdrop';
+import NebulaSkyBackdrop from './NebulaSkyBackdrop';
 
 interface ThemeBackdropProps {
   themeId?: ThemeId;
@@ -67,32 +68,6 @@ const GOLDEN_MOTES = [
 
 const SYNTHWAVE_RAYS = [-660, -520, -390, -275, -170, -80, 0, 80, 170, 275, 390, 520, 660];
 const SYNTHWAVE_H_LINES = [0, 0.14, 0.28, 0.42, 0.56, 0.70, 0.84];
-
-const NEBULA_STARS: Array<[number, number, number]> = [
-  [84, 92, 1.5], [148, 172, 2.0], [216, 86, 1.3],
-  [274, 210, 2.2], [342, 118, 1.6], [412, 64, 1.4],
-  [486, 196, 1.9], [548, 112, 1.5], [612, 242, 1.7],
-  [688, 84, 2.1], [754, 184, 1.4], [822, 128, 2.1],
-  [894, 214, 1.6], [966, 98, 1.8], [1042, 168, 1.5],
-  [1118, 114, 1.9], [116, 364, 1.6], [238, 412, 1.3],
-  [318, 528, 1.9], [428, 446, 1.5], [534, 572, 1.7],
-  [648, 468, 1.4], [738, 586, 2.0], [832, 438, 1.6],
-  [924, 542, 1.8], [1018, 476, 1.4], [1096, 568, 1.9],
-  [168, 598, 1.5], [598, 344, 1.3], [864, 326, 1.5],
-];
-
-const NEBULA_DIAMONDS: Array<{ x: number; y: number; s: number; delay: string }> = [
-  { x: 196, y: 158, s: 13, delay: '0s' },
-  { x: 462, y: 132, s: 10, delay: '-1.4s' },
-  { x: 718, y: 248, s: 14, delay: '-2.6s' },
-  { x: 962, y: 164, s: 11, delay: '-0.8s' },
-  { x: 294, y: 462, s: 12, delay: '-3.1s' },
-  { x: 842, y: 486, s: 11, delay: '-1.9s' },
-  { x: 1068, y: 382, s: 9.5, delay: '-2.2s' },
-  { x: 586, y: 92, s: 11.5, delay: '-1.1s' },
-  { x: 118, y: 274, s: 10, delay: '-2.9s' },
-  { x: 642, y: 548, s: 10.5, delay: '-0.5s' },
-];
 
 export default function ThemeBackdrop({ themeId, preview = false }: ThemeBackdropProps) {
   const [activeId, setActiveId] = useState<ThemeId>(() => {
@@ -445,65 +420,7 @@ export default function ThemeBackdrop({ themeId, preview = false }: ThemeBackdro
     case 'velvet-nebula':
       return (
         <div className={`${cls} tb-nebula`} aria-hidden="true">
-          <div className="tb-layer tb-vn-sky" />
-          <div className="tb-vn-band" />
-          <div className="tb-vn-cloud c1" />
-          <div className="tb-vn-cloud c2" />
-          <div className="tb-vn-cloud c3" />
-          <div className="tb-vn-cloud c4" />
-          <svg
-            className="tb-vn-stars"
-            viewBox="0 0 1200 700"
-            preserveAspectRatio="xMidYMid slice"
-            fill="none"
-          >
-            <defs>
-              <radialGradient id={`vn-glow-w-${sfx}`} cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
-                <stop offset="28%" stopColor="rgba(255,255,255,0.48)" />
-                <stop offset="62%" stopColor="rgba(235,244,255,0.12)" />
-                <stop offset="100%" stopColor="rgba(255,255,255,0)" />
-              </radialGradient>
-            </defs>
-
-            {/* Subtle pure-white constellation threads */}
-            <path
-              d="M196 158 L274 210 L342 118 L462 132 M718 248 L822 128 L962 164 M294 462 L428 446 L534 572 M842 486 L924 542 L1068 382"
-              stroke="rgba(255, 255, 255, 0.12)"
-              strokeWidth="0.9"
-              strokeDasharray="3 7"
-            />
-
-            {/* Pure white glowing starfield (zero-blur radial halos) */}
-            {NEBULA_STARS.map(([cx, cy, r], i) => (
-              <g
-                key={i}
-                className={i % 2 === 0 ? 'tb-vn-twinkle-a' : 'tb-vn-twinkle-b'}
-              >
-                <circle cx={cx} cy={cy} r={r * 4.8} fill={`url(#vn-glow-w-${sfx})`} opacity="0.9" />
-                <circle cx={cx} cy={cy} r={r * 0.92} fill="#ffffff" />
-              </g>
-            ))}
-
-            {/* 4-point pure white glowing diamond stars */}
-            {NEBULA_DIAMONDS.map((d, i) => (
-              <g
-                key={i}
-                className="tb-vn-diamond"
-                style={{ animationDelay: d.delay }}
-              >
-                <circle cx={d.x} cy={d.y} r={d.s * 2.6} fill={`url(#vn-glow-w-${sfx})`} opacity="0.88" />
-                <path
-                  d={`M${d.x} ${d.y - d.s} Q${d.x} ${d.y} ${d.x + d.s} ${d.y} Q${d.x} ${d.y} ${d.x} ${d.y + d.s} Q${d.x} ${d.y} ${d.x - d.s} ${d.y} Q${d.x} ${d.y} ${d.x} ${d.y - d.s} Z`}
-                  fill="#ffffff"
-                />
-                <circle cx={d.x} cy={d.y} r={d.s * 0.24} fill="#ffffff" />
-              </g>
-            ))}
-          </svg>
-          <span className="tb-vn-shoot s1" />
-          <span className="tb-vn-shoot s2" />
-          <span className="tb-vn-shoot s3" />
+          <NebulaSkyBackdrop preview={preview} />
         </div>
       );
 
