@@ -30,44 +30,14 @@
 }
 
 /* --------------------------------------------------------------------------
-   1. SYNTHWAVE HORIZON — Glitch-Free SVG Striped Sun & Laser Grid
+   1. SYNTHWAVE HORIZON — Retrowave Sunset Canvas (Sun, Mountains & 3D Grid)
    -------------------------------------------------------------------------- */
-.tb-synthwave .tb-sw-stars {
-  background-image:
-    radial-gradient(1.5px 1.5px at 12% 16%, rgba(255, 255, 255, 0.85), transparent),
-    radial-gradient(1px 1px at 26% 28%, rgba(0, 240, 255, 0.75), transparent),
-    radial-gradient(1.5px 1.5px at 42% 10%, rgba(255, 255, 255, 0.75), transparent),
-    radial-gradient(1px 1px at 64% 22%, rgba(255, 112, 179, 0.85), transparent),
-    radial-gradient(1.5px 1.5px at 78% 12%, rgba(255, 255, 255, 0.8), transparent),
-    radial-gradient(1px 1px at 88% 34%, rgba(0, 240, 255, 0.7), transparent),
-    radial-gradient(1.5px 1.5px at 6% 42%, rgba(255, 255, 255, 0.6), transparent),
-    radial-gradient(1px 1px at 54% 30%, rgba(255, 255, 255, 0.65), transparent);
-  background-size: 100% 60%;
-  background-repeat: no-repeat;
-  opacity: 0.72;
-  animation: tb-twinkle 5s ease-in-out infinite alternate;
-}
-
-.tb-synthwave .tb-sw-scene {
+.tb-synthwave .tb-sw-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
-}
-
-.tb-synthwave .tb-sw-sun-group {
-  transform-origin: 600px 340px;
-  animation: tb-sw-sun-pulse 8s ease-in-out infinite alternate;
-}
-
-.tb-preview.tb-synthwave .tb-sw-scene {
-  opacity: 0.94;
-}
-
-@keyframes tb-sw-sun-pulse {
-  from { opacity: 0.82; }
-  to { opacity: 1; }
 }
 
 /* --------------------------------------------------------------------------

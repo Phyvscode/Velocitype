@@ -155,7 +155,7 @@ export const applyFullTheme = (theme: Theme | null, persist: boolean = true) => 
 
       ::-webkit-scrollbar-thumb,
       *::-webkit-scrollbar-thumb {
-        background-color: color-mix(in srgb, ${theme.mainColor} 42%, ${theme.subColor} 35%);
+        background-color: color-mix(in srgb, ${theme.mainColor} 55%, ${theme.subColor} 45%);
       }
       ::-webkit-scrollbar-thumb:hover,
       *::-webkit-scrollbar-thumb:hover {

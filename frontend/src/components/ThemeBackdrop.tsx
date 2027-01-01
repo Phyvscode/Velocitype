@@ -3,6 +3,7 @@ import { getThemeByName, type ThemeId } from '@/lib/themes';
 import { getStoredTheme } from '@/lib/colors';
 import SingularityBackdrop from './SingularityBackdrop';
 import NebulaSkyBackdrop from './NebulaSkyBackdrop';
+import SynthwaveBackdrop from './SynthwaveBackdrop';
 
 interface ThemeBackdropProps {
   themeId?: ThemeId;
@@ -66,9 +67,6 @@ const GOLDEN_MOTES = [
   { left: '86%', top: '64%', size: 3, dur: '11.5s', delay: '-3s' },
 ];
 
-const SYNTHWAVE_RAYS = [-660, -520, -390, -275, -170, -80, 0, 80, 170, 275, 390, 520, 660];
-const SYNTHWAVE_H_LINES = [0, 0.14, 0.28, 0.42, 0.56, 0.70, 0.84];
-
 export default function ThemeBackdrop({ themeId, preview = false }: ThemeBackdropProps) {
   const [activeId, setActiveId] = useState<ThemeId>(() => {
     if (themeId) return themeId;
@@ -101,143 +99,7 @@ export default function ThemeBackdrop({ themeId, preview = false }: ThemeBackdro
     case 'synthwave-horizon':
       return (
         <div className={`${cls} tb-synthwave`} aria-hidden="true">
-          <div className="tb-layer tb-sw-stars" />
-          <svg
-            className="tb-sw-scene"
-            viewBox="0 0 1200 700"
-            preserveAspectRatio="xMidYMax slice"
-            fill="none"
-          >
-            <defs>
-              <linearGradient id={`sw-sun-${sfx}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#fff380" />
-                <stop offset="38%" stopColor="#ff8c24" />
-                <stop offset="76%" stopColor="#ff2a85" />
-                <stop offset="100%" stopColor="#7c3aed" />
-              </linearGradient>
-              <linearGradient id={`sw-glow-${sfx}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#ff2a85" stopOpacity="0.34" />
-                <stop offset="100%" stopColor="#090414" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id={`sw-floor-${sfx}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#1b0a33" stopOpacity="0.92" />
-                <stop offset="55%" stopColor="#0b0418" stopOpacity="0.96" />
-                <stop offset="100%" stopColor="#090414" stopOpacity="1" />
-              </linearGradient>
-              <linearGradient id={`sw-line-${sfx}`} x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#ff2a85" stopOpacity="0" />
-                <stop offset="28%" stopColor="#ff2a85" stopOpacity="0.85" />
-                <stop offset="50%" stopColor="#00f0ff" stopOpacity="0.95" />
-                <stop offset="72%" stopColor="#ff2a85" stopOpacity="0.85" />
-                <stop offset="100%" stopColor="#ff2a85" stopOpacity="0" />
-              </linearGradient>
-              <clipPath id={`sw-sun-clip-${sfx}`}>
-                <circle cx="600" cy="340" r="142" />
-              </clipPath>
-              <clipPath id={`sw-horizon-clip-${sfx}`}>
-                <rect x="0" y="0" width="1200" height="425" />
-              </clipPath>
-            </defs>
-
-            {/* Ambient horizon aura behind sun */}
-            <ellipse cx="600" cy="410" rx="460" ry="150" fill={`url(#sw-glow-${sfx})`} />
-
-            {/* Crisp clipped retro sun (no CSS mask flicker) */}
-            <g clipPath={`url(#sw-horizon-clip-${sfx})`} className="tb-sw-sun-group">
-              <circle
-                cx="600"
-                cy="340"
-                r="142"
-                fill={`url(#sw-sun-${sfx})`}
-                clipPath={`url(#sw-sun-clip-${sfx})`}
-                opacity="0.72"
-              />
-              {/* Clean cutout bands matching sky color */}
-              <rect x="440" y="314" width="320" height="7" fill="#0c0519" opacity="0.82" />
-              <rect x="440" y="338" width="320" height="10" fill="#0c0519" opacity="0.86" />
-              <rect x="440" y="366" width="320" height="13" fill="#0c0519" opacity="0.9" />
-              <rect x="440" y="396" width="320" height="17" fill="#0c0519" opacity="0.94" />
-            </g>
-
-            {/* Distant neon mountain silhouettes */}
-            <path
-              d="M0 425 L95 362 L175 394 L270 330 L358 386 L430 356 L498 425 Z"
-              fill="#110622"
-              stroke="#ff2a85"
-              strokeOpacity="0.35"
-              strokeWidth="1.2"
-            />
-            <path
-              d="M702 425 L784 352 L862 392 L954 322 L1048 378 L1128 352 L1200 404 L1200 425 Z"
-              fill="#110622"
-              stroke="#00f0ff"
-              strokeOpacity="0.32"
-              strokeWidth="1.2"
-            />
-
-            {/* Solid synthwave floor */}
-            <rect x="0" y="425" width="1200" height="275" fill={`url(#sw-floor-${sfx})`} />
-
-            {/* Crisp vanishing-point cyan rays */}
-            <g stroke="#00f0ff" strokeOpacity="0.34" strokeWidth="1.2">
-              {SYNTHWAVE_RAYS.map((dx, i) => (
-                <line key={i} x1="600" y1="425" x2={600 + dx * 1.95} y2="700" />
-              ))}
-            </g>
-
-            {/* Horizontal magenta perspective lines (static in preview cards for zero CPU) */}
-            <g stroke="#ff2a85" strokeWidth="1.4">
-              {preview
-                ? SYNTHWAVE_H_LINES.map((offset, i) => {
-                    const y = 425 + Math.pow(offset, 1.8) * 275;
-                    return (
-                      <line
-                        key={i}
-                        x1="0"
-                        y1={y}
-                        x2="1200"
-                        y2={y}
-                        strokeOpacity={0.18 + offset * 0.42}
-                      />
-                    );
-                  })
-                : SYNTHWAVE_H_LINES.map((offset, i) => (
-                    <line key={i} x1="0" y1="425" x2="1200" y2="425" strokeOpacity="0">
-                      <animate
-                        attributeName="y1"
-                        values="425;700"
-                        dur="4.8s"
-                        begin={`-${(offset * 4.8).toFixed(2)}s`}
-                        repeatCount="indefinite"
-                        calcMode="spline"
-                        keySplines="0.55 0 0.9 0.45"
-                        keyTimes="0;1"
-                      />
-                      <animate
-                        attributeName="y2"
-                        values="425;700"
-                        dur="4.8s"
-                        begin={`-${(offset * 4.8).toFixed(2)}s`}
-                        repeatCount="indefinite"
-                        calcMode="spline"
-                        keySplines="0.55 0 0.9 0.45"
-                        keyTimes="0;1"
-                      />
-                      <animate
-                        attributeName="stroke-opacity"
-                        values="0.06;0.58;0.18"
-                        keyTimes="0;0.55;1"
-                        dur="4.8s"
-                        begin={`-${(offset * 4.8).toFixed(2)}s`}
-                        repeatCount="indefinite"
-                      />
-                    </line>
-                  ))}
-            </g>
-
-            {/* Crisp glowing horizon beam */}
-            <line x1="0" y1="425" x2="1200" y2="425" stroke={`url(#sw-line-${sfx})`} strokeWidth="2.4" />
-          </svg>
+          <SynthwaveBackdrop preview={preview} />
         </div>
       );
 
